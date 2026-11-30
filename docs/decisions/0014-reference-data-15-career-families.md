@@ -1,6 +1,6 @@
 # 0014: ขยาย Reference Dataset (ESCO) ให้ครบ 15 กลุ่มอาชีพ
 
-- สถานะ: Accepted (ผลคัดเลือก Occupation เป็นร่างของ Claude รอเจ้าของโครงการยืนยัน)
+- สถานะ: Accepted (ผลคัดเลือก Occupation ร่างโดย Claude เจ้าของโครงการตรวจและยืนยันแล้ว 2026-11-30 รวมถึงการใช้ industrial designer สำหรับ CF08 และ advertising manager สำหรับ CF04 ตามชื่อใน ESCO)
 - วันที่: 2026-11-30
 - เกี่ยวข้อง: ADR 0010 (Phase 2), ADR 0013 (Resume-only)
 
