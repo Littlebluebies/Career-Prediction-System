@@ -33,12 +33,27 @@ DEFAULT_FILE = JOB_RAW / "job_postings.csv"
 UNUSED_REFS = JOB_CONFIG / "unused_refs.csv"
 
 SOURCES = {"JobsDB", "JobThai"}
-SEARCH_KEYWORDS = {  # COLLECTION_GUIDE.md §2
+SEARCH_KEYWORDS = {  # COLLECTION_GUIDE.md §2 (15 groups, ADR 0012 addendum 2026-11-30)
+    # CF10 (collection stopped, kept to check the existing rows)
     "frontend developer", "front-end developer", "ui developer",
     "backend developer", "back-end developer",
     "full stack developer", "fullstack developer",
     "web developer", "web application developer", "web programmer",
+    # CF11
     "ux ui designer", "ui designer", "ux designer", "web designer",
+    "videographer", "camera operator", "ช่างภาพวิดีโอ", "producer", "ผู้กำกับ",  # CF01
+    "video editor", "ตัดต่อวิดีโอ", "motion graphic", "vfx",  # CF02
+    "sound engineer", "audio engineer", "ช่างเสียง",  # CF03
+    "copywriter", "creative", "account executive",  # CF04
+    "content creator", "digital marketing", "social media",  # CF05
+    "public relations", "ประชาสัมพันธ์", "corporate communication",  # CF06
+    "graphic designer", "กราฟิกดีไซเนอร์",  # CF07
+    "packaging designer", "ออกแบบบรรจุภัณฑ์",  # CF08
+    "prepress", "print production", "ฝ่ายผลิตงานพิมพ์",  # CF09
+    "seo specialist", "web content", "content editor",  # CF12
+    "game designer", "game tester", "game qa",  # CF13
+    "game developer", "unity developer", "unreal developer",  # CF14
+    "3d artist", "2d artist", "concept artist", "animator",  # CF15
 }
 REQUIRED = ["posting_ref", "source", "source_url", "search_keyword", "date_collected", "job_title", "company"]
 TEXT_COLUMNS = ["responsibilities", "requirements", "description", "company", "job_title", "notes"]
@@ -51,8 +66,9 @@ PII_PATTERNS = {
     "LINE ID": re.compile(r"(?i)\bline\s*(?:id)?\s*[:@]"),
 }
 
-# Rough occupation tally from job titles, for collection progress only.
-# The real mapping is done (and reviewed) later in the pipeline.
+# Rough web-occupation tally from job titles, used for the level-split warning
+# (ADR 0012 §9) and a quick count. The real mapping is done (and reviewed) later.
+# Progress per CF group lives in the Google Sheet tab (sheet_append.gs GROUPS, ADR 0012 §13).
 ROUGH_OCCUPATION = [
     ("Full-stack", re.compile(r"(?i)full[\s-]?stack")),
     ("Back-end", re.compile(r"(?i)back[\s-]?end")),
@@ -62,16 +78,6 @@ ROUGH_OCCUPATION = [
     ("Web Developer", re.compile(r"(?i)web|programmer")),
 ]
 
-
-# Stopping rule (ADR 0012 §10): per occupation group and per source
-STOP_PER_SOURCE = 15
-PROGRESS_GROUPS = {
-    "Front-end": {"Front-end"},
-    "Back-end": {"Back-end"},
-    "Full-stack": {"Full-stack"},
-    "Web Developer": {"Web Developer"},
-    "UI/UX + Web Designer": {"UI/UX Designer", "Web Designer"},
-}
 
 
 def parse_date(text: str) -> date | None:
@@ -257,16 +263,7 @@ def main() -> None:
     print("Rough occupation count (from titles, progress only):")
     for occ, n in Counter(rough_occupation(v["job_title"]) for v in active).most_common():
         print(f"  {occ:<16} {n}")
-    sources = sorted(SOURCES)
-    tally = Counter((rough_occupation(v["job_title"]), v["source"]) for v in active)
-    print(f"Stopping rule progress (target {STOP_PER_SOURCE} per group per source, ADR 0012 §10):")
-    print(f"  {'group':<22}" + "".join(f"{src:>12}" for src in sources))
-    for group, members in PROGRESS_GROUPS.items():
-        cells = []
-        for src in sources:
-            n = sum(tally[(m, src)] for m in members)
-            cells.append(f"{n:>3}/{STOP_PER_SOURCE}" + (" done" if n >= STOP_PER_SOURCE else "     "))
-        print(f"  {group:<22}" + "".join(f"{c:>12}" for c in cells))
+    print("Progress per CF group: see the 'ความคืบหน้า' tab in the Google Sheet (COLLECTION_GUIDE.md §8)")
     if excluded:
         print("Excluded:")
         for v in excluded:

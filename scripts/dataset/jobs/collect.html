@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ตัวช่วยกรอกประกาศ (Phase 3)</title>
+<!--
+  Manual collection helper (ADR 0012 §1, COLLECTION_GUIDE.md §8).
+  The researcher opens each posting and copies its text by hand; this page only
+  sorts that text into the template columns, removes personal data and builds
+  one row to paste into the shared Google Sheet. It never fetches any web page.
+  Open the file directly in Chrome / Edge. No server, no dependencies.
+  Test: node scripts/dataset/jobs/collect.test.mjs
+-->
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 1100px; margin: 1rem auto; padding: 0 1rem; }
+  label { display: block; margin: .4rem 0 .1rem; font-weight: 600; }
+  input, textarea, select { width: 100%; box-sizing: border-box; font: inherit; padding: .3rem; }
+  textarea { height: 9rem; }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  button { font: inherit; padding: .5rem 1rem; margin: .6rem .4rem .6rem 0; cursor: pointer; }
+  #msg { white-space: pre-line; padding: .5rem; }
+  .err { background: #fde2e2; } .ok { background: #dff5e1; } .warn { background: #fff4cc; }
+</style>
+</head>
+<body>
+<h1>ตัวช่วยกรอกประกาศ (Dataset 2026.02)</h1>
+<p>เปิดประกาศเอง → เลือกข้อความเนื้อหาประกาศ → Copy มาวางด้านล่าง → <b>แบ่งส่วน</b> → ตรวจ → <b>บันทึกลง Sheet</b> (ได้เลข <code>posting_ref</code> อัตโนมัติ)</p>
+
+<div class="row">
+  <div><label for="source_url">source_url *</label><input id="source_url"></div>
+  <div><label for="source">source *</label><select id="source"><option></option><option>JobsDB</option><option>JobThai</option></select></div>
+  <div><label for="search_keyword">search_keyword * (จำค่าเดิม)</label><input id="search_keyword" list="keywords"></div>
+  <div><label for="date_collected">date_collected *</label><input id="date_collected"></div>
+</div>
+<div class="row">
+  <div><label for="job_title">job_title *</label><input id="job_title"></div>
+  <div><label for="company">company * (ซ่อนชื่อ = Confidential)</label><input id="company"></div>
+  <div><label for="location">location</label><input id="location"></div>
+  <div><label for="date_posted">date_posted (YYYY-MM-DD)</label><input id="date_posted"></div>
+</div>
+<div class="row">
+  <div><label for="employment_type">employment_type</label><input id="employment_type" list="types"></div>
+  <div><label for="experience">experience</label><input id="experience"></div>
+  <div><label for="education">education</label><input id="education"></div>
+  <div><label for="notes">notes</label><input id="notes"></div>
+</div>
+
+<label for="raw">วางข้อความประกาศที่นี่ แล้วกด "แบ่งส่วน" (ส่วนสวัสดิการ เงินเดือน วิธีสมัคร และติดต่อ จะถูกตัดออกให้)</label>
+<textarea id="raw"></textarea>
+<button id="split">แบ่งส่วน</button>
+
+<div class="cols">
+  <div><label for="responsibilities">responsibilities</label><textarea id="responsibilities"></textarea></div>
+  <div><label for="requirements">requirements *</label><textarea id="requirements"></textarea></div>
+  <div><label for="description">description *</label><textarea id="description"></textarea></div>
+</div>
+<button id="save"><b>บันทึกลง Sheet</b></button><button id="copy">คัดลอกแถว (สำรอง)</button><button id="clear">ล้างฟอร์ม</button>
+<div id="msg"></div>
+
+<details id="settings">
+  <summary>ตั้งค่าการเชื่อม Google Sheet (ทำครั้งเดียวต่อเครื่อง)</summary>
+  <div class="row">
+    <div style="grid-column: span 3"><label for="sheet_url">Web app URL (ลงท้าย /exec)</label><input id="sheet_url"></div>
+    <div><label for="sheet_token">รหัสลับ (TOKEN)</label><input id="sheet_token" type="password"></div>
+  </div>
+  <button id="ping">บันทึกตั้งค่าและทดสอบการเชื่อมต่อ</button>
+</details>
+
+<datalist id="types"><option>Full-time</option><option>Contract</option><option>Part-time</option><option>Internship</option></datalist>
+<datalist id="keywords"></datalist>
+
+<script>
+// Columns B..P of job_posting_template.csv (column A posting_ref is filled in the Sheet).
+const COLUMNS = ["source", "source_url", "search_keyword", "date_collected", "date_posted", "job_title",
+  "company", "location", "employment_type", "experience", "education",
+  "responsibilities", "requirements", "description", "notes"];
+const REQUIRED = ["source", "source_url", "search_keyword", "date_collected", "job_title", "company"];
+const TEXT = ["responsibilities", "requirements", "description", "job_title", "company", "notes"];
+
+// Suggestions only (HANDOFF §5). check_raw.py SEARCH_KEYWORDS is the list that is enforced.
+const KEYWORDS = ["videographer", "camera operator", "ช่างภาพวิดีโอ", "producer", "ผู้กำกับ",
+  "video editor", "ตัดต่อวิดีโอ", "motion graphic", "vfx", "sound engineer", "audio engineer", "ช่างเสียง",
+  "copywriter", "creative", "account executive", "content creator", "digital marketing", "social media",
+  "public relations", "ประชาสัมพันธ์", "corporate communication", "graphic designer", "กราฟิกดีไซเนอร์",
+  "packaging designer", "ออกแบบบรรจุภัณฑ์", "prepress", "print production", "ฝ่ายผลิตงานพิมพ์",
+  "ux ui designer", "ui designer", "ux designer", "web designer", "seo specialist", "web content",
+  "content editor", "game designer", "game tester", "game qa", "game developer", "unity developer",
+  "unreal developer", "3d artist", "2d artist", "concept artist", "animator"];
+
+// Same personal-data patterns as check_raw.py PII_PATTERNS, widened to cover the whole value.
+const PII = [
+  /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}/g,
+  /(?<!\d)(?:\+66|0)[\s-]?\d{1,2}[\s-]?\d{3}[\s-]?\d{3,4}(?!\d)/g,
+  /\bline\s*(?:id)?\s*[:@]\s*@?[\w.-]*/gi,
+];
+function removePii(text) {
+  return PII.reduce((t, re) => t.replace(re, "[removed]"), text);
+}
+
+// Section headings: short lines that start with one of these. Order matters:
+// "bonus" headings are checked first and kept in the text (COLLECTION_GUIDE.md §4).
+const HEADINGS = [
+  // "bonus" may sit anywhere: "คุณสมบัติที่จะได้รับการพิจารณาเป็นพิเศษ (Nice to have)"
+  ["bonus", /^(bonus|preferred|plus|optional)|nice[\s-]*to[\s-]*have|พิจารณาเป็นพิเศษ/i],
+  ["responsibilities", /^(หน้าที่|ความรับผิดชอบ|ลักษณะงาน|รายละเอียดงาน|job\s*description|(key\s+)?responsibilit|duties|what\s+you.?ll\s+do|your\s+role|the\s+role)/i],
+  ["requirements", /^(คุณสมบัติ|qualification|requirement|required\s+skill|skills?\s*(and|&)?\s*(qualification|requirement)?s?\s*:?\s*$|what\s+we.?re\s+looking|who\s+you\s+are|must\s+have)|(required|requirements?|qualifications?|looking\s+for)\s*:?\s*$/i],
+  // "benefit" may sit anywhere in the heading: "Culture & benefits:" (seen in Dataset 2026.02)
+  ["drop", /^(เงินเดือน|salary|วิธีการสมัคร|how\s+to\s+apply|ติดต่อ|contact|เกี่ยวกับ(เรา|บริษัท)|about\s+(us|the\s+company)|perks|what\s+we\s+offer|why\s+join|เอกสาร(ประกอบ)?(การ)?สมัคร|documents?\s+required)|สวัสดิการ|benefits?\s*:?\s*$/i],
+];
+// ponytail: heading match by keyword list; add words here when a posting splits wrongly
+function splitSections(raw) {
+  const out = { responsibilities: [], requirements: [], description: [] };
+  let current = "description"; // no headings at all -> everything in description
+  for (const line of raw.replace(/\r/g, "").split("\n")) {
+    const t = line.trim();
+    // bullet / numbered lines are content ("- Contact with clients"), never headings
+    const hit = t && t.length <= 60 && !/^([-•*·]|\d+[.)])/.test(t) && HEADINGS.find(([, re]) => re.test(t));
+    if (hit) {
+      current = hit[0] === "bonus" ? "requirements" : hit[0];
+      // headings stay in the text (as in the rows collected so far), so a line
+      // mistaken for a heading is never lost; only "drop" sections are removed
+      if (current !== "drop") out[current].push(t);
+      continue;
+    }
+    if (current !== "drop") out[current].push(line.trimEnd());
+  }
+  const join = (lines) => removePii(lines.join("\n").replace(/\n{3,}/g, "\n\n").trim());
+  return { responsibilities: join(out.responsibilities), requirements: join(out.requirements), description: join(out.description) };
+}
+
+function sourceFromUrl(url) {
+  if (/jobsdb\./i.test(url)) return "JobsDB";
+  if (/jobthai\./i.test(url)) return "JobThai";
+  return "";
+}
+
+function urlKey(url) { // same as check_raw.py url_key
+  return url.split("?")[0].split("#")[0].replace(/\/+$/, "").toLowerCase();
+}
+
+function problems(row) {
+  const out = REQUIRED.filter((c) => !row[c]).map((c) => "ยังไม่ได้กรอก " + c);
+  if (!row.requirements && !row.description) out.push("ต้องมี requirements หรือ description อย่างน้อยหนึ่งช่อง");
+  if (row.source_url && !/^https?:\/\//i.test(row.source_url)) out.push("source_url ไม่ใช่ URL");
+  for (const c of ["date_collected", "date_posted"])
+    if (row[c] && !/^\d{4}-\d{2}-\d{2}$/.test(row[c])) out.push(c + " ต้องเป็น YYYY-MM-DD");
+  return out;
+}
+
+// One table row: Google Sheets keeps multi-line text in one cell when pasted as HTML.
+function toHtml(row) {
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+  return "<table><tr>" + COLUMNS.map((c) => "<td>" + esc(row[c] || "") + "</td>").join("") + "</tr></table>";
+}
+function toTsv(row) {
+  return COLUMNS.map((c) => {
+    const v = row[c] || "";
+    return /[\t\n"]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }).join("\t");
+}
+
+function today() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+if (typeof document !== "undefined") {
+  const $ = (id) => document.getElementById(id);
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+                  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  const say = (text, cls) => { $("msg").textContent = text; $("msg").className = cls; };
+  $("keywords").innerHTML = KEYWORDS.map((k) => "<option>" + k + "</option>").join("");
+  $("search_keyword").value = store.get("search_keyword") || "";
+  $("date_collected").value = today();
+
+  $("source_url").addEventListener("input", () => {
+    const s = sourceFromUrl($("source_url").value);
+    if (s) $("source").value = s;
+  });
+  $("split").addEventListener("click", () => {
+    const parts = splitSections($("raw").value);
+    for (const k in parts) $(k).value = parts[k];
+    say(parts.requirements ? "แบ่งส่วนแล้ว ตรวจทั้ง 3 ช่องก่อนบันทึก"
+      : "ไม่เจอหัวข้อคุณสมบัติ: ถ้าคุณสมบัติไปอยู่ช่องอื่น ให้ตัดมาวางที่ requirements เอง (แจ้งชื่อหัวข้อนั้นเพื่อเพิ่มในรายการ)", "warn");
+  });
+
+  let pending = null;
+  document.addEventListener("copy", (e) => {
+    if (!pending) return;
+    e.clipboardData.setData("text/html", pending.html);
+    e.clipboardData.setData("text/plain", pending.tsv);
+    e.preventDefault();
+    pending = null;
+  });
+
+  function formRow() {
+    const row = {};
+    for (const c of COLUMNS) row[c] = $(c).value.trim();
+    for (const c of TEXT) row[c] = removePii(row[c]);
+    const errs = problems(row);
+    if (errs.length) { say(errs.join("\n"), "err"); return null; }
+    return row;
+  }
+  function clearForm() {
+    for (const c of COLUMNS) if (!["search_keyword", "date_collected"].includes(c)) $(c).value = "";
+    $("raw").value = "";
+  }
+
+  // Google Sheet via Apps Script web app (sheet_append.gs). text/plain body = no CORS preflight.
+  $("sheet_url").value = store.get("sheet_url") || "";
+  $("sheet_token").value = store.get("sheet_token") || "";
+  if (!$("sheet_url").value) $("settings").open = true;
+  async function post(body) {
+    const url = $("sheet_url").value.trim();
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) throw new Error("Web app URL ต้องขึ้นต้น https://script.google.com/ และลงท้าย /exec");
+    const res = await fetch(url, { method: "POST", body: JSON.stringify({ token: $("sheet_token").value, ...body }) });
+    return res.json();
+  }
+  $("ping").addEventListener("click", async () => {
+    store.set("sheet_url", $("sheet_url").value.trim());
+    store.set("sheet_token", $("sheet_token").value);
+    try {
+      const r = await post({ ping: true });
+      say(r.status === "ok" ? "เชื่อมต่อ Sheet ได้" : "เชื่อมต่อไม่ได้: " + r.message, r.status === "ok" ? "ok" : "err");
+    } catch (e) { say("เชื่อมต่อไม่ได้: " + e.message, "err"); }
+  });
+
+  let saving = false;
+  $("save").addEventListener("click", async () => {
+    const row = formRow();
+    if (!row || saving) return;
+    saving = true;
+    say("กำลังบันทึก...", "warn");
+    try {
+      let r = await post({ row });
+      if (r.status === "duplicate" &&
+          confirm("URL นี้มีใน Sheet แล้ว: " + r.refs.join(", ") +
+                  "\nบันทึกต่อเฉพาะประกาศหลายตำแหน่งที่แยกแถว (ใส่ notes ตามคู่มือแล้ว) กด OK")) {
+        r = await post({ row, force: true });
+      }
+      if (r.status === "ok") {
+        store.set("search_keyword", row.search_keyword);
+        clearForm();
+        say("บันทึกเป็น " + r.ref + " (แถว " + r.row + ")", "ok");
+      } else if (r.status === "duplicate") {
+        say("ไม่ได้บันทึก: ซ้ำกับ " + r.refs.join(", "), "warn");
+      } else {
+        say("บันทึกไม่ได้: " + r.message, "err");
+      }
+    } catch (e) {
+      say("บันทึกไม่ได้ (" + e.message + ") ข้อมูลยังอยู่ในฟอร์ม ลองใหม่ หรือใช้ปุ่มคัดลอกแถว", "err");
+    } finally { saving = false; }
+  });
+
+  $("copy").addEventListener("click", () => {
+    const row = formRow();
+    if (!row) return;
+
+    const seen = JSON.parse(store.get("copied_urls") || "[]");
+    const dup = seen.includes(urlKey(row.source_url));
+    pending = { html: toHtml(row), tsv: toTsv(row) };
+    document.execCommand("copy");
+    if (!dup) store.set("copied_urls", JSON.stringify([...seen, urlKey(row.source_url)]));
+    store.set("search_keyword", row.search_keyword);
+    say("คัดลอกแล้ว วางที่คอลัมน์ B ของแถวถัดไป" +
+        (dup ? "\nเตือน: URL นี้เคยคัดลอกแล้ว ถ้าเป็นประกาศหลายตำแหน่ง ให้ใส่ notes ตามคู่มือ" : ""), dup ? "warn" : "ok");
+  });
+
+  $("clear").addEventListener("click", () => { clearForm(); say("", ""); });
+}
+</script>
+</body>
+</html>
