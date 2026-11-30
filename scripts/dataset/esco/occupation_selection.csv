@@ -6,3 +6,122 @@ http://data.europa.eu/esco/occupation/faed411a-f920-4100-86a8-b877928b429c,user 
 http://data.europa.eu/esco/occupation/30ed83ba-cc89-4d9f-a59d-5c783c1da56e,web designer,include,CF11,"altLabel 'ux designer' matches target 'UI/UX Designer'"
 http://data.europa.eu/esco/occupation/8cb59bc4-1f39-477e-beea-effed12d186c,technical communicator,exclude,,"altLabel 'user experience designer' matches, but the core function is technical documentation (DATASET_SPEC §7.2)"
 http://data.europa.eu/esco/occupation/781a6350-e686-45b9-b075-e4c8d5a05ff7,cloud software developer,exclude,,"altLabel 'full stack cloud software engineer' is a cloud engineering role, not web full-stack (DATASET_SPEC §7.2)"
+http://data.europa.eu/esco/occupation/6fed206a-ac4d-492b-a81a-5a3a0f2b67bc,camera operator,include,CF01,Operates cameras for film/TV (appendix B: Camera Operator)
+http://data.europa.eu/esco/occupation/6ba25e0f-7fb8-4879-a1f9-d4f8945966be,director of photography,include,CF01,Cinematographer; film/video camera and lighting lead
+http://data.europa.eu/esco/occupation/1a7fb683-6544-4442-b54c-ec72ef468ff0,video and motion picture director,include,CF01,Directs film/video productions (appendix B: Director/Producer)
+http://data.europa.eu/esco/occupation/71898b81-fc2f-4a97-826d-f45e49a8160a,assistant video and motion picture director,include,CF01,Assists film/video directing
+http://data.europa.eu/esco/occupation/3b6bea7d-36f4-44fb-ac73-d1cc8a198dcb,video and motion picture producer,include,CF01,Produces film/video (appendix B: Director/Producer)
+http://data.europa.eu/esco/occupation/52b9e8dc-de6c-41dd-b29a-e1291c273f6f,producer,include,CF01,altLabel video producer; produces film/TV content
+http://data.europa.eu/esco/occupation/ac734172-ae9a-41ab-80a0-a7b33694e027,video and motion picture editor,include,CF02,Edits film/video (appendix B: Video Editor)
+http://data.europa.eu/esco/occupation/b1c0714d-77f1-4732-8fd8-9f0739fb9974,special effects artist,include,CF02,Visual effects work in post-production (appendix B: Motion Graphic / VFX)
+http://data.europa.eu/esco/occupation/2cbb23b0-0bf1-4871-9e6d-18f005987310,audio production technician,include,CF03,Audio production for media
+http://data.europa.eu/esco/occupation/fe4a72af-6206-4d86-90c1-b5fb4b5ba2b2,broadcast technician,include,CF03,Operates broadcast equipment
+http://data.europa.eu/esco/occupation/36095ccd-c62d-4f1f-8af7-1fd10618b044,sound editor,include,CF03,Edits sound for film/TV
+http://data.europa.eu/esco/occupation/790c8dca-f624-4bdc-ac16-27bc13ead188,sound designer,include,CF03,Designs sound for media productions
+http://data.europa.eu/esco/occupation/239707a0-4754-4f4b-80b6-6b1ef5657aed,sound mastering engineer,include,CF03,Masters recorded audio (appendix B: Sound Engineer)
+http://data.europa.eu/esco/occupation/0da2ee5c-b480-498f-97a8-a292a0f4c54c,sound operator,include,CF03,Operates sound during productions
+http://data.europa.eu/esco/occupation/aa50ae49-1e40-4ba9-959f-22a11ff172b4,recording studio technician,include,CF03,Recording studio work (appendix B: Sound Engineer)
+http://data.europa.eu/esco/occupation/4d102082-8d43-4c59-81ab-08a7509f3c40,boom operator,include,CF03,On-set sound recording
+http://data.europa.eu/esco/occupation/7642cbcc-9839-47fb-b2cf-d4bb831d6c93,audio-visual technician,include,CF03,Sets up and operates audio-visual equipment
+http://data.europa.eu/esco/occupation/a59feab2-9bc9-4b25-97cf-995998164502,video technician,include,CF03,Operates audio-video equipment for productions
+http://data.europa.eu/esco/occupation/7f0d69cf-8b02-4a84-865a-37585dea9b43,broadcasting programme director,include,CF03,Directs TV/radio programmes
+http://data.europa.eu/esco/occupation/ce7d3362-5383-47d1-b66f-57b021c3d862,radio producer,include,CF03,Produces radio broadcasts
+http://data.europa.eu/esco/occupation/b1ab3572-fa2f-4624-8eac-3c3d986d237b,advertising copywriter,include,CF04,Writes advertising copy (appendix B: Copywriter)
+http://data.europa.eu/esco/occupation/d2db926b-8b14-4686-9c98-fb0dc3a38cbb,creative director,include,CF04,Leads advertising creative work
+http://data.europa.eu/esco/occupation/cb93fd23-1f51-4495-867a-936c1967066b,art director,include,CF04,altLabel advertising art director
+http://data.europa.eu/esco/occupation/e01719f4-d7dd-42fe-b504-93128520f84a,advertising specialist,include,CF04,Plans advertising campaigns
+http://data.europa.eu/esco/occupation/4ebf2dae-c326-4627-befe-fbc91410f432,advertising manager,include,CF04,Manages advertising (closest ESCO role to agency account work)
+http://data.europa.eu/esco/occupation/b55718eb-e8ff-4485-8ad0-bbac32cbd77b,advertising media planner,include,CF04,Plans advertising media
+http://data.europa.eu/esco/occupation/4795d4e3-c623-47ff-abab-7de97fcb764e,advertising media buyer,include,CF04,Buys advertising media
+http://data.europa.eu/esco/occupation/54cba39a-5bb8-4e4c-89cd-d6097d3c6c3a,advertising assistant,include,CF04,Supports advertising campaigns
+http://data.europa.eu/esco/occupation/dc97adbe-f807-4ad8-8f3c-c24b3416cdef,digital marketing manager,include,CF05,appendix B: Digital Marketer
+http://data.europa.eu/esco/occupation/356227b9-2263-4dbd-81e9-7dfc6d3f3af7,online marketer,include,CF05,Online / social media marketing
+http://data.europa.eu/esco/occupation/137b1d11-c4bc-4016-89ba-45345d4c71f0,online community manager,include,CF05,Manages online and social media communities (content)
+http://data.europa.eu/esco/occupation/ac80b511-fd22-4edf-8570-e531704778bd,blogger,include,CF05,Creates online content (appendix B: Content Creator)
+http://data.europa.eu/esco/occupation/c0489e22-6a1b-4e52-974a-eb71bbb42134,public relations officer,include,CF06,appendix B: Public Relations Officer
+http://data.europa.eu/esco/occupation/6cc19251-763b-4de1-b4f7-526c9ff732d2,public relations manager,include,CF06,Manages public relations
+http://data.europa.eu/esco/occupation/cd7b838c-51f6-41ec-9067-bb974c0f991b,communication manager,include,CF06,Corporate communication
+http://data.europa.eu/esco/occupation/b89ba3a8-f03a-46b8-ac54-c87d7204aad0,spokesperson,include,CF06,altLabel public relations coordinator; represents an organisation
+http://data.europa.eu/esco/occupation/69bcbb0a-8d80-4ecd-b0a4-9adea2a40de2,graphic designer,include,CF07,appendix B: Graphic Designer
+http://data.europa.eu/esco/occupation/1b949bae-882f-40ff-9fe7-3c8ede5e38b5,illustrator,include,CF07,Creates illustrations for visual communication
+http://data.europa.eu/esco/occupation/78216000-edc1-474b-9569-28ed6a657da2,desktop publisher,include,CF07,Lays out publications (graphic design for print)
+http://data.europa.eu/esco/occupation/ab7bccb2-6f81-4a3d-a0c0-fca5d47d2775,industrial designer,include,CF08,Only ESCO occupation listing packaging designer as altLabel (appendix B: Packaging Designer)
+http://data.europa.eu/esco/occupation/8de99659-5b10-4825-ac67-0c50189bcc3c,packaging production manager,include,CF08,Manages packaging production; packaging programme scope
+http://data.europa.eu/esco/occupation/54ffd31f-ed90-4af4-b877-cd246351ad39,prepress technician,include,CF09,appendix B: Prepress Technician
+http://data.europa.eu/esco/occupation/cf578f1d-1832-4a4d-a3b2-e0a00517b51d,prepress operator,include,CF09,Prepress operations
+http://data.europa.eu/esco/occupation/23e3a8a0-905a-45be-983f-4cf32e133e09,imagesetter,include,CF09,Prepress film/plate output
+http://data.europa.eu/esco/occupation/b09ffdec-b04c-41a8-bacc-2c71d7a3e5ac,typesetter,include,CF09,Prepares type for printing
+http://data.europa.eu/esco/occupation/07d4a2fa-e278-4f32-8cf9-9c01fc660369,flexographic press operator,include,CF09,Print production (appendix B: Print Production Officer)
+http://data.europa.eu/esco/occupation/ea4aff10-4d20-4a2b-886b-299c2bd349f1,offset printer,include,CF09,Print production
+http://data.europa.eu/esco/occupation/6175b828-026d-4fb4-8be7-418394e1add0,digital printer,include,CF09,Print production
+http://data.europa.eu/esco/occupation/7fbe45c6-1914-43ba-9cfb-e0a4e051da92,gravure press operator,include,CF09,Print production
+http://data.europa.eu/esco/occupation/a98f93a6-b1df-4759-88a9-3234f334afad,screen printer,include,CF09,Print production
+http://data.europa.eu/esco/occupation/4b536ea7-ebac-4f75-8356-94eb639f1ecc,print studio supervisor,include,CF09,Supervises print production
+http://data.europa.eu/esco/occupation/77de6c7d-27bf-4bc2-8c80-5d6f6d9811f4,reprographics technician,include,CF09,Reproduces printed material
+http://data.europa.eu/esco/occupation/49b21ca8-04be-4912-a2f7-0170550e18fa,bindery operator,include,CF09,Print finishing
+http://data.europa.eu/esco/occupation/c11e2b53-06f7-465f-9b5c-708016bc96f4,print folding operator,include,CF09,Print finishing
+http://data.europa.eu/esco/occupation/ad6589cb-ef1e-482d-863d-d80b2eb6b070,hot foil operator,include,CF09,Print finishing
+http://data.europa.eu/esco/occupation/a74f6c51-37e5-423e-aa5b-044e98663027,web content manager,include,CF12,appendix B: Web Content Manager
+http://data.europa.eu/esco/occupation/dc8ef7da-d2c0-4474-96a0-6d0385eeec1e,webmaster,include,CF12,Maintains website content
+http://data.europa.eu/esco/occupation/092fdeeb-a76f-4ed2-b248-90fd6eaaffef,search engine optimisation expert,include,CF12,appendix B: SEO Specialist
+http://data.europa.eu/esco/occupation/d68ff35f-e34d-4e32-88ab-d6c06a6c25b9,digital games designer,include,CF13,appendix B: Game Designer
+http://data.europa.eu/esco/occupation/33e4f026-a823-4ffc-99e4-60d3fe597a1e,digital games tester,include,CF13,appendix B: Game Tester
+http://data.europa.eu/esco/occupation/9ebaf3f0-0be0-47b7-b2b1-b3b04130fa81,digital games developer,include,CF14,appendix B: Game Developer
+http://data.europa.eu/esco/occupation/bab5fa79-7f96-4e21-87b6-1eba560b8d9a,3D modeller,include,CF15,appendix B: 3D Artist
+http://data.europa.eu/esco/occupation/52df9d56-efd4-48d0-ad93-59231943fc4c,3D animator,include,CF15,appendix B: 3D Artist
+http://data.europa.eu/esco/occupation/48c8eccb-4bd0-487e-a187-4953cbbe956e,animator,include,CF15,Animation for media and games
+http://data.europa.eu/esco/occupation/951b9d94-9bf1-4771-877d-3a26b75d9e53,animation layout artist,include,CF15,2D layout animation
+http://data.europa.eu/esco/occupation/364d9e9f-b14c-4905-b9e5-5de623dba268,stop-motion animator,include,CF15,Animation
+http://data.europa.eu/esco/occupation/969f8af0-3c0d-403a-9c16-a6fb76c6b443,conceptual artist,include,CF15,altLabel concept artist (appendix B: 2D/Concept Artist)
+http://data.europa.eu/esco/occupation/30b25ee4-da97-4167-8592-460217f6bdcc,animation director,include,CF15,Directs animation
+http://data.europa.eu/esco/occupation/d5c4ab26-c293-4f4d-ad89-fe776f49a67f,digital artist,exclude,,General digital art; not specific to post-production or game art
+http://data.europa.eu/esco/occupation/11830794-108c-48fe-a282-2cd7a2945344,gambling games designer,exclude,,"Gambling games, outside the faculty scope"
+http://data.europa.eu/esco/occupation/18552245-3c36-4a52-b4c6-295cabb5c93b,gambling games developer,exclude,,"Gambling games, outside the faculty scope"
+http://data.europa.eu/esco/occupation/da4589ce-7534-4cc1-9ce4-cabf9364b87c,localiser,exclude,,Translation / localisation role
+http://data.europa.eu/esco/occupation/4dceca8d-9faf-487b-b342-c9d7dc209533,assistant outdoor animator,exclude,,"Leisure activity animator, not animation"
+http://data.europa.eu/esco/occupation/67d8c64f-e0d9-4e0b-be8b-510f9e20e698,outdoor animator,exclude,,"Leisure activity animator, not animation"
+http://data.europa.eu/esco/occupation/a1b32703-a2e5-4e0a-910f-7cdd0293b52d,specialised outdoor animator,exclude,,"Leisure activity animator, not animation"
+http://data.europa.eu/esco/occupation/8cc90646-fc23-445f-a95f-e28e6b5d5a05,tourist animator,exclude,,"Leisure activity animator, not animation"
+http://data.europa.eu/esco/occupation/fa4a3b52-990c-44eb-a912-490f5d689400,social pedagogue,exclude,,Social work role
+http://data.europa.eu/esco/occupation/094e04fd-3039-4615-850b-b232794f84f5,youth information worker,exclude,,Social work role
+http://data.europa.eu/esco/occupation/c28cb56b-003e-499a-8dbf-b654864e7867,advertising installer,exclude,,Installs billboards; manual role
+http://data.europa.eu/esco/occupation/f5332f2d-3119-4194-8b5c-d0a5d97f55ef,advertising sales agent,exclude,,Sales role
+http://data.europa.eu/esco/occupation/9af5fd79-d76e-4343-bc13-ff2d172aec62,fashion model,exclude,,Modelling role
+http://data.europa.eu/esco/occupation/6fcf4638-e7c7-4978-9302-9a7b63a3d57c,marketing manager,exclude,,General marketing management
+http://data.europa.eu/esco/occupation/4163b31e-440b-4991-b5c3-48d0515250ef,network marketer,exclude,,Network/multi-level marketing
+http://data.europa.eu/esco/occupation/66542dd6-05a6-4d9e-97ff-3f4858c31ff9,photographer,exclude,,Photography; no career family in the thesis
+http://data.europa.eu/esco/occupation/d954fd71-0e2f-4cf9-85f0-c040fa6cbda9,promotion manager,exclude,,Sales promotion management
+http://data.europa.eu/esco/occupation/2eac08c2-a81a-46fc-8d75-eb0e0f3e0f6d,sales account manager,exclude,,Sales role
+http://data.europa.eu/esco/occupation/a1b4eb5e-45d4-441b-a7e8-795ac5cf6fbf,sign maker,exclude,,Manual sign production
+http://data.europa.eu/esco/occupation/e55e1a62-eab4-4829-a71e-e0d294cacf6b,lyricist,exclude,,Music lyric writing
+http://data.europa.eu/esco/occupation/4791e217-d607-40d5-9f84-df1d0a071cbc,marketing consultant,exclude,,General marketing consulting
+http://data.europa.eu/esco/occupation/1dd7c3cb-2d58-4dad-ae15-c9081174ab7e,online sales channel manager,exclude,,Sales channel management
+http://data.europa.eu/esco/occupation/b65530b8-0b50-49da-8e9e-331b161374a5,broadcast news editor,exclude,,Journalism / news editing
+http://data.europa.eu/esco/occupation/4f2f2539-3e38-4393-9dac-a9a48af7cd32,casting director,exclude,,"Casting, not production craft"
+http://data.europa.eu/esco/occupation/2f372afe-d513-4357-abe1-e5e0b5cf9ae5,performance lighting director,exclude,,Live performance lighting
+http://data.europa.eu/esco/occupation/87e644b2-8bc1-42d4-bb14-cc4abb0bc715,light board operator,exclude,,Live performance lighting
+http://data.europa.eu/esco/occupation/5ff7a990-a306-40c2-9224-b2bf7f15b2f9,music producer,exclude,,Music industry
+http://data.europa.eu/esco/occupation/9ac10bde-93a0-4570-afc2-e2b6cf46d8d2,performance lighting technician,exclude,,Live performance lighting
+http://data.europa.eu/esco/occupation/47e4135b-95d1-4462-920c-afcbd7c4d9be,performance rental technician,exclude,,Equipment rental
+http://data.europa.eu/esco/occupation/ce8145f5-d7ea-40ea-b12e-ef168f11184a,sound artist,exclude,,Fine art
+http://data.europa.eu/esco/occupation/acb6b99a-6c13-482a-81b1-8b5614e0153e,stage technician,exclude,,Live theatre
+http://data.europa.eu/esco/occupation/f09b6100-28a6-4be5-9726-ecf5b24f74f6,theatre technician,exclude,,Live theatre
+http://data.europa.eu/esco/occupation/c995fe34-0909-4ce3-b7b7-97945efede56,performance video designer,exclude,,Live performance video
+http://data.europa.eu/esco/occupation/0f7c84c5-1c0d-4fc1-8949-07dbe8bd34ef,textile designer,exclude,,Textile design
+http://data.europa.eu/esco/occupation/8bc48c43-d976-458a-9e3c-ee784572351d,industrial tool design engineer,exclude,,Engineering
+http://data.europa.eu/esco/occupation/8a925aca-f636-437c-8962-5deae170e246,food and beverage packaging technologist,exclude,,Food technology
+http://data.europa.eu/esco/occupation/f5cb9901-86fc-48d0-9cde-667fbe8cef3a,hand packer,exclude,,Manual packing
+http://data.europa.eu/esco/occupation/7b4744a8-a4e3-4104-9b74-4ec54108af7b,microelectronics designer,exclude,,Electronics engineering
+http://data.europa.eu/esco/occupation/b0fa69b4-998c-4e66-acd3-5f5d73cadb5c,packaging and filling machine operator,exclude,,Factory machine operation
+http://data.europa.eu/esco/occupation/4e3fede9-5522-4624-91bc-b59c79fada02,packing machinery engineer,exclude,,Mechanical engineering
+http://data.europa.eu/esco/occupation/fc9a86ec-7ad5-4ccb-a08f-1e369197e14a,paperboard products assembler,exclude,,Manual assembly
+http://data.europa.eu/esco/occupation/4cf7be91-fed9-47a7-9ca9-e74c7eb6becb,3D printing technician,exclude,,"Additive manufacturing, not printing media"
+http://data.europa.eu/esco/occupation/32fcdc6f-1c8a-44e9-99b8-5519e4db4414,printing textile technician,exclude,,Textile printing
+http://data.europa.eu/esco/occupation/5b942a51-c9a2-4dc7-82cc-57451426cf4d,textile printer,exclude,,Textile printing
+http://data.europa.eu/esco/occupation/5fd2980e-22c4-4ace-a394-190c76f4f539,ICT documentation manager,exclude,,Technical documentation
+http://data.europa.eu/esco/occupation/591c5063-69ce-4551-ba60-e2304111130f,aviation data communications manager,exclude,,Aviation
+http://data.europa.eu/esco/occupation/133ab775-f08d-4bc7-8629-89d286180f4e,employer branding manager,exclude,,HR employer branding
+http://data.europa.eu/esco/occupation/1185cfe1-49a7-44a7-8dee-45b2f36727f9,environmental education officer,exclude,,Environmental education
+http://data.europa.eu/esco/occupation/f6811475-94d4-4d13-8d5f-f173978ae7ec,political party agent,exclude,,Politics
+http://data.europa.eu/esco/occupation/9e285322-2cfa-430f-9b66-41be57d698e2,public affairs consultant,exclude,,Lobbying / public affairs
+http://data.europa.eu/esco/occupation/3ce4691e-ecea-4278-939e-b89ab01087b8,telecommunications manager,exclude,,Telecommunications

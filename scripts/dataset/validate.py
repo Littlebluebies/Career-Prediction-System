@@ -98,7 +98,7 @@ def run_checks(data: dict[str, list[dict[str, str]]]) -> int:
     bad_type = sorted({x["relation_type"] for x in rel_rows} - RELATION_TYPES)
     r.check(not bad_type, "validity: relation_type is essential or optional", bad_type)
     bad_rule = [s["skill_name"] for s in skill
-                if not re.match(r"^(R[1-6] \S+|OVERRIDE: .+)$", s["category_rule"])]
+                if not re.match(r"^(R[1-9] \S+|OVERRIDE: .+)$", s["category_rule"])]
     r.check(not bad_rule, "validity: every category has a recorded rule or override reason (§34)",
             bad_rule[:5])
 

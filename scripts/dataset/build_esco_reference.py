@@ -1,4 +1,4 @@
-"""Build the Phase 2 reference dataset (Semester 1 pilot) from ESCO.
+"""Build the reference dataset (15 career families, ADR 0014) from ESCO.
 
 Raw ESCO CSV (datasets/raw/esco/<version>/, not in Git)
     -> candidate occupations (keyword search, reproducible)
@@ -25,7 +25,7 @@ from pathlib import Path
 from common import (CONFIG, DATASET_VERSION, DOWNLOAD_DATE, FILES, METADATA, RAW,
                     SOURCE_LABEL, VALID_CATEGORIES, fail, metadata_path, read_csv, rel)
 
-PROCESSING_VERSION = "build_esco_reference.py 1"
+PROCESSING_VERSION = "build_esco_reference.py 2"
 
 RAW_FILES = [
     "occupations_en.csv",
@@ -35,8 +35,11 @@ RAW_FILES = [
     "skillGroups_en.csv",
 ]
 
-# Target occupations of the Semester 1 pilot (DATASET_SPEC §38) and the
-# patterns used to search ESCO preferred + alternative labels.
+# Target occupations and the patterns used to search ESCO preferred + alternative
+# labels. Pilot targets (DATASET_SPEC §38) first, then the example job titles of
+# every career family in the thesis (appendix B, ADR 0014). A match only makes a
+# candidate; the researcher decides include / exclude and the career family in
+# esco/occupation_selection.csv.
 TARGETS = {
     "Front-end Developer": r"front[\s-]?end",
     "Back-end Developer": r"back[\s-]?end",
@@ -44,6 +47,40 @@ TARGETS = {
     "Web Developer": r"\bweb developer",
     "Web Application Developer": r"\bweb application developer",
     "UI/UX Designer": r"\bui\b|\bux\b|user interface|user experience",
+    # CF01 Film & Video Production
+    "Camera Operator": r"camera operator|cameraman|camerawoman|videographer|cinematographer",
+    "Director/Producer": r"\b(film|video|motion picture|television|tv|movie|broadcast)\b.*\b(director|producer)\b",
+    # CF02 Post-Production & Motion/VFX
+    "Video Editor": r"\b(video|film|motion picture)\b.*\beditor\b",
+    "Motion Graphic Designer": r"motion graphic|visual effects|\bvfx\b|compositor",
+    # CF03 Broadcast & Audio
+    "Sound Engineer": r"\b(sound|audio)\b.*\b(engineer|technician|editor|designer|operator)\b|broadcast technician",
+    # CF04 Advertising & Creative
+    "Copywriter": r"copy ?writer",
+    "Account Executive": r"\badvertising\b|media planner|media buyer",
+    # CF05 Digital Marketing & Content
+    "Content Creator": r"content (creator|writer|producer|developer)|social media",
+    "Digital Marketer": r"digital market|online market|internet market",
+    # CF06 PR & Corporate Communication
+    "Public Relations Officer": r"public relations|corporate communication|communications? (officer|manager)",
+    # CF07 Graphic & Visual Communication
+    "Graphic Designer": r"graphic (designer|artist)|visual designer",
+    # CF08 Packaging & Print Design
+    "Packaging Designer": r"packaging",
+    # CF09 Prepress & Print Production
+    "Prepress Technician": r"pre-?press|imagesetter|plate ?maker",
+    "Print Production Officer": r"\bprint(ing)?\b.*\b(production|operator|technician|supervisor|machine|studio)\b",
+    # CF12 Web Content & Marketing
+    "Web Content Manager": r"web content|online content|webmaster",
+    "SEO Specialist": r"\bseo\b|\bsearch engine",
+    # CF13 Game Design & Production
+    "Game Designer": r"\bgames? (designer|producer)|level designer",
+    "Game Tester": r"\bgames? tester|\bgames?\b.*quality assurance",
+    # CF14 Game Development & Technical
+    "Game Developer": r"\b(video )?games? (developer|programmer|engineer)",
+    # CF15 Game Art & Animation
+    "3D Artist": r"\b3d (artist|modell?er|animator)",
+    "2D/Concept Artist": r"concept artist|\b2d (artist|animator)|\banimator\b",
 }
 
 # Skill category rules (ADR 0010 addendum, Phase 2 decision A).
@@ -55,6 +92,11 @@ CATEGORY_RULES = [
     ("R4", ("02",), "CREATIVE"),
     ("R5", ("06", "S5", "S7"), "TECHNICAL"),
     ("R6", ("S2", "03"), "OTHER"),
+    # Added for the 15 career families (ADR 0014). Checked after R1-R6, so the
+    # categories of the pilot skills do not change.
+    ("R7", ("S8", "07", "05"), "TECHNICAL"),  # equipment, engineering, science/maths
+    ("R8", ("T4",), "COMMUNICATION"),          # transversal social & communication
+    ("R9", ("S6", "S3", "T", "10", "00"), "OTHER"),
 ]
 
 
@@ -194,7 +236,7 @@ def build_skills(raw, included_uris):
     pilot_names = {skills_by_uri[u]["preferredLabel"] for u in skill_uris}
     unknown = sorted(set(overrides) - pilot_names)
     if unknown:
-        fail(f"category_overrides.csv lists skills outside the pilot set: {unknown}")
+        fail(f"category_overrides.csv lists skills outside the included skill set: {unknown}")
 
     skill_rows = []
     for uri in skill_uris:
@@ -265,7 +307,7 @@ def write_metadata(name, description, coverage, records, processing_method, chec
         "processing_method": processing_method,
         # optional fields (ADR 0006 §4)
         "processing_version": PROCESSING_VERSION,
-        "schema_version": "migrations 001-021",
+        "schema_version": "migrations 001-033",
         "notes": notes,
         # raw file fingerprints so the same download can be verified (ADR 0010 §5)
         "source_files": checksums,
@@ -309,18 +351,19 @@ def main() -> None:
               ["occupation_name", "skill_name", "relation_type", "source"], rel_rows)
 
     print("Writing metadata")
-    method_occ = ("Keyword search of ESCO preferred/alternative labels for the DATASET_SPEC §38 pilot targets, "
+    method_occ = ("Keyword search of ESCO preferred/alternative labels for the target job titles of the 15 career "
+                  "families (DATASET_SPEC §38 pilot + thesis appendix B, ADR 0014), "
                   "researcher review with recorded reasons (scripts/dataset/esco/occupation_selection.csv), "
                   "career family assigned in the review; ESCO altLabels kept as aliases unless ambiguous.")
     write_metadata("occupation",
-                   "Pilot occupation framework (Semester 1, Web Full Stack) from ESCO",
-                   "CF10 Web Development, CF11 UI/UX & Digital Product",
+                   "Occupation framework of the 15 career families from ESCO",
+                   ", ".join(sorted({r["career_family_code"] for r in occ_rows})),
                    len(occ_rows), method_occ, checksums,
                    f"{len(occ_alias_rows)} aliases. Back-end / Full-stack Developer not in ESCO; "
                    "considered in Phase 3 from job postings (ADR 0010 §9).")
     write_metadata("skill",
-                   "Skills related (essential or optional) to the pilot occupations in ESCO",
-                   "All ESCO skills linked to the pilot occupations",
+                   "Skills related (essential or optional) to the included occupations in ESCO",
+                   "All ESCO skills linked to the included occupations",
                    len(skill_rows),
                    "skill_name = ESCO preferredLabel; category by ESCO skill-hierarchy rules R1-R6 in priority order "
                    "plus reviewed overrides (scripts/dataset/esco/category_overrides.csv); aliases = ESCO altLabels "
@@ -329,8 +372,8 @@ def main() -> None:
                    f"{len(skill_alias_rows)} aliases kept, {len(skill_dropped)} dropped. "
                    "Technologies missing from ESCO (e.g. React, Node.js, Figma) are added in Phase 3.")
     write_metadata("occupation_skill",
-                   "Occupation-skill relations of the pilot occupations from ESCO",
-                   "Pilot occupations x related ESCO skills",
+                   "Occupation-skill relations of the included occupations from ESCO",
+                   "Included occupations x related ESCO skills",
                    len(rel_rows),
                    "All ESCO relations kept without filtering; relation type stored in source "
                    "('ESCO v1.2.1: essential|optional'). importance and demand left NULL (ADR 0010 §3).",
