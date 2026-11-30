@@ -7,6 +7,6 @@
 
 INSERT INTO dataset_version (dataset_name, version_name, source_description, collected_at, record_count, description) VALUES
     ('occupation', '2026.02', 'ESCO v1.2.1 (https://esco.ec.europa.eu), classification, English, CSV', '2026-10-05'::timestamptz, 73, 'Occupation framework of the 15 career families from ESCO'),
-    ('skill', '2026.02', 'ESCO v1.2.1 (https://esco.ec.europa.eu), classification, English, CSV', '2026-10-05'::timestamptz, 1195, 'Skills related (essential or optional) to the included occupations in ESCO'),
+    ('skill', '2026.02', 'ESCO v1.2.1 (https://esco.ec.europa.eu), classification, English, CSV', '2026-10-05'::timestamptz, 1236, 'Skills related (essential or optional) to the included occupations in ESCO'),
     ('occupation_skill', '2026.02', 'ESCO v1.2.1 (https://esco.ec.europa.eu), classification, English, CSV', '2026-10-05'::timestamptz, 3580, 'Occupation-skill relations of the included occupations from ESCO')
 ON CONFLICT ON CONSTRAINT uq_dataset_version DO NOTHING;

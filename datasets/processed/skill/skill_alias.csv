@@ -5,6 +5,7 @@ skill_name,alias
 3D modelling,3D rendering
 3D modelling,3D representation
 3D modelling,three-dimensional modelling
+3D modelling,โมเดล 3 มิติ
 3D printing process,3D Printing
 3D texturing,3D Surface Texturing Techniques
 3D texturing,3D texturing process
@@ -143,15 +144,24 @@ adjust video transmissions,modify video transmissions
 administer ICT system,administer network and system
 administer ICT system,administer system
 administer ICT system,operate system
+Adobe After Effects,After Effect
+Adobe After Effects,After Effects
+Adobe Animate,Adobe Flash
 adobe creative suite,Adobe Creative Cloud
 Adobe Illustrator,Adobe Illustrator CC
+Adobe Illustrator,Illustrator
+Adobe InDesign,InDesign
 Adobe Photoshop,Adobe Photoshop CC
+Adobe Photoshop,Photoshop
 Adobe Photoshop Lightroom,Adobe Photoshop Lightroom for 2D raster generation
 Adobe Photoshop Lightroom,Adobe Photoshop Lightroom for 2D Raster Graphics Generation
 Adobe Photoshop Lightroom,Adobe Photoshop Lightroom for 2D Vector Graphics Creation
 Adobe Photoshop Lightroom,Adobe Photoshop Lightroom for 2D vector graphics generation
 Adobe Photoshop Lightroom,Adobe Photoshop Lightroom for digital editing
 Adobe Photoshop Lightroom,Adobe Photoshop Lightroom graphical ICT tool
+Adobe Photoshop Lightroom,Lightroom
+Adobe Premiere Pro,Adobe Premiere
+Adobe Premiere Pro,Premiere
 advertising techniques,advertising approaches
 advertising techniques,advertising methods
 advertising techniques,advertising performance
@@ -632,6 +642,9 @@ augmented reality,AR creation process
 augmented reality,AR techniques
 augmented reality,augmented reality creation process
 augmented reality,augmented reality techniques
+Autodesk 3ds Max,3D Studio Max
+Autodesk 3ds Max,3ds Max
+Autodesk 3ds Max,Autodesk 3D Studio Max
 behavioural science,behavioral research
 behavioural science,psychology of behavior
 behavioural science,study of human behavior
@@ -825,6 +838,7 @@ check quality of raw materials,review quality of raw materials
 check quality of raw materials,test grade of base resources and materials
 check quality of raw materials,test quality of raw materials
 check quality of raw materials,test the quality of raw materials at reception
+Cinema 4D,C4D
 cinematography,camerawork
 clean equipment,clean apparatus
 clean equipment,clean machinery
@@ -889,6 +903,7 @@ colour grade images with digital intermediate,colour grade images with DI
 colour grading,altering and enhancing colour
 colour grading,color grading
 colour grading,knowledge of colour grading
+colour grading,แก้สีวิดีโอ
 Common Lisp,Common Lisp programming language
 communicate during show,communicate effectively during a live show
 communicate during show,communicate efficiently during a performance
@@ -1039,8 +1054,10 @@ conduct public presentations,give presentations to the public
 conduct public presentations,give public presentations
 conduct public presentations,giving presentations to the public
 conduct public presentations,giving public presentations
+conduct public presentations,presentation skills
 conduct public presentations,public presentations conducting
 conduct public presentations,public presentations giving
+conduct public presentations,นำเสนองาน
 conduct qualitative research,apply qualitative research methods
 conduct quantitative research,apply quantitative research methods
 conduct research interview,administer research interviews
@@ -1352,6 +1369,8 @@ create production schedules,make production schedules
 create production schedules,set production schedules
 create production schedules,write production schedules
 create prototype of user experience solutions,UX
+create prototype of user experience solutions,UX design
+create prototype of user experience solutions,ออกแบบ UX
 create puppets,construct puppet forms
 create puppets,create a puppet
 create puppets,create string puppets
@@ -1379,6 +1398,7 @@ create special effects,use various resources for special effects
 create storyboards,create a storyboard
 create storyboards,create and map the story line
 create storyboards,develop a storyboard
+create storyboards,storyboard
 create subtitles,creating subtitles
 create subtitles,draft subtitles
 create subtitles,establish subtitles
@@ -1386,6 +1406,8 @@ create subtitles,make subtitles
 create subtitles,write subtitles
 create website wireframe,develop website wireframe
 create website wireframe,set up website wireframe
+create website wireframe,wireframe
+create website wireframe,wireframing
 creatively use digital technologies,use digital technologies for cognitive tasks
 creatively use digital technologies,use digital technologies for problem-solving in digital environments
 creatively use digital technologies,use digital technologies for process innovation
@@ -1426,6 +1448,7 @@ data protection,protection of data
 data protection,protection of private data
 data protection,protection of private information
 data visualisation software,data presentation software
+DaVinci Resolve,DaVinci
 de-rig electronic equipment,de-rigging electronic equipment
 de-rig electronic equipment,disassemble electronic equipment
 de-rig electronic equipment,disconnect electronic equipment
@@ -1539,6 +1562,7 @@ design package,designing a package
 design package,develop package
 design package,model package
 design package,produce package
+design package,ออกแบบบรรจุภัณฑ์
 design principles,basis of design principles
 design principles,engineering design principles
 design principles,range of design principles
@@ -1557,6 +1581,8 @@ design puppets,design of puppets
 design puppets,designing puppets
 design user interface,design user interface specifications
 design user interface,design user interfaces
+design user interface,UI design
+design user interface,ออกแบบ UI
 design web-based courses,design online classes
 design web-based courses,prepare online classes
 desktop publishing,DTP
@@ -1598,11 +1624,13 @@ develop an artistic framework,develop artistic research framework
 develop an artistic framework,developing artistic framework
 develop an artistic framework,generate artistic framework
 develop an artistic framework,produce artistic framework
+develop animations,animation
 develop animations,design animations
 develop animations,design graphics and animation
 develop animations,develop an animation
 develop animations,develop animated models
 develop animations,developing animations
+develop animations,แอนิเมชัน
 develop artistic educational activities,arrange library educational programs
 develop artistic educational activities,create library educational programs
 develop artistic educational activities,develop activities that are educational
@@ -1770,10 +1798,14 @@ digital game creation systems,Unigine
 digital game creation systems,video game engine
 digital game creation systems,videogame engine
 digital game genres,mechanics of digital games
+digital marketing techniques,digital marketing
 digital marketing techniques,on-line marketing techniques
 digital marketing techniques,online ads software
+digital marketing techniques,online marketing
 digital marketing techniques,online marketing techniques
 digital marketing techniques,web marketing techniques
+digital marketing techniques,การตลาดดิจิทัล
+digital marketing techniques,การตลาดออนไลน์
 digital media,digital audio media
 digital media,digital video media
 digital printing,digital printings
@@ -1903,6 +1935,10 @@ edit digital moving images,edit digital footage
 edit digital moving images,edit digital images of animation
 edit digital moving images,edit digital images of movement
 edit digital moving images,edit moving digital images
+edit digital moving images,edit video
+edit digital moving images,video editing
+edit digital moving images,ตัดต่อ
+edit digital moving images,ตัดต่อวิดีโอ
 edit negatives,alter negatives
 edit negatives,edit the negatives
 edit negatives,editing of negatives
@@ -1911,10 +1947,13 @@ edit photographs,edit photos
 edit photographs,edit photos and negatives
 edit photographs,editing photographs
 edit photographs,use photo editing software
+edit recorded sound,audio editing
 edit recorded sound,edit audio recordings
 edit recorded sound,edit recorded sounds
 edit recorded sound,edit sound footage
 edit recorded sound,edit sound recording
+edit recorded sound,sound editing
+edit recorded sound,ตัดต่อเสียง
 edit scripts,copyedit scripts
 edit scripts,correct scripts
 edit scripts,edit script
@@ -2015,6 +2054,7 @@ ensure visual quality of the set,make sure of visual quality of the set
 ergonomics,ergonomy
 ergonomics,human factors and ergonomics
 Erlang,Erlang programming language
+Esko ArtiosCAD,ArtiosCAD
 establish communication with foreign cultures,establish communication with foreign culture
 establish communication with foreign cultures,establish communication with international cultures
 establish communication with foreign cultures,establish foreign culture communication
@@ -2122,6 +2162,7 @@ execute marketing plan,marketing plan execution
 execute marketing plan,undertake marketing plan
 execute software tests,test application
 execute software tests,test programs
+Express.js,ExpressJS
 familiarise with personal directing styles,adapt to director's style
 familiarise with personal directing styles,anticipate personal directing styles
 familiarise with personal directing styles,familiarise with directors' styles
@@ -2144,6 +2185,8 @@ film production process,film production method
 film production process,film production practice
 film production process,film production procedure
 film production process,film production processes
+Final Cut Pro,FCPX
+Final Cut Pro,Final Cut
 financial jurisdiction,finance jurisdiction
 financial jurisdiction,financial authority
 financial jurisdiction,financial control
@@ -2291,6 +2334,8 @@ give live presentation,deliver live presentation
 give live presentation,give a live presentation
 give live presentation,give live presentations
 give live presentation,giving live presentations
+Godot Engine,Godot
+Google Analytics,GA4
 government policy implementation,government policy direction
 government policy implementation,government policy execution
 government policy implementation,government policy introduction
@@ -2312,6 +2357,7 @@ grammar,syntax
 graphic design,graphic designing
 graphic design,graphic designs
 graphic design,visual design
+graphic design,ออกแบบกราฟิก
 graphics editor software,Ability Photopaint
 graphics editor software,ACD Canvas
 graphics editor software,Apache OpenOffice Draw
@@ -2473,6 +2519,7 @@ holography,3D imaging
 holography,holographic imaging
 holography,holographic technique
 holography,holographic technology
+HTML,HTML5
 human-computer interaction,HCI
 human-robot collaboration,human-robot collaborative process
 humanitarian aid actors,disaster relief actors
@@ -3381,6 +3428,8 @@ meet expectations of target audience,meet expectation of target audience
 meet expectations of target audience,meet expectations of target audiences
 meet expectations of target audience,meeting expectations of target audience
 meet expectations of target audience,satisfy expectations of target audience
+Meta Ads Manager,Facebook Ads
+Meta Ads Manager,Facebook Ads Manager
 Microsoft Visio,Microsoft Office Visio
 Microsoft Visio,MS Visio
 Microsoft Visio,Office Visio 2003
@@ -3519,6 +3568,7 @@ monitor stock level,watch stock level
 motion capture,Mo-cap
 motion capture,motion capturing
 motion graphics,motion graphic
+motion graphics,โมชันกราฟิก
 multimedia systems,a multimedia system
 multimedia systems,multimedia arrangement
 multimedia systems,multimedia organisation
@@ -3592,6 +3642,8 @@ neuromarketing techniques,neuromarketing field
 neuromarketing techniques,neuromarketing strategies
 neuromarketing techniques,neuromarketing technologies
 neuromarketing techniques,the field of neuromarketing
+Next.js,NextJS
+Node.js,NodeJS
 NoSQL,NoSQL database management system
 NoSQL,NoSQL non-relational database
 NoSQL,Not Only SQL database management system
@@ -3634,10 +3686,12 @@ online moderation techniques,online moderation methods
 online moderation techniques,online moderation strategies
 OpenEdge Advanced Business Language,OpenEdge Advanced Business Language techniques
 operate 3D computer graphics software,use 3D visualization and processing software
+operate a camera,camera operating
 operate a camera,operate cameras
 operate a camera,operating a camera
 operate a camera,use equipment to capture images
 operate a camera,use photographic or television equipment to capture moving images
+operate a camera,ถ่ายวิดีโอ
 operate an audio mixing console,control a sound mixing console
 operate an audio mixing console,control a sound mixing system live
 operate an audio mixing console,control an audio mixing console
@@ -3914,11 +3968,13 @@ perform business research,conduct business research
 perform business research,do business research
 perform business research,performing business research
 perform copywriting,complete copywriting
+perform copywriting,copywriting
 perform copywriting,copywriting performance
 perform copywriting,implement copywriting
 perform copywriting,perform copy writing
 perform copywriting,performing copywriting
 perform copywriting,undertake copywriting
+perform copywriting,เขียนคำโฆษณา
 perform customers’ needs analysis,complete customers’ needs analysis
 perform customers’ needs analysis,implement customers’ needs analysis
 perform customers’ needs analysis,perform a customers’ needs analysis
@@ -4049,6 +4105,7 @@ photographic processing techniques,photographic processing practices
 photographic processing techniques,photographic processing procedures
 photographic processing techniques,photographic processing systems
 photography,picture taking
+photography,ถ่ายภาพ
 PHP,Hypertext Preprocessor
 PHP,Personal Home Page
 plan art educational activities,coordinate educational art events
@@ -4150,6 +4207,7 @@ polygraphy,printing in polygraphy
 post-processing of photographs,post-processing of a photograph
 post-processing of photographs,post-processing of photos
 post-processing of photographs,the post-processing of photographs
+PostgreSQL,Postgres
 practice humour,deliver comedy
 practice humour,practice humor
 practice humour,practising humour
@@ -4237,7 +4295,9 @@ prepare sound equipment on stage,fit up sound on stage
 prepare sound equipment on stage,fit up stage sound
 prepare sound equipment on stage,fitting sound on stage
 prepress processes,pre-printing processes
+prepress processes,prepress
 prepress processes,prepress process
+prepress processes,งานก่อนพิมพ์
 present arguments persuasively,communicate arguments persuasively
 present arguments persuasively,communicate points of view persuasively
 present arguments persuasively,hold arguments persuasively
@@ -4488,6 +4548,7 @@ psychological concepts,psychological health promotion concepts
 psychological concepts,psychological health protection concepts
 public relations,PR
 public relations,public image
+public relations,ประชาสัมพันธ์
 publishing industry,publishing business
 publishing industry,publishing company
 publishing industry,publishing industries
@@ -4551,6 +4612,8 @@ RAGE (digital game creation systems),RAGE software for digital game creation
 RAGE (digital game creation systems),RAGE software framework
 Rapid application development,Rapid application development methodology
 Rapid application development,Rapid application development model
+React,React.js
+React,ReactJS
 read job ticket instructions,check job ticket instructions
 read job ticket instructions,consult job ticket instructions
 read job ticket instructions,read job ticket’s instructions
@@ -4947,6 +5010,8 @@ Smalltalk (computer programming),Smalltalk programming system
 social media management,computer media management
 social media management,handling of social media strategies
 social media management,management of social media
+social media management,social media
+social media management,โซเชียลมีเดีย
 social media marketing techniques,social media marketing strategies
 social media marketing techniques,strategies for social media marketing
 social media marketing techniques,strategies for social media platforms
@@ -5097,6 +5162,7 @@ style sheet languages,Document Style Semantics and Specification Language
 style sheet languages,Extensible Stylesheet Language
 style sheet languages,Formatted Output Specification Instance
 style sheet languages,SMIL Timesheets
+Substance Painter,Substance 3D Painter
 supervise brand management,brand management supervision
 supervise brand management,manage brand management
 supervise brand management,monitor brand management
@@ -5198,6 +5264,8 @@ Synfig,Synfig Studio
 system backup best practice,backup systems reliability
 system backup best practice,disaster recovery best practice
 systems development life-cycle,application development life-cycle
+Tailwind CSS,Tailwind
+Tailwind CSS,TailwindCSS
 take artistic vision into account,bear artistic vision in mind
 take artistic vision into account,consider artistic vision
 take artistic vision into account,respect artistic vision
@@ -5212,10 +5280,13 @@ tax legislation,tax laws
 tax legislation,tax regulations
 tax legislation,tax rules
 tax legislation,tax statutes
+teamwork principles,team work
+teamwork principles,teamwork
 teamwork principles,teamwork approaches
 teamwork principles,teamwork concepts
 teamwork principles,teamwork methods
 teamwork principles,teamwork principle
+teamwork principles,ทำงานเป็นทีม
 technical drawings,mechanical drawings
 technical drawings,scientific drawings
 technical drawings,specialised drawings
@@ -5264,6 +5335,8 @@ tools for software configuration management,Bcfg2
 tools for software configuration management,cdist
 tools for software configuration management,CFEngine
 tools for software configuration management,git
+tools for software configuration management,GitHub
+tools for software configuration management,GitLab
 tools for software configuration management,ISconf
 tools for software configuration management,Local ConFiGuration system
 tools for software configuration management,NixOS
@@ -5862,6 +5935,8 @@ vocal techniques,vocal practices
 vocal techniques,vocal procedures
 vocal techniques,vocal technique
 vocal techniques,voice techniques
+Vue.js,Vue
+Vue.js,VueJS
 watch scenes,review scenes
 watch scenes,screen scenes
 watch scenes,see scenes

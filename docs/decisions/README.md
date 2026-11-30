@@ -29,6 +29,7 @@
 | [0011](0011-continuous-integration.md) | Continuous Integration ด้วย GitHub Actions: Job ที่ตรวจ, กติกาความปลอดภัย, Branch Protection, ยังไม่ทำ CD | Accepted |
 | [0013](0013-resume-only-redesign.md) | ระบบใช้ Resume อย่างเดียว: ตัด Portfolio, แบบจำลองหลายป้าย 15 กลุ่มอาชีพ, เครื่องมือวิจัยในระบบ, Migration 022–033 | Accepted |
 | [0014](0014-reference-data-15-career-families.md) | ขยาย Reference Dataset (ESCO) เป็น 15 กลุ่มอาชีพ: คำค้นจากภาคผนวก ข, 73 Occupation / 1,195 Skill, กฎหมวด R7–R9, Version 2026.02, ชื่อ CF12 | Accepted |
+| [0015](0015-custom-skills-and-aliases.md) | ทักษะและชื่อเรียกที่ผู้วิจัยเพิ่มเอง: ซอฟต์แวร์ที่ ESCO ไม่มี, คำไทย, คำที่ใช้จริงในเรซูเม่ (`esco/custom_*.csv`) | Accepted |
 
 0001 ถึง 0006 ตัดสินโดยเจ้าของโครงการ (โครงสร้างหลัก) และ Claude (รายละเอียดที่เหลือ ตามคำสั่งให้แก้ความเสี่ยงโดยตรง) เจ้าของโครงการสั่งให้ดำเนินการต่อหลังตรวจว่าไม่ขัดกับชิ้นงาน (2026-09-20) และเปลี่ยนได้ก่อนเริ่มเขียนโค้ดส่วนที่เกี่ยวข้อง
 

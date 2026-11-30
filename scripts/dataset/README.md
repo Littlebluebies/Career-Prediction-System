@@ -28,6 +28,8 @@ PostgreSQL (career_system)
 | `import.py` | รัน `validate.py` ก่อน ถ้าผ่านจึงสร้าง Reference Seed SQL |
 | `esco/occupation_selection.csv` | ผลการตรวจ Candidate Occupation ของผู้วิจัย (include / exclude + Career Family + เหตุผล) |
 | `esco/category_overrides.csv` | ข้อยกเว้นของกฎหมวดหมู่ Skill พร้อมเหตุผล (ADR 0010 §13) |
+| `esco/custom_skills.csv` | ทักษะที่ ESCO ไม่มี (ซอฟต์แวร์, เฟรมเวิร์ก) พร้อมหมวดและเหตุผล (ADR 0015) |
+| `esco/custom_aliases.csv` | คำไทย / คำที่ใช้จริงในเรซูเม่ / ชื่อย่อโปรแกรม ที่ชี้ไปยังทักษะ ESCO หรือ Custom (ADR 0015) |
 
 ## วิธีใช้ (รันจาก Root ของ Repository)
 

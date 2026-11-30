@@ -117,8 +117,9 @@ SELECT pg_temp.check(
 
 SELECT pg_temp.check(
     NOT EXISTS (SELECT 1 FROM skill s
-                WHERE NOT EXISTS (SELECT 1 FROM occupation_skill os WHERE os.skill_id = s.skill_id)),
-    'REF every skill is related to at least one occupation');
+                WHERE NOT EXISTS (SELECT 1 FROM occupation_skill os WHERE os.skill_id = s.skill_id)
+                  AND s.description NOT LIKE 'Custom skill (ADR 0015):%'),
+    'REF every ESCO skill is related to at least one occupation (custom skills link via job postings)');
 
 -- =============================================================
 -- Alias rules (DATASET_SPEC §9.1, §34-35)
