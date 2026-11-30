@@ -19,6 +19,16 @@ Runtime: Python 3.13 (`docs/decisions/0008-runtime-and-dependency-versions.md`)
 | GET | `/health` | Health check (Standard Response Format, API.md §6) | 0 |
 | POST | `/internal/analyze` | Analysis (API.md §35-37) | ยังไม่สร้าง |
 
+## Skill Extraction (`app/extractors/skills.py`, ADR 0013 §4)
+
+| Method | Dictionary | Normalisation |
+| --- | --- | --- |
+| `PROPOSED` | ชื่อมาตรฐาน + ชื่อเรียกอื่น (`datasets/processed/skill/`) | NFKC, ตัวพิมพ์เล็ก, เครื่องหมาย → ช่องว่าง |
+| `BASELINE` (Exact Match) | ชื่อมาตรฐานอย่างเดียว | ตัวพิมพ์เล็กอย่างเดียว |
+
+- จับคู่ทั้งคำ และเลือกคำที่ยาวที่สุดก่อน คำที่ยาวไม่เกิน 3 ตัว (เช่น `PR`, `AR`) ต้องตรงตัวพิมพ์
+- Test: `python -m unittest discover -s tests -t .` (รันใน `services/ai`, ใช้ Standard Library)
+
 ## Environment Variables
 
 | Variable | Default | หน้าที่ |
