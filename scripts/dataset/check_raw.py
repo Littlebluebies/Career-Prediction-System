@@ -41,19 +41,19 @@ SEARCH_KEYWORDS = {  # COLLECTION_GUIDE.md §2 (15 groups, ADR 0012 addendum 202
     "web developer", "web application developer", "web programmer",
     # CF11
     "ux ui designer", "ui designer", "ux designer", "web designer",
-    "videographer", "camera operator", "ช่างภาพวิดีโอ", "producer", "ผู้กำกับ",  # CF01
+    "videographer", "ช่างภาพวิดีโอ", "video producer", "ผู้กำกับ", "cameraman",  # CF01
     "video editor", "ตัดต่อวิดีโอ", "motion graphic", "vfx",  # CF02
-    "sound engineer", "audio engineer", "ช่างเสียง",  # CF03
-    "copywriter", "creative", "account executive",  # CF04
-    "content creator", "digital marketing", "social media",  # CF05
-    "public relations", "ประชาสัมพันธ์", "corporate communication",  # CF06
-    "graphic designer", "กราฟิกดีไซเนอร์",  # CF07
+    "sound engineer", "audio engineer", "ช่างเสียง", "broadcast engineer",  # CF03
+    "copywriter", "ก๊อปปี้ไรเตอร์", "creative director", "art director", "account executive",  # CF04
+    "digital marketing", "content creator", "social media", "การตลาดออนไลน์",  # CF05
+    "public relations", "corporate communication", "สื่อสารองค์กร", "ประชาสัมพันธ์",  # CF06
+    "graphic designer", "กราฟิก", "กราฟฟิก",  # CF07
     "packaging designer", "ออกแบบบรรจุภัณฑ์",  # CF08
-    "prepress", "print production", "ฝ่ายผลิตงานพิมพ์",  # CF09
-    "seo specialist", "web content", "content editor",  # CF12
-    "game designer", "game tester", "game qa",  # CF13
-    "game developer", "unity developer", "unreal developer",  # CF14
-    "3d artist", "2d artist", "concept artist", "animator",  # CF15
+    "prepress", "print production", "งานพิมพ์",  # CF09
+    "seo", "content writer", "web content", "content editor",  # CF12
+    "game designer", "game tester", "game qa", "ทดสอบเกม",  # CF13
+    "game developer", "game programmer", "unity", "unreal",  # CF14
+    "3d artist", "2d artist", "concept artist", "animator", "แอนิเมชัน",  # CF15
 }
 REQUIRED = ["posting_ref", "source", "source_url", "search_keyword", "date_collected", "job_title", "company"]
 TEXT_COLUMNS = ["responsibilities", "requirements", "description", "company", "job_title", "notes"]

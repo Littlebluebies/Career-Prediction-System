@@ -78,15 +78,8 @@ const COLUMNS = ["source", "source_url", "search_keyword", "date_collected", "da
 const REQUIRED = ["source", "source_url", "search_keyword", "date_collected", "job_title", "company"];
 const TEXT = ["responsibilities", "requirements", "description", "job_title", "company", "notes"];
 
-// Suggestions only (HANDOFF §5). check_raw.py SEARCH_KEYWORDS is the list that is enforced.
-const KEYWORDS = ["videographer", "camera operator", "ช่างภาพวิดีโอ", "producer", "ผู้กำกับ",
-  "video editor", "ตัดต่อวิดีโอ", "motion graphic", "vfx", "sound engineer", "audio engineer", "ช่างเสียง",
-  "copywriter", "creative", "account executive", "content creator", "digital marketing", "social media",
-  "public relations", "ประชาสัมพันธ์", "corporate communication", "graphic designer", "กราฟิกดีไซเนอร์",
-  "packaging designer", "ออกแบบบรรจุภัณฑ์", "prepress", "print production", "ฝ่ายผลิตงานพิมพ์",
-  "ux ui designer", "ui designer", "ux designer", "web designer", "seo specialist", "web content",
-  "content editor", "game designer", "game tester", "game qa", "game developer", "unity developer",
-  "unreal developer", "3d artist", "2d artist", "concept artist", "animator"];
+// Suggestions only (COLLECTION_GUIDE.md §2). check_raw.py SEARCH_KEYWORDS is the list that is enforced.
+const KEYWORDS = ["ux ui designer", "ui designer", "ux designer", "web designer", "videographer", "ช่างภาพวิดีโอ", "video producer", "ผู้กำกับ", "cameraman", "video editor", "ตัดต่อวิดีโอ", "motion graphic", "vfx", "sound engineer", "audio engineer", "ช่างเสียง", "broadcast engineer", "copywriter", "ก๊อปปี้ไรเตอร์", "creative director", "art director", "account executive", "digital marketing", "content creator", "social media", "การตลาดออนไลน์", "public relations", "corporate communication", "สื่อสารองค์กร", "ประชาสัมพันธ์", "graphic designer", "กราฟิก", "กราฟฟิก", "packaging designer", "ออกแบบบรรจุภัณฑ์", "prepress", "print production", "งานพิมพ์", "seo", "content writer", "web content", "content editor", "game designer", "game tester", "game qa", "ทดสอบเกม", "game developer", "game programmer", "unity", "unreal", "3d artist", "2d artist", "concept artist", "animator", "แอนิเมชัน"];
 
 // Same personal-data patterns as check_raw.py PII_PATTERNS, widened to cover the whole value.
 const PII = [

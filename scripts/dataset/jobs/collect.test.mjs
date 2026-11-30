@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const html = readFileSync(new URL("./collect.html", import.meta.url), "utf8");
 const ctx = {};
 vm.runInNewContext(html.match(/<script>([\s\S]*)<\/script>/)[1] +
-  ";Object.assign(this, { splitSections, removePii, sourceFromUrl, problems, toHtml, toTsv, COLUMNS });", ctx);
+  ";Object.assign(this, { splitSections, removePii, sourceFromUrl, problems, toHtml, toTsv, COLUMNS, KEYWORDS });", ctx);
 const { splitSections, removePii, sourceFromUrl, problems, toHtml, toTsv, COLUMNS } = ctx;
 
 // Sections: headings kept in their section, benefits / contact dropped
@@ -107,10 +107,20 @@ const prog = gs.progressRows("Sheet1");
 assert.equal(prog.length, 17);
 assert.equal(gs.GROUPS.length, 15);
 assert.equal(prog[11][0], "CF10");
-assert.equal(prog[11][3], `=SUMPRODUCT(REGEXMATCH('Sheet1'!$G$2:$G&"","(?i)"&$C12)*(REGEXMATCH('Sheet1'!$P$2:$P&"","(?i)^exclude:")=FALSE))`);
+assert.equal(prog[11][3], `=SUMPRODUCT(REGEXMATCH('Sheet1'!$G$2:$G&"","(?i)"&$I12)*(REGEXMATCH('Sheet1'!$P$2:$P&"","(?i)^exclude:")=FALSE))`);
 assert.match(prog[11][4], /\*\('Sheet1'!\$B\$2:\$B="JobsDB"\)\)$/);
 assert.equal(prog[11][6], "=MAX(0,30-D12)");
 assert.match(gs.progressRows("it's")[2][3], /'it''s'!/); // quote in tab name escaped
+assert.equal(prog[11][2], "(หยุดเก็บแล้ว)"); // C = search words
+assert.equal(prog[13][2], "seo, content writer, web content, content editor");
+assert.equal(prog[11][8], gs.GROUPS[9][2]); // I = counting pattern
+assert.ok(prog.every((r) => r.length === 9));
 for (const [, , p] of gs.GROUPS) new RegExp(p, "i"); // every pattern compiles
+
+// Search words: the progress tab and collect.html suggest only words check_raw.py accepts
+const checkRaw = readFileSync(new URL("../check_raw.py", import.meta.url), "utf8");
+const inCheckRaw = (k) => checkRaw.includes(`"${k}"`);
+for (const g of gs.GROUPS) if (g[0] !== "CF10") for (const k of g[3].split(", ")) assert.ok(inCheckRaw(k), "check_raw.py lacks " + k);
+for (const k of ctx.KEYWORDS) assert.ok(inCheckRaw(k), "check_raw.py lacks " + k);
 
 console.log("collect.html + sheet_append.gs: all checks passed");

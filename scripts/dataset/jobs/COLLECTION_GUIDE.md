@@ -26,23 +26,23 @@
 
 คำค้น (ใช้ชื่อตำแหน่งกว้างๆ ไม่ใช้ชื่อเทคโนโลยี เพื่อไม่ให้ผลเอียงไปทางเทคโนโลยีใดเทคโนโลยีหนึ่ง) ใช้ตามลำดับในแต่ละกลุ่ม เก็บกลุ่มตามลำดับ: CF11, CF12 → CF05, CF07, CF02, CF04, CF06 → CF01, CF08, CF09, CF03 → CF13–CF15
 
-| กลุ่ม | ชื่อ | คำค้น (ตามลำดับ) | หมายเหตุ |
+| กลุ่ม | ชื่อ | คำค้น (ตามลำดับ ใช้ชุดเดียวกันทั้ง JobsDB และ JobThai) | หมายเหตุ |
 | --- | --- | --- | --- |
-| CF01 | Film & Video Production | `videographer`, `camera operator`, `ช่างภาพวิดีโอ`, `producer`, `ผู้กำกับ` | |
-| CF02 | Post-Production & Motion/VFX | `video editor`, `ตัดต่อวิดีโอ`, `motion graphic`, `vfx` | |
-| CF03 | Broadcast & Audio | `sound engineer`, `audio engineer`, `ช่างเสียง` | |
-| CF04 | Advertising & Creative | `copywriter`, `creative`, `account executive` | AE เฉพาะเอเจนซีโฆษณาหรือสื่อ ไม่เอา AE ฝ่ายขาย |
-| CF05 | Digital Marketing & Content | `content creator`, `digital marketing`, `social media` | |
-| CF06 | PR & Corporate Communication | `public relations`, `ประชาสัมพันธ์`, `corporate communication` | |
-| CF07 | Graphic & Visual Communication | `graphic designer`, `กราฟิกดีไซเนอร์` | |
-| CF08 | Packaging & Print Design | `packaging designer`, `ออกแบบบรรจุภัณฑ์` | |
-| CF09 | Prepress & Print Production | `prepress`, `print production`, `ฝ่ายผลิตงานพิมพ์` | |
+| CF01 | Film & Video Production | `videographer`, `ช่างภาพวิดีโอ`, `video producer`, `ผู้กำกับ`, `cameraman` |  |
+| CF02 | Post-Production & Motion/VFX | `video editor`, `ตัดต่อวิดีโอ`, `motion graphic`, `vfx` |  |
+| CF03 | Broadcast & Audio | `sound engineer`, `audio engineer`, `ช่างเสียง`, `broadcast engineer` |  |
+| CF04 | Advertising & Creative | `copywriter`, `ก๊อปปี้ไรเตอร์`, `creative director`, `art director`, `account executive` | AE เฉพาะเอเจนซีโฆษณาหรือสื่อ ไม่เอา AE ฝ่ายขาย |
+| CF05 | Digital Marketing & Content | `digital marketing`, `content creator`, `social media`, `การตลาดออนไลน์` |  |
+| CF06 | PR & Corporate Communication | `public relations`, `corporate communication`, `สื่อสารองค์กร`, `ประชาสัมพันธ์` | `ประชาสัมพันธ์` อาจเจอพนักงานต้อนรับ ซึ่งนอกขอบเขต ไม่เก็บ |
+| CF07 | Graphic & Visual Communication | `graphic designer`, `กราฟิก`, `กราฟฟิก` | JobThai สะกดได้ทั้ง กราฟิก / กราฟฟิก จึงค้นทั้งสองคำ |
+| CF08 | Packaging & Print Design | `packaging designer`, `ออกแบบบรรจุภัณฑ์` |  |
+| CF09 | Prepress & Print Production | `prepress`, `print production`, `งานพิมพ์` | `งานพิมพ์` เจอตำแหน่งทั่วไปในโรงพิมพ์ด้วย เก็บเฉพาะงานผลิตงานพิมพ์ |
 | CF10 | Web Development | (หยุดแล้ว 2026-11-30 มีประมาณ 116) | เจอระหว่างค้นกลุ่มอื่นยังเก็บได้ |
 | CF11 | UI/UX & Digital Product | `ux ui designer`, `ui designer`, `ux designer`, `web designer` | |
-| CF12 | Web Content & Marketing | `seo specialist`, `web content`, `content editor` | |
-| CF13 | Game Design & Production | `game designer`, `game tester`, `game qa` | |
-| CF14 | Game Development & Technical | `game developer`, `unity developer`, `unreal developer` | |
-| CF15 | Game Art & Animation | `3d artist`, `2d artist`, `concept artist`, `animator` | |
+| CF12 | Web Content & Marketing | `seo`, `content writer`, `web content`, `content editor` | `seo` ครอบคลุม SEO Specialist / Executive / Content |
+| CF13 | Game Design & Production | `game designer`, `game tester`, `game qa`, `ทดสอบเกม` |  |
+| CF14 | Game Development & Technical | `game developer`, `game programmer`, `unity`, `unreal` | `unity` / `unreal` เจอทั้ง Developer และ Artist เก็บได้ทั้งคู่ (CF15) |
+| CF15 | Game Art & Animation | `3d artist`, `2d artist`, `concept artist`, `animator`, `แอนิเมชัน` |  |
 
 คำค้นของ CF10 เดิม (`frontend developer`, `front-end developer`, `ui developer`, `backend developer`, `back-end developer`, `full stack developer`, `fullstack developer`, `web developer`, `web application developer`, `web programmer`) ยังอยู่ใน `check_raw.py` เพื่อตรวจแถวเก่า
 
