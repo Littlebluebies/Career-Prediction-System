@@ -1,0 +1,7 @@
+# Offline model training only (training/, Phase 6). Not installed in the service image.
+# Pinned with == (ENVIRONMENT_SETUP §11).
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+xgboost==3.0.2
