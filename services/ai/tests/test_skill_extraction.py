@@ -74,6 +74,14 @@ class RealDictionary(unittest.TestCase):
         self.assertLessEqual(baseline, proposed)
         self.assertIn("public relations", proposed)
 
+    def test_custom_skills_and_aliases(self):
+        """Software names and Thai wording from esco/custom_*.csv (ADR 0015)."""
+        text = "ใช้ Premiere, After Effects และ Figma ตัดต่อวิดีโอ ทำงานเป็นทีม, ReactJS + NodeJS"
+        proposed, baseline = self.ex["PROPOSED"].find(text), self.ex["BASELINE"].find(text)
+        self.assertLessEqual({"Adobe Premiere Pro", "Adobe After Effects", "Figma", "React", "Node.js",
+                              "edit digital moving images", "teamwork principles"}, proposed)
+        self.assertEqual(baseline, {"Figma"})
+
 
 if __name__ == "__main__":
     unittest.main()

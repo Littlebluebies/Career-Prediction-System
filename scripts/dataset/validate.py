@@ -98,7 +98,7 @@ def run_checks(data: dict[str, list[dict[str, str]]]) -> int:
     bad_type = sorted({x["relation_type"] for x in rel_rows} - RELATION_TYPES)
     r.check(not bad_type, "validity: relation_type is essential or optional", bad_type)
     bad_rule = [s["skill_name"] for s in skill
-                if not re.match(r"^(R[1-9] \S+|OVERRIDE: .+)$", s["category_rule"])]
+                if not re.match(r"^(R[1-9] \S+|OVERRIDE: .+|CUSTOM: .+)$", s["category_rule"])]
     r.check(not bad_rule, "validity: every category has a recorded rule or override reason (§34)",
             bad_rule[:5])
 
@@ -133,8 +133,10 @@ def run_checks(data: dict[str, list[dict[str, str]]]) -> int:
     r.check(not orphan, "reference: occupation_skill.occupation_name exists", orphan[:5])
     orphan = sorted({x["skill_name"] for x in rel_rows} - skill_names)
     r.check(not orphan, "reference: occupation_skill.skill_name exists", orphan[:5])
-    unused = sorted(skill_names - {x["skill_name"] for x in rel_rows})
-    r.check(not unused, "reference: every skill is related to at least one occupation", unused[:5])
+    # custom skills (ADR 0015) get occupation links from job postings, not from ESCO
+    esco_skills = {s["skill_name"] for s in skill if not s["source_identifier"].startswith("custom:")}
+    unused = sorted(esco_skills - {x["skill_name"] for x in rel_rows})
+    r.check(not unused, "reference: every ESCO skill is related to at least one occupation", unused[:5])
     no_essential = sorted(occ_names - {x["occupation_name"] for x in rel_rows
                                        if x["relation_type"] == "essential"})
     r.check(not no_essential, "reference: every occupation has at least one essential skill", no_essential)
@@ -142,8 +144,10 @@ def run_checks(data: dict[str, list[dict[str, str]]]) -> int:
     # ---------------- Traceability (§33, §35)
     r.check(all(o["source_identifier"].startswith(ESCO_OCCUPATION_URI) for o in occ),
             "traceability: every occupation has an ESCO occupation URI")
-    r.check(all(s["source_identifier"].startswith(ESCO_SKILL_URI) for s in skill),
-            "traceability: every skill has an ESCO skill URI")
+    r.check(all(s["source_identifier"].startswith(ESCO_SKILL_URI)
+                or (s["source_identifier"].startswith("custom:") and s["category_rule"].startswith("CUSTOM: "))
+                for s in skill),
+            "traceability: every skill has an ESCO skill URI or a recorded custom reason (ADR 0015)")
     included = {c["esco_uri"] for c in candidates if c["decision"] == "include"}
     r.check(included == {o["source_identifier"] for o in occ},
             "traceability: occupation.csv = candidates marked 'include' in the review")

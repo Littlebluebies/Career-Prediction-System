@@ -280,9 +280,44 @@ def build_skills(raw, included_uris):
             name, original = sorted(owners)[0]
             alias_rows.append({"skill_name": name, "alias": original})
 
+    add_custom(skill_rows, alias_rows)
     return (sorted(skill_rows, key=lambda r: r["skill_name"].lower()),
             sorted(alias_rows, key=lambda r: (r["skill_name"].lower(), r["alias"].lower())),
             dropped, relations, skills_by_uri)
+
+
+def add_custom(skill_rows, alias_rows):
+    """Researcher-curated skills ESCO lacks (software, frameworks) and aliases for the
+    wording people actually use in resumes and Thai job postings (ADR 0015)."""
+    names = {r["skill_name"].lower(): r["skill_name"] for r in skill_rows}
+    for c in read_csv(CONFIG / "custom_skills.csv"):
+        name = c["skill_name"].strip()
+        if name.lower() in names:
+            fail(f"custom skill '{name}' already exists (ESCO or duplicate)")
+        if c["category"] not in VALID_CATEGORIES or not c["reason"]:
+            fail(f"custom skill '{name}' needs a valid category and a reason")
+        skill_rows.append({"skill_name": name, "category": c["category"],
+                           "category_rule": f"CUSTOM: {c['reason']}", "esco_skill_type": "",
+                           "source_identifier": f"custom:{name}",
+                           "description": f"Custom skill (ADR 0015): {c['reason']}"})
+        names[name.lower()] = name
+
+    existing = {a["alias"].lower(): a["skill_name"] for a in alias_rows}
+    for c in read_csv(CONFIG / "custom_aliases.csv"):
+        alias, target = c["alias"].strip(), c["skill_name"]
+        if target not in names.values():
+            fail(f"custom alias '{alias}' points to unknown skill '{target}'")
+        if alias.lower() in names:
+            fail(f"custom alias '{alias}' equals a skill name")
+        if not c["reason"]:
+            fail(f"custom alias '{alias}' has no reason")
+        owner = existing.get(alias.lower())
+        if owner == target:
+            continue  # ESCO already has it
+        if owner:
+            fail(f"custom alias '{alias}' already belongs to '{owner}'")
+        alias_rows.append({"skill_name": target, "alias": alias})
+        existing[alias.lower()] = target
 
 
 def build_relations(relations, occupations_by_uri, skills_by_uri):
@@ -365,12 +400,13 @@ def main() -> None:
                    "Skills related (essential or optional) to the included occupations in ESCO",
                    "All ESCO skills linked to the included occupations",
                    len(skill_rows),
-                   "skill_name = ESCO preferredLabel; category by ESCO skill-hierarchy rules R1-R6 in priority order "
+                   "skill_name = ESCO preferredLabel; category by ESCO skill-hierarchy rules R1-R9 in priority order "
                    "plus reviewed overrides (scripts/dataset/esco/category_overrides.csv); aliases = ESCO altLabels "
-                   "minus ambiguous ones (see datasets/processed/skill/dropped_aliases.csv).",
+                   "minus ambiguous ones (see datasets/processed/skill/dropped_aliases.csv); plus researcher-curated "
+                   "skills and aliases ESCO lacks (esco/custom_skills.csv, esco/custom_aliases.csv, ADR 0015).",
                    checksums,
-                   f"{len(skill_alias_rows)} aliases kept, {len(skill_dropped)} dropped. "
-                   "Technologies missing from ESCO (e.g. React, Node.js, Figma) are added in Phase 3.")
+                   f"{len(skill_alias_rows)} aliases kept, {len(skill_dropped)} dropped; "
+                   f"{sum(r['category_rule'].startswith('CUSTOM') for r in skill_rows)} custom skills.")
     write_metadata("occupation_skill",
                    "Occupation-skill relations of the included occupations from ESCO",
                    "Included occupations x related ESCO skills",
