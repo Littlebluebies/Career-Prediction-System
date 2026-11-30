@@ -35,7 +35,7 @@ class TargetPatterns(unittest.TestCase):
             self.assertIn(target, hits(label), label)
 
     def test_generic_titles_do_not_match(self):
-        for label in ("company director", "sales manager", "accountant"):
+        for label in ("company director", "sales manager", "accountant", "research engineer"):
             self.assertEqual(hits(label), [], label)
 
 

@@ -72,7 +72,7 @@ TARGETS = {
     "Print Production Officer": r"\bprint(ing)?\b.*\b(production|operator|technician|supervisor|machine|studio)\b",
     # CF12 Web Content & Marketing
     "Web Content Manager": r"web content|online content|webmaster",
-    "SEO Specialist": r"\bseo\b|search engine",
+    "SEO Specialist": r"\bseo\b|\bsearch engine",
     # CF13 Game Design & Production
     "Game Designer": r"\bgames? (designer|producer)|level designer",
     "Game Tester": r"\bgames? tester|\bgames?\b.*quality assurance",
@@ -92,6 +92,11 @@ CATEGORY_RULES = [
     ("R4", ("02",), "CREATIVE"),
     ("R5", ("06", "S5", "S7"), "TECHNICAL"),
     ("R6", ("S2", "03"), "OTHER"),
+    # Added for the 15 career families (ADR 0014). Checked after R1-R6, so the
+    # categories of the pilot skills do not change.
+    ("R7", ("S8", "07", "05"), "TECHNICAL"),  # equipment, engineering, science/maths
+    ("R8", ("T4",), "COMMUNICATION"),          # transversal social & communication
+    ("R9", ("S6", "S3", "T", "10", "00"), "OTHER"),
 ]
 
 
