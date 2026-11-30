@@ -2389,6 +2389,10 @@ MongoDB:
 NOT USED AS MAIN DATABASE
 ```
 
+## 66.1 Resume-only Schema (ADR 0013)
+
+Migration 022–033 เปลี่ยน Schema ตาม `docs/decisions/0013-resume-only-redesign.md` สรุปรายไฟล์อยู่ใน `docs/00-source-of-truth/RESUME_ONLY_DESIGN.md` §8 เมื่อหัวข้อใดในเอกสารนี้ (เช่น §51–§52 และตาราง Portfolio, Evidence, Feedback) ขัดกับ Schema ใหม่ ให้ใช้ Schema ใหม่
+
 ---
 
 # 67. Related Documents

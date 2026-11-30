@@ -27,6 +27,7 @@
 | [0009](0009-phase-1-database-decisions.md) | การตัดสินใจของ Phase 1: เครื่องมือทดสอบ, Convention ของ `major`, ชื่อสาขาใน Seed, Test Database | Accepted |
 | [0010](0010-phase-2-reference-data-decisions.md) | การตัดสินใจของ Phase 2: ESCO, ขอบเขต Pilot, `occupation_skill`, รูปแบบ Version, ข้อมูลดิบ, Python scripts, หมวดหมู่ Skill, Pipeline นำเข้า, แยก DEMO / Reference | Accepted |
 | [0011](0011-continuous-integration.md) | Continuous Integration ด้วย GitHub Actions: Job ที่ตรวจ, กติกาความปลอดภัย, Branch Protection, ยังไม่ทำ CD | Accepted |
+| [0013](0013-resume-only-redesign.md) | ระบบใช้ Resume อย่างเดียว: ตัด Portfolio, แบบจำลองหลายป้าย 15 กลุ่มอาชีพ, เครื่องมือวิจัยในระบบ, Migration 022–033 | Accepted |
 
 0001 ถึง 0006 ตัดสินโดยเจ้าของโครงการ (โครงสร้างหลัก) และ Claude (รายละเอียดที่เหลือ ตามคำสั่งให้แก้ความเสี่ยงโดยตรง) เจ้าของโครงการสั่งให้ดำเนินการต่อหลังตรวจว่าไม่ขัดกับชิ้นงาน (2026-09-20) และเปลี่ยนได้ก่อนเริ่มเขียนโค้ดส่วนที่เกี่ยวข้อง
 
