@@ -86,7 +86,11 @@ jobs:
       - name: Python syntax check
         run: python -m compileall -q -x '[\\/]\.venv[\\/]' services/ai scripts/dataset
 
-      - name: Unit tests (skill extraction, ESCO search targets)
+      # numpy / scikit-learn / xgboost for the Phase 6 training tests
+      - name: Install training dependencies
+        run: python -m pip install -r services/ai/requirements-train.txt
+
+      - name: Unit tests (skill extraction, model training, ESCO search targets)
         run: |
           (cd services/ai && python -m unittest discover -s tests -t .)
           python -m unittest discover -s scripts/dataset/tests
