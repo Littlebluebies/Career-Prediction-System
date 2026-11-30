@@ -5,9 +5,9 @@
 Career Prediction and Skill Gap Analysis System for Mass Communication Technology Students
 Based on Skill Evidence and Labour Market Demand.
 
-ระบบประเมินความเหมาะสมของอาชีพจาก Skills, Resume Evidence, Portfolio Evidence,
-Occupation Knowledge และ Labour Market Demand แล้วแสดง Top 3-5 Career Recommendations
-พร้อมคำอธิบาย, Skill Gap Analysis และ Development Guidance
+ระบบแนะนำกลุ่มอาชีพ 3 อันดับแรกจากทักษะในเรซูเม่ (กรอกผ่านแบบฟอร์มบนเว็บ) ด้วยแบบจำลอง
+แบบหลายป้ายกำกับที่เรียนรู้จากประกาศรับสมัครงาน แล้วแสดง Skill Gap และแนวทางพัฒนา
+ดู `docs/00-source-of-truth/RESUME_ONLY_DESIGN.md` (ADR 0013)
 
 > ระบบไม่ได้รับประกันว่าผู้ใช้จะได้งาน (`CLAUDE.md` §2)
 
@@ -89,4 +89,7 @@ docker compose up --build
 - Phase 0 — Project Setup: ทุก Service Start ได้และติดต่อกันได้ใน Docker Compose ✅
 - Phase 1 — Database: Migration 001-021, Development Seed และ Database Tests (รอ Review)
   ดูวิธีรันใน `database/README.md`
-- ลำดับ Phase ทั้งหมดดูใน `CLAUDE.md` §8
+- Phase 2 — Reference Data: ESCO Pilot Dataset 2026.01 และ Reference Seed ✅
+- Phase 3 — Labour Market Dataset: กำลังทำใน `feature/labour-market`
+- Resume-only Redesign (ADR 0013): Migration 022–033 ตัด Portfolio และเพิ่มตารางของเครื่องมือวิจัย ✅
+  แผน Phase ถัดไปดูใน `docs/00-source-of-truth/RESUME_ONLY_DESIGN.md` §11
