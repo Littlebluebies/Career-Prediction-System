@@ -86,6 +86,15 @@ jobs:
       - name: Python syntax check
         run: python -m compileall -q -x '[\\/]\.venv[\\/]' services/ai scripts/dataset
 
+      # Job posting pipeline (Phase 3) on synthetic rows only: the raw postings
+      # are not in Git (ADR 0012 §2) and the repository is public (ADR 0011).
+      - name: Dataset script tests
+        run: python -m unittest discover -s scripts/dataset/tests -v
+
+      # Collection helper (collect.html + Apps Script), ADR 0012 §15. Node is on the runner.
+      - name: Collection helper tests
+        run: node scripts/dataset/jobs/collect.test.mjs
+
       - name: Validate processed dataset
         run: python scripts/dataset/validate.py
 
