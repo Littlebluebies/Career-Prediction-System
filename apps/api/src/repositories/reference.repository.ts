@@ -27,3 +27,9 @@ export async function searchSkills(q: string, limit: number): Promise<{ skill_na
   );
   return r.rows;
 }
+
+/** Questionnaire part 3 items in display order (empty until the IOC review is done). */
+export async function listSurveyItems(): Promise<{ item_no: number; dimension: string; item_text: string }[]> {
+  const r = await pool.query("SELECT item_no, dimension, item_text FROM survey_item WHERE is_active ORDER BY item_no");
+  return r.rows;
+}
