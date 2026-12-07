@@ -22,7 +22,8 @@ PORT = int(os.getenv("AI_SERVICE_PORT", "8000"))
 IS_DEVELOPMENT = ENVIRONMENT == "development"
 # Processed reference dataset (skills, aliases, occupations). Docker mounts it
 # read-only at /data; locally it is the repository's datasets/processed.
-DATASET_DIR = Path(os.getenv("DATASET_DIR", Path(__file__).resolve().parents[3] / "datasets" / "processed"))
+# (the default is only computed outside Docker, where /app has no parent folders)
+DATASET_DIR = Path(os.getenv("DATASET_DIR") or Path(__file__).resolve().parents[3] / "datasets" / "processed")
 # Phase 6 output folder; unset = reference stand-in model (careers.py)
 MODEL_DIR = os.getenv("MODEL_DIR")
 
