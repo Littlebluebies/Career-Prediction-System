@@ -7,7 +7,7 @@ import { PrintableResume, PrintStep, SurveyStep } from "@/components/flow/finish
 import { type Contact, ResumeForm } from "@/components/flow/resume-form";
 import { ConfirmStep, GapStep, ResultStep } from "@/components/flow/result-steps";
 import { ConsentStep, ProfileStep } from "@/components/flow/start-steps";
-import { StepCard } from "@/components/flow/ui";
+import { Button, StepCard } from "@/components/flow/ui";
 import { api } from "@/lib/api/client";
 import type { CareerFamily, CareerResult, Major, ResumeContent, SuggestedSkill, SurveyItem } from "@/types/flow";
 
@@ -149,9 +149,13 @@ export default function AnalyzePage() {
           <StepCard title="ขอบคุณที่ร่วมการวิจัย" hint={`รหัสอ้างอิงของคุณคือ ${session?.code}`}>
             <p className="text-sm leading-relaxed">
               {surveyItems.length === 0
-                ? "แบบสอบถามยังไม่เปิดในช่วงนี้ คุณปิดหน้านี้ได้เลย"
-                : "บันทึกคำตอบเรียบร้อยแล้ว คุณปิดหน้านี้ได้เลย"}
+                ? "แบบสอบถามยังไม่เปิดในช่วงนี้"
+                : "บันทึกคำตอบเรียบร้อยแล้ว"}{" "}
+              ถ้ายังไม่ได้บันทึกเรซูเม่ กดพิมพ์ได้ก่อนปิดหน้านี้
             </p>
+            <Button variant="ghost" className="self-start" onClick={() => window.print()}>
+              พิมพ์ / บันทึกเรซูเม่เป็น PDF
+            </Button>
           </StepCard>
         )}
       </Shell>
