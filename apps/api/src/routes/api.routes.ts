@@ -10,6 +10,7 @@ export const apiRouter = Router();
 
 apiRouter.get("/reference", reference.getReference);
 apiRouter.get("/skills", reference.getSkills);
+apiRouter.get("/survey-items", reference.getSurveyItems);
 
 apiRouter.post("/sessions", session.createSession);
 

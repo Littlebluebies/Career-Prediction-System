@@ -21,3 +21,11 @@ export async function getSkills(req: Request, res: Response, next: NextFunction)
     next(err);
   }
 }
+
+export async function getSurveyItems(_req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    res.json({ success: true, data: await repo.listSurveyItems() });
+  } catch (err) {
+    next(err);
+  }
+}

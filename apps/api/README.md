@@ -17,6 +17,7 @@ Stack: Node.js 24 + Express 4 + TypeScript + `pg` (ADR 0003, ADR 0008)
 | GET | `/health` | สถานะ backend / database / ai_service (ENVIRONMENT_SETUP §32, §40) | 0 |
 | GET | `/api/v1/reference` | สาขาวิชาและกลุ่มอาชีพ CF01–CF15 สำหรับฟอร์ม | 8 |
 | GET | `/api/v1/skills?q=` | ค้นหาทักษะ (ชื่อหรือชื่อเรียกอื่น) สำหรับช่องเลือกทักษะ | 8 |
+| GET | `/api/v1/survey-items` | ข้อคำถามแบบสอบถามตอนที่ 3 (ว่างจนกว่าจะผ่าน IOC) | 8 |
 | POST | `/api/v1/sessions` | สร้างเซสชัน (`consent: true`, `major_id`) คืน `session_id`, `short_code` | 8 |
 | GET | `/api/v1/sessions/me` | สถานะเซสชันและ `short_code` | 8 |
 | PUT | `/api/v1/sessions/me/profile` | แบบสอบถามตอนที่ 1–2: เพศ, กลุ่มอาชีพเป้าหมาย 1–3 กลุ่ม | 8 |

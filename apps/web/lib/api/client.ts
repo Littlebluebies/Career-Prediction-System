@@ -1,3 +1,12 @@
+import type {
+  CareerFamily,
+  CareerResult,
+  Major,
+  ResumeContent,
+  SkillOption,
+  SuggestedSkill,
+  SurveyItem,
+} from "@/types/flow";
 import type { BackendHealth } from "@/types/health";
 
 // HTTP configuration for calling the Express backend (FOLDER_STRUCTURE §9).
@@ -33,3 +42,57 @@ export async function getBackendHealth(): Promise<BackendHealth> {
   const body = (await response.json()) as SuccessResponse<BackendHealth>;
   return body.data;
 }
+
+// ---------------------------------------------------------------- user flow (/api/v1)
+
+interface ErrorResponse {
+  success: false;
+  error: { code: string; message: string };
+}
+
+/** Error from the API with its code, e.g. SESSION_EXPIRED. */
+export class ApiError extends Error {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+async function request<T>(method: string, path: string, body?: unknown, sessionId?: string): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (sessionId) headers["X-Session-Id"] = sessionId;
+  const response = await fetch(`${requireBaseUrl()}/v1${path}`, {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+    cache: "no-store",
+  });
+  const json = (await response.json().catch(() => null)) as SuccessResponse<T> | ErrorResponse | null;
+  if (!json || !json.success) {
+    throw new ApiError(json?.error.code ?? "HTTP_" + response.status, json?.error.message ?? "Request failed");
+  }
+  return json.data;
+}
+
+export const api = {
+  reference: () => request<{ majors: Major[]; career_families: CareerFamily[] }>("GET", "/reference"),
+  searchSkills: (q: string) => request<SkillOption[]>("GET", `/skills?q=${encodeURIComponent(q)}`),
+  surveyItems: () => request<SurveyItem[]>("GET", "/survey-items"),
+  createSession: (majorId: number) =>
+    request<{ session_id: string; short_code: string }>("POST", "/sessions", { consent: true, major_id: majorId }),
+  saveProfile: (sid: string, gender: string, targetFamilies: string[]) =>
+    request<null>("PUT", "/sessions/me/profile", { gender, target_families: targetFamilies }, sid),
+  saveResume: (sid: string, content: ResumeContent) =>
+    request<{ suggested_skills: SuggestedSkill[] }>("PUT", "/sessions/me/resume", { content }, sid),
+  confirmSkills: (sid: string, skills: string[]) =>
+    request<{ results: CareerResult[] }>("PUT", "/sessions/me/skills", { skills }, sid),
+  saveGapSelection: (sid: string, skills: string[]) =>
+    request<null>("PUT", "/sessions/me/gap-selection", { skills }, sid),
+  task: (sid: string, no: 1 | 2 | 3 | 4, event: "start" | "finish", success?: boolean) =>
+    request<null>("POST", `/sessions/me/tasks/${no}`, { event, success }, sid),
+  saveSurvey: (sid: string, answers: { item_no: number; score: number }[], comment: string) =>
+    request<null>("PUT", "/sessions/me/survey", { answers, comment }, sid),
+};
