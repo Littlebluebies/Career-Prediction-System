@@ -14,7 +14,7 @@ from pathlib import Path
 # ---------------------------------------------------------------- versions
 ESCO_VERSION = "v1.2.1"
 DOWNLOAD_DATE = "2026-10-05"           # date the ESCO package was downloaded
-DATASET_VERSION = "2026.01"            # ADR 0010 §4: YYYY.NN
+DATASET_VERSION = "2026.02"            # ADR 0010 §4: YYYY.NN
 SOURCE_LABEL = f"ESCO {ESCO_VERSION}"  # value of occupation.source
 
 # ---------------------------------------------------------------- paths
@@ -46,7 +46,7 @@ CAREER_FAMILIES = [
     ("CF09", "Prepress & Print Production"),
     ("CF10", "Web Development"),
     ("CF11", "UI/UX & Digital Product"),
-    ("CF12", "Web Content & Growth"),
+    ("CF12", "Web Content & Marketing"),
     ("CF13", "Game Design & Production"),
     ("CF14", "Game Development & Technical"),
     ("CF15", "Game Art & Animation"),

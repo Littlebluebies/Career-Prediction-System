@@ -78,9 +78,12 @@ SELECT pg_temp.check(
     'REF 15 career families (DATABASE.md §19)');
 
 SELECT pg_temp.check(
-    NOT EXISTS (SELECT 1 FROM occupation o JOIN career_family cf USING (career_family_id)
-                WHERE cf.family_code NOT IN ('CF10', 'CF11')),
-    'REF pilot occupations belong to CF10 or CF11 only (ADR 0010 §2)');
+    (SELECT count(DISTINCT career_family_id) FROM occupation) = 15,
+    'REF every one of the 15 career families has at least one ESCO occupation (ADR 0014)');
+
+SELECT pg_temp.check(
+    (SELECT count(*) FROM career_family WHERE family_code = 'CF12' AND family_name = 'Web Content & Marketing') = 1,
+    'REF CF12 is named as in the thesis (ADR 0014)');
 
 SELECT pg_temp.check(
     NOT EXISTS (SELECT 1 FROM occupation
@@ -114,8 +117,9 @@ SELECT pg_temp.check(
 
 SELECT pg_temp.check(
     NOT EXISTS (SELECT 1 FROM skill s
-                WHERE NOT EXISTS (SELECT 1 FROM occupation_skill os WHERE os.skill_id = s.skill_id)),
-    'REF every skill is related to at least one occupation');
+                WHERE NOT EXISTS (SELECT 1 FROM occupation_skill os WHERE os.skill_id = s.skill_id)
+                  AND s.description NOT LIKE 'Custom skill (ADR 0015):%'),
+    'REF every ESCO skill is related to at least one occupation (custom skills link via job postings)');
 
 -- =============================================================
 -- Alias rules (DATASET_SPEC §9.1, §34-35)

@@ -16,7 +16,7 @@ INSERT INTO career_family (family_code, family_name, description) VALUES
     ('CF09', 'Prepress & Print Production',    'DEMO / TEST DATA: initial framework'),
     ('CF10', 'Web Development',                'DEMO / TEST DATA: initial framework'),
     ('CF11', 'UI/UX & Digital Product',        'DEMO / TEST DATA: initial framework'),
-    ('CF12', 'Web Content & Growth',           'DEMO / TEST DATA: initial framework'),
+    ('CF12', 'Web Content & Marketing',        'DEMO / TEST DATA: initial framework'),
     ('CF13', 'Game Design & Production',       'DEMO / TEST DATA: initial framework'),
     ('CF14', 'Game Development & Technical',   'DEMO / TEST DATA: initial framework'),
     ('CF15', 'Game Art & Animation',           'DEMO / TEST DATA: initial framework')

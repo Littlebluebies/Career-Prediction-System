@@ -1,0 +1,42 @@
+skill_name,category,career_family_codes,reason
+Adobe Premiere Pro,SOFTWARE_TOOL,CF02;CF01,Video editing software commonly named in resumes; not in ESCO
+Adobe After Effects,SOFTWARE_TOOL,CF02;CF15,Motion graphics / VFX software; not in ESCO
+Final Cut Pro,SOFTWARE_TOOL,CF02,Video editing software; not in ESCO
+DaVinci Resolve,SOFTWARE_TOOL,CF02,Video editing and colour grading software; not in ESCO
+CapCut,SOFTWARE_TOOL,CF02;CF05,Short-video editing app used for social content; not in ESCO
+Adobe Audition,SOFTWARE_TOOL,CF03,Audio editing software; not in ESCO
+Pro Tools,SOFTWARE_TOOL,CF03,Audio recording and mixing software; not in ESCO
+OBS Studio,SOFTWARE_TOOL,CF03;CF05,Live streaming / broadcast software; not in ESCO
+Adobe InDesign,SOFTWARE_TOOL,CF07;CF09,Layout and publishing software; not in ESCO
+CorelDRAW,SOFTWARE_TOOL,CF07;CF08,Vector graphics software used in print and packaging; not in ESCO
+Canva,SOFTWARE_TOOL,CF05;CF07,Online design tool for social media graphics; not in ESCO
+Esko ArtiosCAD,SOFTWARE_TOOL,CF08,Structural packaging design software; not in ESCO
+Figma,SOFTWARE_TOOL,CF11,UI/UX design and prototyping tool; not in ESCO
+Adobe XD,SOFTWARE_TOOL,CF11,UI/UX design and prototyping tool; not in ESCO
+Google Analytics,SOFTWARE_TOOL,CF05;CF12,Web analytics tool; not in ESCO
+Google Ads,SOFTWARE_TOOL,CF05;CF04,Online advertising platform; not in ESCO
+Meta Ads Manager,SOFTWARE_TOOL,CF05;CF04,Facebook / Instagram advertising platform; not in ESCO
+Blender,SOFTWARE_TOOL,CF15,3D modelling and animation software; not in ESCO
+Autodesk Maya,SOFTWARE_TOOL,CF15,3D modelling and animation software; not in ESCO
+Autodesk 3ds Max,SOFTWARE_TOOL,CF15,3D modelling software; not in ESCO
+Cinema 4D,SOFTWARE_TOOL,CF02;CF15,3D motion graphics software; not in ESCO
+ZBrush,SOFTWARE_TOOL,CF15,Digital sculpting software; not in ESCO
+Substance Painter,SOFTWARE_TOOL,CF15,3D texturing software; not in ESCO
+Adobe Animate,SOFTWARE_TOOL,CF15,2D animation software; not in ESCO
+Toon Boom Harmony,SOFTWARE_TOOL,CF15,2D animation software; not in ESCO
+Clip Studio Paint,SOFTWARE_TOOL,CF15,Illustration and comic / animation software; not in ESCO
+Procreate,SOFTWARE_TOOL,CF15;CF07,Digital illustration app; not in ESCO
+Godot Engine,SOFTWARE_TOOL,CF14,Game engine; not in ESCO
+HTML,TECHNICAL,CF10;CF12,Web markup language named in nearly every web resume; ESCO only has 'use markup languages'
+React,TECHNICAL,CF10,Front-end JavaScript library; not in ESCO
+Next.js,TECHNICAL,CF10,React framework; not in ESCO
+Vue.js,TECHNICAL,CF10,Front-end JavaScript framework; not in ESCO
+Node.js,TECHNICAL,CF10,JavaScript runtime for back-end development; not in ESCO
+Express.js,TECHNICAL,CF10,Node.js web framework; not in ESCO
+Laravel,TECHNICAL,CF10,PHP web framework; not in ESCO
+Tailwind CSS,TECHNICAL,CF10,CSS framework; not in ESCO
+Bootstrap,TECHNICAL,CF10,CSS framework; not in ESCO
+MySQL,TECHNICAL,CF10,Relational database; not in ESCO
+PostgreSQL,TECHNICAL,CF10,Relational database; not in ESCO
+MongoDB,TECHNICAL,CF10,Document database; not in ESCO
+Docker,TECHNICAL,CF10,Container platform; not in ESCO

@@ -1,5 +1,10 @@
 # CLAUDE.md
 
+> **Resume-only redesign (2026-11-30, `docs/decisions/0013-resume-only-redesign.md`):**
+> ระบบใช้ Resume จากแบบฟอร์ม 5 ขั้นอย่างเดียว ไม่มี Portfolio และไม่มีอัปโหลดไฟล์
+> อ่าน `docs/00-source-of-truth/RESUME_ONLY_DESIGN.md` ก่อนเอกสารอื่น เอกสารนี้แทนที่ §2, §6 (Evidence-Based), §8, §14 และ §15 ด้านล่าง
+> Phase 4 เป็นต้นไปให้ใช้แผนใน `RESUME_ONLY_DESIGN.md` §11
+
 # Career Prediction System
 
 ## 1. Project
@@ -49,6 +54,8 @@ Development Guidance
 ก่อนแก้ไขหรือสร้างระบบ ให้ตรวจสอบเอกสารตามลำดับ:
 
 ```text
+RESUME_ONLY_DESIGN.md (ADR 0013)
+        ↓
 PROJECT_SPEC.md
         ↓
 TECH_STACK.md

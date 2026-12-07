@@ -1,8 +1,67 @@
 entity,alias,reason,owners
+occupation,advertising director,ambiguous or equals an occupation name,advertising manager; creative director
+occupation,advertising strategist,ambiguous or equals an occupation name,advertising copywriter; advertising specialist
+occupation,animation supervisor,ambiguous or equals an occupation name,animation director; video and motion picture director
+occupation,audio editor,ambiguous or equals an occupation name,recording studio technician; sound editor
+occupation,audio-video technician,ambiguous or equals an occupation name,audio-visual technician; video technician
+occupation,cgi animator,ambiguous or equals an occupation name,3D animator; animator
+occupation,communications manager,ambiguous or equals an occupation name,communication manager; public relations manager
+occupation,communications officer,ambiguous or equals an occupation name,public relations manager; public relations officer; spokesperson
+occupation,creative director,ambiguous or equals an occupation name,art director
+occupation,executive producer,ambiguous or equals an occupation name,producer; video and motion picture producer
+occupation,film director,ambiguous or equals an occupation name,producer; video and motion picture director
+occupation,film maker,ambiguous or equals an occupation name,video and motion picture director; video and motion picture producer
+occupation,film producer,ambiguous or equals an occupation name,producer; video and motion picture producer
+occupation,media coordinator,ambiguous or equals an occupation name,advertising media planner; public relations officer; spokesperson
+occupation,press secretary,ambiguous or equals an occupation name,public relations officer; spokesperson
+occupation,producer,ambiguous or equals an occupation name,radio producer
+occupation,public relations coordinator,ambiguous or equals an occupation name,public relations officer; spokesperson
+occupation,public relations manager,ambiguous or equals an occupation name,communication manager
+occupation,public relations officer,ambiguous or equals an occupation name,spokesperson
+occupation,social media manager,ambiguous or equals an occupation name,communication manager; online community manager
+occupation,social media specialist,ambiguous or equals an occupation name,digital marketing manager; online community manager
+occupation,sound designer,ambiguous or equals an occupation name,sound editor
+occupation,sound mixer,ambiguous or equals an occupation name,recording studio technician; sound operator
+occupation,spokesperson,ambiguous or equals an occupation name,public relations manager
+occupation,video producer,ambiguous or equals an occupation name,producer; video and motion picture producer
+occupation,video technician,ambiguous or equals an occupation name,audio-visual technician
 skill,adobe photoshop elements,points to more than one skill,Adobe Photoshop; graphics editor software
+skill,arrange rehearsals,points to more than one skill,coordinate rehearsals; organise rehearsals
+skill,assist customers,equals a canonical skill name,communicate with customers
 skill,autodesk sketchbook pro,points to more than one skill,SketchBook Pro; graphics editor software
 skill,cascading style sheets,points to more than one skill,CSS; style sheet languages
 skill,cobol,equals a canonical skill name,COBOL
+skill,collaborate with engineers,equals a canonical skill name,liaise with engineers
+skill,comply with data protection regulations,points to more than one skill,apply information security policies; respect data protection principles
+skill,cooperate with engineers,points to more than one skill,collaborate with engineers; liaise with engineers
+skill,create prototypes,points to more than one skill,design prototypes; prepare production prototypes
+skill,create puppets,equals a canonical skill name,design puppets
+skill,cryengine,equals a canonical skill name,CryEngine
 skill,css,equals a canonical skill name,style sheet languages
+skill,do interviews,points to more than one skill,give interviews to media; interview people
+skill,employment law,equals a canonical skill name,labour legislation
+skill,employment legislation,points to more than one skill,employment law; labour legislation
+skill,help customers,points to more than one skill,assist customers; communicate with customers
+skill,kinds of media,points to more than one skill,media formats; types of media
+skill,maintain financial records,equals a canonical skill name,manage accounts
+skill,market analysis,equals a canonical skill name,market research
+skill,market research,equals a canonical skill name,market analysis
+skill,market studies,points to more than one skill,market analysis; market research
+skill,media types,points to more than one skill,media formats; types of media
+skill,music theory,points to more than one skill,musical notation; musical theory
+skill,organize rehearsals,points to more than one skill,coordinate rehearsals; organise rehearsals
+skill,oversee financial records,points to more than one skill,maintain financial records; manage accounts
+skill,packaging operations,points to more than one skill,packaging functions; packaging processes
+skill,packaging production,points to more than one skill,packaging engineering; packaging processes
+skill,photography,equals a canonical skill name,cinematography
+skill,plan rehearsals,points to more than one skill,coordinate rehearsals; organise rehearsals
+skill,principles of project management,points to more than one skill,project management; project management principles
+skill,publishing industry,equals a canonical skill name,publishing market
+skill,recommend public relations,points to more than one skill,advise on public image; advise on public relations
+skill,sales strategies,equals a canonical skill name,sales activities
+skill,schedule rehearsals,points to more than one skill,coordinate rehearsals; organise rehearsals
+skill,scrutinize,points to more than one skill,analyse external factors of companies; analyse music score
+skill,set up projection equipment,equals a canonical skill name,install image equipment
+skill,shooting,points to more than one skill,cinematography; photography
 skill,sparql,equals a canonical skill name,resource description framework query language
 skill,visual basic,equals a canonical skill name,computer programming
