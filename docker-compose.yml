@@ -33,6 +33,10 @@ services:
     environment:
       NODE_ENV: ${NODE_ENV:-development}
       AI_SERVICE_PORT: 8000
+      # Processed reference dataset: skills for /extract, ESCO profiles for /predict
+      DATASET_DIR: /data
+    volumes:
+      - ./datasets/processed:/data:ro
     # Internal service (ADR 0004 §5): published to this computer only
     ports:
       - "127.0.0.1:${AI_SERVICE_PORT:-8000}:8000"

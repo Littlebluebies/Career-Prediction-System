@@ -15,7 +15,20 @@ Stack: Node.js 24 + Express 4 + TypeScript + `pg` (ADR 0003, ADR 0008)
 | Method | Path | หน้าที่ | Phase |
 | --- | --- | --- | --- |
 | GET | `/health` | สถานะ backend / database / ai_service (ENVIRONMENT_SETUP §32, §40) | 0 |
-| - | `/api/...` | User Flow API (API.md) | ยังไม่สร้าง |
+| GET | `/api/v1/reference` | สาขาวิชาและกลุ่มอาชีพ CF01–CF15 สำหรับฟอร์ม | 8 |
+| GET | `/api/v1/skills?q=` | ค้นหาทักษะ (ชื่อหรือชื่อเรียกอื่น) สำหรับช่องเลือกทักษะ | 8 |
+| POST | `/api/v1/sessions` | สร้างเซสชัน (`consent: true`, `major_id`) คืน `session_id`, `short_code` | 8 |
+| GET | `/api/v1/sessions/me` | สถานะเซสชันและ `short_code` | 8 |
+| PUT | `/api/v1/sessions/me/profile` | แบบสอบถามตอนที่ 1–2: เพศ, กลุ่มอาชีพเป้าหมาย 1–3 กลุ่ม | 8 |
+| PUT | `/api/v1/sessions/me/resume` | ฟอร์ม 5 ขั้น → สกัดทักษะ 2 วิธี (เก็บก่อนผู้ใช้แก้) → ทักษะที่เสนอ | 8 |
+| PUT | `/api/v1/sessions/me/skills` | ยืนยันทักษะ → กลุ่มอาชีพ 3 อันดับ + Skill Gap | 8 |
+| GET | `/api/v1/sessions/me/result` | ผลลัพธ์และ Skill Gap | 8 |
+| PUT | `/api/v1/sessions/me/gap-selection` | งาน 4: ทักษะที่อยากพัฒนา | 8 |
+| POST | `/api/v1/sessions/me/tasks/:no` | งาน 1–4: `{event: start}` / `{event: finish, success}` | 8 |
+| PUT | `/api/v1/sessions/me/survey` | แบบสอบถามตอนที่ 3 (คะแนน 1–5 ทุกข้อ) และตอนที่ 4 | 8 |
+
+`/sessions/me/*` ต้องส่ง Header `X-Session-Id` (ค่าจาก `POST /sessions`) ไม่มีระบบสมาชิก (CLAUDE.md §6)
+Smoke test ทั้ง Flow: `bash scripts/api/smoke_user_flow.sh` (รันใน CI job `docker`)
 
 `/health` ตอบ HTTP 200 เสมอ; `data.status` เป็น `ok` หรือ `degraded`
 และไม่แสดงรายละเอียด Error (ENVIRONMENT_SETUP §40)
@@ -40,6 +53,7 @@ Local: ค่าอยู่ใน `apps/api/.env` (ENVIRONMENT_SETUP §17) ห�
 | `npm run dev` | รันด้วย tsx (reload อัตโนมัติ, ไม่ตรวจ type) |
 | `npm run typecheck` | ตรวจ type ด้วย tsc |
 | `npm run lint` | ESLint |
+| `npm test` | Unit tests (`node:test`, ไฟล์ `*.test.ts`) |
 | `npm run build` | Compile ไป `dist/` |
 | `npm start` | รัน `dist/server.js` |
 

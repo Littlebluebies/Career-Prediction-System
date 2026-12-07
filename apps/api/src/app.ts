@@ -4,6 +4,7 @@ import helmet from "helmet";
 
 import { env } from "./config/env";
 import { errorHandler, notFoundHandler } from "./middlewares/error.middleware";
+import { apiRouter } from "./routes/api.routes";
 import { healthRouter } from "./routes/health.routes";
 
 // Builds the Express application. Kept separate from server.ts so the app
@@ -16,10 +17,11 @@ export function createApp(): Express {
   // Allow the Next.js frontend (browser) to call this API
   app.use(cors({ origin: env.corsOrigin }));
   // Parse JSON request bodies
-  app.use(express.json());
+  // 100 kB is far above the largest resume form (20,000 characters of text)
+  app.use(express.json({ limit: "100kb" }));
 
   app.use(healthRouter);
-  // Feature routes will be mounted under /api (API.md §3) in later phases.
+  app.use("/api/v1", apiRouter);
 
   // Must be registered last
   app.use(notFoundHandler);
