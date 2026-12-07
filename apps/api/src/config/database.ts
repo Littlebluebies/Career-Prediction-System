@@ -8,6 +8,10 @@ export const pool = new Pool({
   connectionString: env.databaseUrl,
   // Give up quickly when PostgreSQL is unreachable instead of hanging.
   connectionTimeoutMillis: 3000,
+  // Migration 001 sets this as the database default, but a session opened
+  // before the migration ran (e.g. the first /health check) would keep the
+  // old path, so every connection sets it itself.
+  options: "-c search_path=career_system,public",
 });
 
 // An idle client can lose its connection (e.g. PostgreSQL restarts).
