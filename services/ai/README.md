@@ -29,6 +29,20 @@ Runtime: Python 3.13 (`docs/decisions/0008-runtime-and-dependency-versions.md`)
 - จับคู่ทั้งคำ และเลือกคำที่ยาวที่สุดก่อน คำที่ยาวไม่เกิน 3 ตัว (เช่น `PR`, `AR`) ต้องตรงตัวพิมพ์
 - Test: `python -m unittest discover -s tests -t .` (รันใน `services/ai`, ใช้ Standard Library)
 
+## Model Training (`training/train.py`, Phase 6, Offline)
+
+ไม่ได้รันในระบบเว็บ ใช้ Train ครั้งเดียวจากประกาศงานที่ติดป้ายแล้ว (RESUME_ONLY_DESIGN §5)
+
+```bash
+cd services/ai
+python -m pip install -r requirements-train.txt
+python -m training.train --data <training.csv> --out <models/version>
+```
+
+- Input: 1 แถวต่อ 1 ประกาศ `posting_ref,skills,labels` (คั่นหลายค่าด้วย `|`, labels = CF01–CF15)
+- แบ่ง 80/20 ด้วย Iterative Stratification, เทียบ 8 แบบจำลอง (Binary Relevance) กับ Cosine Similarity
+- Output: `model.joblib` (Macro F1 สูงสุด), `skill_vocab.json`, `cf_skill_profile.json`, `metadata.json`, `model_comparison.csv`
+
 ## Environment Variables
 
 | Variable | Default | หน้าที่ |
