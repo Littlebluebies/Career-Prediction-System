@@ -8,6 +8,7 @@ import type {
   SurveyItem,
 } from "@/types/flow";
 import type { BackendHealth } from "@/types/health";
+import type { ResearcherOverview } from "@/types/researcher";
 
 // HTTP configuration for calling the Express backend (FOLDER_STRUCTURE §9).
 // Components must not call fetch() directly; they call functions from lib/api/.
@@ -60,10 +61,17 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(method: string, path: string, body?: unknown, sessionId?: string): Promise<T> {
+async function request<T>(
+  method: string,
+  path: string,
+  body?: unknown,
+  sessionId?: string,
+  researcherToken?: string,
+): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (sessionId) headers["X-Session-Id"] = sessionId;
+  if (researcherToken) headers.Authorization = `Bearer ${researcherToken}`;
   const response = await fetch(`${requireBaseUrl()}/v1${path}`, {
     method,
     headers,
@@ -95,4 +103,27 @@ export const api = {
     request<null>("POST", `/sessions/me/tasks/${no}`, { event, success }, sid),
   saveSurvey: (sid: string, answers: { item_no: number; score: number }[], comment: string) =>
     request<null>("PUT", "/sessions/me/survey", { answers, comment }, sid),
+};
+
+// ---------------------------------------------------------------- researcher (/api/v1/researcher)
+
+export const researcherApi = {
+  login: (password: string) => request<{ token: string; expires_at: string }>("POST", "/researcher/login", { password }),
+  overview: (token: string) => request<ResearcherOverview>("GET", "/researcher/overview", undefined, undefined, token),
+  markHelp: (token: string, code: string, taskNo: number) =>
+    request<null>("PATCH", `/researcher/sessions/${encodeURIComponent(code)}/help`, { task_no: taskNo }, undefined, token),
+  /** Downloads a CSV export through fetch (the token cannot go in a plain link). */
+  async download(token: string, name: "sessions" | "tasks" | "survey" | "extraction"): Promise<void> {
+    const response = await fetch(`${requireBaseUrl()}/v1/researcher/export/${name}.csv`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+    });
+    if (!response.ok) throw new ApiError("HTTP_" + response.status, "Download failed");
+    const url = URL.createObjectURL(await response.blob());
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${name}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  },
 };

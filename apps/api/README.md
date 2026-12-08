@@ -28,6 +28,14 @@ Stack: Node.js 24 + Express 4 + TypeScript + `pg` (ADR 0003, ADR 0008)
 | POST | `/api/v1/sessions/me/tasks/:no` | งาน 1–4: `{event: start}` / `{event: finish, success}` | 8 |
 | PUT | `/api/v1/sessions/me/survey` | แบบสอบถามตอนที่ 3 (คะแนน 1–5 ทุกข้อ) และตอนที่ 4 | 8 |
 
+| POST | `/api/v1/researcher/login` | `{password}` → token อายุ 8 ชั่วโมง (ผิด 5 ครั้งใน 15 นาที = ล็อก) | 9 |
+| GET | `/api/v1/researcher/overview` | โควตารายหลักสูตร, Hit@3 (รวม / หลักสูตร / เพศ), ผลงาน 1–4, ความพึงพอใจรายด้าน | 9 |
+| PATCH | `/api/v1/researcher/sessions/:code/help` | `{task_no}` บันทึกการขอความช่วยเหลือด้วยรหัส 6 ตัว | 9 |
+| GET | `/api/v1/researcher/export/:name.csv` | `sessions`, `tasks`, `survey`, `extraction` (UTF-8 BOM, ใช้รหัสแทนตัวตน) | 9 |
+
+`/researcher/*` (ยกเว้น login) ต้องส่ง `Authorization: Bearer <token>` รหัสผ่านเก็บเป็น scrypt hash ใน `RESEARCHER_PASSWORD_HASH`
+สร้างค่าใหม่: `node scripts/api/hash_researcher_password.mjs "<password>"` (ค่าใน `.env.example` คือรหัส `change_me` ใช้ทดสอบเท่านั้น)
+
 `/sessions/me/*` ต้องส่ง Header `X-Session-Id` (ค่าจาก `POST /sessions`) ไม่มีระบบสมาชิก (CLAUDE.md §6)
 Smoke test ทั้ง Flow: `bash scripts/api/smoke_user_flow.sh` (รันใน CI job `docker`)
 
