@@ -67,7 +67,7 @@ curl -sS "$BASE/researcher/overview" "${auth[@]}" \
   | jq -e '.data.quota_per_program == 43 and (.data.quota | length) == 4 and (.data.hit_at_3 | map(select(.grouping == "ALL")) | .[0].sessions) >= 1' > /dev/null
 curl -sS -X PATCH "$BASE/researcher/sessions/$code/help" "${auth[@]}" -H "Content-Type: application/json" --data '{"task_no":2}' \
   | jq -e '.success' > /dev/null
-curl -sS "$BASE/researcher/export/tasks.csv" "${auth[@]}" | grep -q "$code,[^,]*,2,.*,true,true"
+curl -sS "$BASE/researcher/export/tasks.csv" "${auth[@]}" | tr -d "\r" | grep -q "^$code,[^,]*,2,.*,true$"
 curl -sS "$BASE/researcher/export/extraction.csv" "${auth[@]}" | grep -q "Adobe Premiere Pro"
 
 echo "USER FLOW SMOKE TEST PASSED"

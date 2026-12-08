@@ -63,11 +63,15 @@ export default function ResearcherPage() {
     }
   }, []);
 
-  // Signed in earlier in this tab: load once on mount
+  // Signed in earlier in this tab: load once on mount (state set only in the promise callbacks)
   useEffect(() => {
     const t = readToken();
-    if (t) void load(t);
-  }, [load]);
+    if (!t) return;
+    researcherApi.overview(t).then(setData, () => {
+      saveToken("");
+      setToken("");
+    });
+  }, []);
 
   async function login() {
     try {
