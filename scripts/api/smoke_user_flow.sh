@@ -54,4 +54,20 @@ step "wrong session is rejected"
 curl -sS "$BASE/sessions/me/result" -H "X-Session-Id: 00000000-0000-0000-0000-000000000000" \
   | jq -e '.error.code == "SESSION_NOT_FOUND"' > /dev/null
 
+step "researcher: wrong password is rejected, then sign in (.env.example password)"
+code="$(echo "$s" | jq -r '.data.short_code')"
+curl -sS -X POST "$BASE/researcher/login" -H "Content-Type: application/json" --data '{"password":"nope"}' \
+  | jq -e '.error.code == "WRONG_PASSWORD"' > /dev/null
+curl -sS "$BASE/researcher/overview" | jq -e '.error.code == "RESEARCHER_AUTH_REQUIRED"' > /dev/null
+TOKEN="$(curl -sS -X POST "$BASE/researcher/login" -H "Content-Type: application/json" --data '{"password":"change_me"}' | jq -r '.data.token')"
+auth=(-H "Authorization: Bearer $TOKEN")
+
+step "researcher: overview, help request, CSV export"
+curl -sS "$BASE/researcher/overview" "${auth[@]}" \
+  | jq -e '.data.quota_per_program == 43 and (.data.quota | length) == 4 and (.data.hit_at_3 | map(select(.grouping == "ALL")) | .[0].sessions) >= 1' > /dev/null
+curl -sS -X PATCH "$BASE/researcher/sessions/$code/help" "${auth[@]}" -H "Content-Type: application/json" --data '{"task_no":2}' \
+  | jq -e '.success' > /dev/null
+curl -sS "$BASE/researcher/export/tasks.csv" "${auth[@]}" | grep -q "$code,[^,]*,2,.*,true,true"
+curl -sS "$BASE/researcher/export/extraction.csv" "${auth[@]}" | grep -q "Adobe Premiere Pro"
+
 echo "USER FLOW SMOKE TEST PASSED"

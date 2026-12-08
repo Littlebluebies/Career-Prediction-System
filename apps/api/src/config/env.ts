@@ -23,4 +23,8 @@ export const env = {
   aiServiceUrl: required("AI_SERVICE_URL"),
   // The browser loads the frontend from this origin (ENVIRONMENT_SETUP §24).
   corsOrigin: `http://localhost:${frontendPort}`,
+  // Researcher pages (RESUME_ONLY_DESIGN §7). Optional: unset = those endpoints answer 503.
+  // Hash: node scripts/api/hash_researcher_password.mjs <password>
+  researcherPasswordHash: process.env.RESEARCHER_PASSWORD_HASH ?? "",
+  researcherTokenSecret: process.env.RESEARCHER_TOKEN_SECRET ?? "",
 } as const;
