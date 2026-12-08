@@ -29,6 +29,19 @@ Runtime: Python 3.13 (`docs/decisions/0008-runtime-and-dependency-versions.md`)
 - จับคู่ทั้งคำ และเลือกคำที่ยาวที่สุดก่อน คำที่ยาวไม่เกิน 3 ตัว (เช่น `PR`, `AR`) ต้องตรงตัวพิมพ์
 - Test: `python -m unittest discover -s tests -t .` (รันใน `services/ai`, ใช้ Standard Library)
 
+## Endpoints (เรียกจาก Express เท่านั้น)
+
+| Method | Path | หน้าที่ |
+| --- | --- | --- |
+| GET | `/health` | Liveness |
+| POST | `/extract` | `{text}` → ทักษะที่พบ `{proposed, baseline}` |
+| POST | `/predict` | `{skills}` → คะแนน 15 กลุ่ม + 3 อันดับแรกพร้อมโปรไฟล์ทักษะ |
+
+- `DATASET_DIR`: โฟลเดอร์ `datasets/processed` (Docker mount ที่ `/data`)
+- `MODEL_DIR`: โฟลเดอร์ผลของ `training/train.py` ถ้าไม่ตั้ง ใช้แบบจำลองชั่วคราว
+  (`app/matching/careers.py` ReferenceModel: Cosine กับโปรไฟล์ทักษะจากอาชีพ ESCO ของแต่ละกลุ่ม)
+  จนกว่าจะ Train จากประกาศงานเสร็จ
+
 ## Model Training (`training/train.py`, Phase 6, Offline)
 
 ไม่ได้รันในระบบเว็บ ใช้ Train ครั้งเดียวจากประกาศงานที่ติดป้ายแล้ว (RESUME_ONLY_DESIGN §5)

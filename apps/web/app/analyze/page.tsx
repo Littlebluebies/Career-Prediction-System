@@ -1,0 +1,193 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+import { PrintableResume, PrintStep, SurveyStep } from "@/components/flow/finish-steps";
+import { type Contact, ResumeForm } from "@/components/flow/resume-form";
+import { ConfirmStep, GapStep, ResultStep } from "@/components/flow/result-steps";
+import { ConsentStep, ProfileStep } from "@/components/flow/start-steps";
+import { Button, StepCard } from "@/components/flow/ui";
+import { api } from "@/lib/api/client";
+import type { CareerFamily, CareerResult, Major, ResumeContent, SuggestedSkill, SurveyItem } from "@/types/flow";
+
+// The whole user flow on one page (RESUME_ONLY_DESIGN §3, UI_UX_SPEC §5 "pages may be combined").
+// Each step that is one of the 4 usability tasks logs its start and finish (instrument 12.2.3).
+// ponytail: state lives in memory; a page refresh starts over (sessions are short, ~20 min)
+
+type Step = "consent" | "profile" | "resume" | "confirm" | "result" | "gap" | "print" | "survey" | "done";
+
+const STEPS: { key: Step; label: string }[] = [
+  { key: "profile", label: "ข้อมูลทั่วไป" },
+  { key: "resume", label: "เรซูเม่" },
+  { key: "confirm", label: "ยืนยันทักษะ" },
+  { key: "result", label: "ผลลัพธ์" },
+  { key: "gap", label: "Skill Gap" },
+  { key: "survey", label: "แบบสอบถาม" },
+];
+
+const EMPTY_RESUME: ResumeContent = { skills_text: "", selected_skills: [], projects: [], experience: [], certificates: [] };
+
+export default function AnalyzePage() {
+  const [ref, setRef] = useState<{ majors: Major[]; career_families: CareerFamily[] } | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [step, setStep] = useState<Step>("consent");
+  const [session, setSession] = useState<{ id: string; code: string } | null>(null);
+  const [contact, setContact] = useState<Contact>({ name: "", phone: "", email: "", education: "" });
+  const [resume, setResume] = useState<ResumeContent>(EMPTY_RESUME);
+  const [suggested, setSuggested] = useState<SuggestedSkill[]>([]);
+  const [skills, setSkills] = useState<string[]>([]);
+  const [results, setResults] = useState<CareerResult[]>([]);
+  const [surveyItems, setSurveyItems] = useState<SurveyItem[]>([]);
+
+  useEffect(() => {
+    api.reference().then(setRef, (e: unknown) => setLoadError(e instanceof Error ? e.message : "โหลดข้อมูลไม่สำเร็จ"));
+  }, []);
+
+  const sid = session?.id ?? "";
+  const go = (next: Step) => {
+    setStep(next);
+    window.scrollTo({ top: 0 });
+  };
+
+  if (loadError) {
+    return (
+      <Shell>
+        <StepCard title="ระบบไม่พร้อมใช้งาน" hint={loadError}>
+          <p className="text-sm">ลองโหลดหน้านี้ใหม่อีกครั้ง หรือแจ้งผู้วิจัย</p>
+        </StepCard>
+      </Shell>
+    );
+  }
+  if (!ref) return <Shell><p className="text-muted">กำลังโหลด…</p></Shell>;
+
+  return (
+    <>
+      <Shell code={session?.code} step={step}>
+        {step === "consent" && (
+          <ConsentStep
+            majors={ref.majors}
+            onStart={async (majorId) => {
+              const s = await api.createSession(majorId);
+              setSession({ id: s.session_id, code: s.short_code });
+              go("profile");
+            }}
+          />
+        )}
+        {step === "profile" && (
+          <ProfileStep
+            families={ref.career_families}
+            onSave={async (gender, targets) => {
+              await api.saveProfile(sid, gender, targets);
+              await api.task(sid, 1, "start");
+              go("resume");
+            }}
+          />
+        )}
+        {step === "resume" && (
+          <ResumeForm
+            contact={contact}
+            setContact={setContact}
+            content={resume}
+            setContent={setResume}
+            onSubmit={async () => {
+              const clean = { ...resume, projects: resume.projects.filter((x) => x.trim()), experience: resume.experience.filter((x) => x.trim()), certificates: resume.certificates.filter((x) => x.trim()) };
+              const r = await api.saveResume(sid, clean);
+              setSuggested(r.suggested_skills);
+              await api.task(sid, 1, "finish", true);
+              await api.task(sid, 2, "start");
+              go("confirm");
+            }}
+          />
+        )}
+        {step === "confirm" && (
+          <ConfirmStep
+            suggested={suggested}
+            onConfirm={async (names) => {
+              const r = await api.confirmSkills(sid, names);
+              setSkills(names);
+              setResults(r.results);
+              await api.task(sid, 2, "finish", true);
+              await api.task(sid, 3, "start");
+              go("result");
+            }}
+          />
+        )}
+        {step === "result" && (
+          <ResultStep
+            results={results}
+            families={ref.career_families}
+            onAnswer={async (correct) => {
+              await api.task(sid, 3, "finish", correct);
+              await api.task(sid, 4, "start");
+              go("gap");
+            }}
+          />
+        )}
+        {step === "gap" && (
+          <GapStep
+            results={results}
+            onSave={async (picked) => {
+              await api.saveGapSelection(sid, picked);
+              await api.task(sid, 4, "finish", true);
+              setSurveyItems(await api.surveyItems());
+              go("print");
+            }}
+          />
+        )}
+        {step === "print" && <PrintStep onNext={() => go(surveyItems.length > 0 ? "survey" : "done")} />}
+        {step === "survey" && (
+          <SurveyStep
+            items={surveyItems}
+            onSubmit={async (answers, comment) => {
+              await api.saveSurvey(sid, answers, comment);
+              go("done");
+            }}
+          />
+        )}
+        {step === "done" && (
+          <StepCard title="ขอบคุณที่ร่วมการวิจัย" hint={`รหัสอ้างอิงของคุณคือ ${session?.code}`}>
+            <p className="text-sm leading-relaxed">
+              {surveyItems.length === 0
+                ? "แบบสอบถามยังไม่เปิดในช่วงนี้"
+                : "บันทึกคำตอบเรียบร้อยแล้ว"}{" "}
+              ถ้ายังไม่ได้บันทึกเรซูเม่ กดพิมพ์ได้ก่อนปิดหน้านี้
+            </p>
+            <Button variant="ghost" className="self-start" onClick={() => window.print()}>
+              พิมพ์ / บันทึกเรซูเม่เป็น PDF
+            </Button>
+          </StepCard>
+        )}
+      </Shell>
+      <PrintableResume contact={contact} content={resume} skills={skills} />
+    </>
+  );
+}
+
+function Shell({ children, code, step }: { children: React.ReactNode; code?: string; step?: Step }) {
+  const index = STEPS.findIndex((s) => s.key === (step === "print" ? "gap" : step));
+  return (
+    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6 print:hidden">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <Link href="/" className="font-semibold">
+          ระบบแนะนำอาชีพและวิเคราะห์ช่องว่างทักษะ
+        </Link>
+        {code && (
+          <span className="rounded-full bg-canvas px-3 py-1 text-sm" title="แจ้งรหัสนี้กับผู้วิจัยเมื่อต้องการความช่วยเหลือ">
+            รหัสของคุณ <strong className="font-mono">{code}</strong>
+          </span>
+        )}
+      </header>
+      {index >= 0 && (
+        <ol className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-label="ขั้นตอน">
+          {STEPS.map((s, i) => (
+            <li key={s.key} className={i === index ? "font-semibold text-primary" : i < index ? "text-ink" : ""} aria-current={i === index ? "step" : undefined}>
+              {i + 1}. {s.label}
+            </li>
+          ))}
+        </ol>
+      )}
+      {children}
+    </main>
+  );
+}
