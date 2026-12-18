@@ -81,6 +81,20 @@ class Extractor:
         return found
 
 
+SECTIONS = ("projects", "experience", "certificates")
+
+
+def count_sections(ex: Extractor, sections: dict[str, list[str]]) -> dict[str, dict[str, int]]:
+    """{skill: {section: number of items mentioning it}} for the resume sections
+    that decide the evidence level (ADR 0016). A skill named twice in one item counts once."""
+    counts: dict[str, dict[str, int]] = {}
+    for section in SECTIONS:
+        for item in sections.get(section) or []:
+            for skill in ex.find(item):
+                counts.setdefault(skill, dict.fromkeys(SECTIONS, 0))[section] += 1
+    return counts
+
+
 def load_terms(skill_dir: Path) -> tuple[dict[str, str], dict[str, str]]:
     """(canonical terms, canonical + alias terms) from the processed skill CSVs."""
     with (skill_dir / "skill.csv").open(encoding="utf-8", newline="") as f:
