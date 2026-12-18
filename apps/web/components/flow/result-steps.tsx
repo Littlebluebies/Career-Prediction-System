@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import type { CareerFamily, CareerResult, SuggestedSkill } from "@/types/flow";
 
-import { Button, Chip, ErrorText, Field, inputClass, SkillPicker, StepCard } from "./ui";
+import { Button, Chip, ErrorText, EvidenceBadge, Field, inputClass, SkillPicker, StepCard } from "./ui";
 
 // Step 3 = task 2 (confirm skills), step 4 = task 3 (read the result),
 // step 5 = task 4 (Skill Gap: pick a skill to develop).
@@ -34,7 +34,7 @@ export function ConfirmStep({ suggested, onConfirm }: { suggested: SuggestedSkil
   const { busy, error, run } = useSubmit(() => onConfirm(all));
 
   return (
-    <StepCard title="ยืนยันทักษะของคุณ" hint="ระบบเสนอทักษะจากรายการที่คุณเลือกและข้อความในเรซูเม่ เอาเครื่องหมายออกถ้าไม่ใช่ หรือเพิ่มทักษะที่ขาดไป">
+    <StepCard title="ยืนยันทักษะของคุณ" hint="ระบบเสนอทักษะจากรายการที่คุณเลือกและข้อความในเรซูเม่ เอาเครื่องหมายออกถ้าไม่ใช่ หรือเพิ่มทักษะที่ขาดไป ระดับบอกว่าพบทักษะในส่วนไหนของเรซูเม่ (1 รายการทักษะ · 2 โครงการ · 3 การทำงาน/ฝึกงาน)">
       {(["HARD", "SOFT"] as const).map((type) => {
         const group = suggested.filter((s) => s.type === type);
         if (group.length === 0) return null;
@@ -49,7 +49,10 @@ export function ConfirmStep({ suggested, onConfirm }: { suggested: SuggestedSkil
                     checked={kept.includes(s.skill_name)}
                     onChange={(e) => setKept(e.target.checked ? [...kept, s.skill_name] : kept.filter((x) => x !== s.skill_name))}
                   />
-                  <span className="flex-1">{s.skill_name}</span>
+                  <span className="flex flex-1 flex-col gap-1">
+                    {s.skill_name}
+                    <EvidenceBadge level={s.evidence_level} hasCertificate={s.has_certificate} evidence={s.evidence} />
+                  </span>
                   <span className="text-xs text-muted">{s.source === "SELECTED" ? "เลือกเอง" : "พบในเรซูเม่"}</span>
                 </label>
               ))}
@@ -170,6 +173,7 @@ export function GapStep({ results, onSave }: { results: CareerResult[]; onSave: 
                         <span aria-hidden className="text-success">✓</span>
                         {s.skill_name}
                         <span className="text-xs text-muted">(ระบุแล้ว)</span>
+                        <EvidenceBadge level={s.evidence_level} hasCertificate={s.has_certificate} />
                       </li>
                     ) : (
                       <li key={s.skill_name}>

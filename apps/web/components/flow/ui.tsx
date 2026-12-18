@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { api } from "@/lib/api/client";
-import type { SkillOption } from "@/types/flow";
+import type { EvidenceCounts, EvidenceLevel, SkillOption } from "@/types/flow";
 
 // Small building blocks shared by the analysis steps.
 
@@ -67,6 +67,40 @@ export function Chip({ children, onRemove }: { children: React.ReactNode; onRemo
           ×
         </button>
       )}
+    </span>
+  );
+}
+
+/**
+ * Where the resume shows a skill (ADR 0016). Level 1 never reads as "low" or
+ * "missing": no project or work evidence was found in the resume yet.
+ */
+export function EvidenceBadge({
+  level,
+  hasCertificate,
+  evidence,
+}: {
+  level: EvidenceLevel | null;
+  hasCertificate: boolean;
+  evidence?: EvidenceCounts | null;
+}) {
+  if (level === null) return null;
+  const count = (n: number | undefined) => (n ? ` ${n} รายการ` : "");
+  const label =
+    level === 3
+      ? `ใช้ในการทำงาน/ฝึกงาน${count(evidence?.experience)}`
+      : level === 2
+        ? `ใช้ในโครงการ${count(evidence?.projects)}`
+        : "ระบุไว้ในทักษะ";
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1 text-xs">
+      <span
+        className={`rounded-full px-2 py-0.5 ${level === 1 ? "bg-canvas text-muted" : "bg-success/10 text-success"}`}
+        title={level === 1 ? "ยังไม่พบหลักฐานการใช้งานในโครงการหรือประสบการณ์ในเรซูเม่" : undefined}
+      >
+        ระดับ {level} · {label}
+      </span>
+      {hasCertificate && <span className="rounded-full bg-primary/10 px-2 py-0.5 text-primary-dark">มีใบรับรอง</span>}
     </span>
   );
 }

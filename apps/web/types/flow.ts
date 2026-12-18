@@ -16,9 +16,21 @@ export interface SkillOption {
   category: string;
 }
 
+/** 1 = named in the skill list, 2 = used in a project, 3 = used at work / internship (ADR 0016) */
+export type EvidenceLevel = 1 | 2 | 3;
+
+export interface EvidenceCounts {
+  projects: number;
+  experience: number;
+  certificates: number;
+}
+
 export interface SuggestedSkill extends SkillOption {
   type: "HARD" | "SOFT";
   source: "SELECTED" | "EXTRACTED";
+  evidence_level: EvidenceLevel;
+  has_certificate: boolean;
+  evidence: EvidenceCounts | null;
 }
 
 export interface GapSkill {
@@ -27,6 +39,9 @@ export interface GapSkill {
   status: "IDENTIFIED" | "NOT_IDENTIFIED";
   posting_share: number;
   user_selected: boolean;
+  /** null for sessions confirmed before migration 034 */
+  evidence_level: EvidenceLevel | null;
+  has_certificate: boolean;
 }
 
 export interface CareerResult {
