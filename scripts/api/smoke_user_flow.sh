@@ -35,14 +35,20 @@ call PUT /sessions/me/profile '{"gender":"FEMALE","target_families":["CF02","CF0
 
 step "task 1 + resume form"
 call POST /sessions/me/tasks/1 '{"event":"start"}' > /dev/null
-r="$(call PUT /sessions/me/resume '{"content":{"skills_text":"Premiere, After Effects, ตัดต่อวิดีโอ, color grading","selected_skills":["Figma"],"projects":["Short film editing"]}}')"
+r="$(call PUT /sessions/me/resume '{"content":{"skills_text":"Premiere, After Effects, ตัดต่อวิดีโอ, color grading","selected_skills":["Figma"],"projects":["Short film editing"],"experience":["Intern: cut ads in Premiere"],"certificates":["Figma certificate"]}}')"
 echo "$r" | jq -e '.data.suggested_skills | map(.skill_name) | (index("Adobe Premiere Pro") and index("Figma") and index("edit digital moving images"))' > /dev/null
+# evidence level (ADR 0016): experience -> 3, certificate is a flag, every skill has a level
+echo "$r" | jq -e '.data.suggested_skills
+  | (map(select(.skill_name == "Adobe Premiere Pro"))[0].evidence_level == 3)
+    and (map(select(.skill_name == "Figma"))[0].has_certificate == true)
+    and all(.evidence_level >= 1 and .evidence_level <= 3)' > /dev/null
 call POST /sessions/me/tasks/1 '{"event":"finish","success":true}' > /dev/null
 
 step "confirm skills -> top 3 career families"
 skills="$(echo "$r" | jq -c '{skills: (.data.suggested_skills | map(.skill_name))}')"
 res="$(call PUT /sessions/me/skills "$skills")"
 echo "$res" | jq -e '.data.results | length == 3 and (map(.rank) == [1,2,3]) and all(.score >= 0 and .score <= 1)' > /dev/null
+echo "$res" | jq -e '[.data.results[].skills[] | select(.status == "IDENTIFIED") | .evidence_level] | all(. != null)' > /dev/null
 echo "$res" | jq -r '.data.results[] | "  \(.rank). \(.family_code) \(.family_name) \(.score) (\(.skills | length) gap skills)"'
 
 step "result again + task 4 (pick a skill to develop)"

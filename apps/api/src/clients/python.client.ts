@@ -1,4 +1,5 @@
 import { aiConfig } from "../config/ai";
+import type { EvidenceCounts } from "../services/session.rules";
 
 // The only place in the backend that talks to the Python AI Service
 // (docs/decisions/0001-repository-layout.md §5, API.md §64).
@@ -38,11 +39,20 @@ async function post<T>(path: string, body: unknown): Promise<T> {
 export interface Extraction {
   proposed: string[];
   baseline: string[];
+  /** skill -> items of each section mentioning it (ADR 0016); empty without sections */
+  evidence: Record<string, EvidenceCounts>;
 }
 
-/** Skills found in resume text by the proposed method and the exact-match baseline (H1). */
-export function extractSkills(text: string): Promise<Extraction> {
-  return post<Extraction>("/extract", { text });
+export interface ResumeSections {
+  projects: string[];
+  experience: string[];
+  certificates: string[];
+}
+
+/** Skills found in resume text by the proposed method and the exact-match baseline (H1),
+ *  plus per-section evidence counts when the sections are given. */
+export function extractSkills(text: string, sections?: ResumeSections): Promise<Extraction> {
+  return post<Extraction>("/extract", { text, sections });
 }
 
 export interface Prediction {
