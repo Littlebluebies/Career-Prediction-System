@@ -91,12 +91,11 @@ export function EvidenceBadge({
       ? `ใช้ในการทำงาน/ฝึกงาน${count(evidence?.experience)}`
       : level === 2
         ? `ใช้ในโครงการ${count(evidence?.projects)}`
-        : "ระบุไว้ในทักษะ";
+        : "ระบุไว้ในทักษะ (ยังไม่พบหลักฐานการใช้งานในเรซูเม่)";
   return (
     <span className="inline-flex flex-wrap items-center gap-1 text-xs">
       <span
         className={`rounded-full px-2 py-0.5 ${level === 1 ? "bg-canvas text-muted" : "bg-success/10 text-success"}`}
-        title={level === 1 ? "ยังไม่พบหลักฐานการใช้งานในโครงการหรือประสบการณ์ในเรซูเม่" : undefined}
       >
         ระดับ {level} · {label}
       </span>

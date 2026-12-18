@@ -51,8 +51,10 @@ export interface ResumeSections {
 
 /** Skills found in resume text by the proposed method and the exact-match baseline (H1),
  *  plus per-section evidence counts when the sections are given. */
-export function extractSkills(text: string, sections?: ResumeSections): Promise<Extraction> {
-  return post<Extraction>("/extract", { text, sections });
+export async function extractSkills(text: string, sections?: ResumeSections): Promise<Extraction> {
+  const data = await post<Extraction>("/extract", { text, sections });
+  // an AI container older than ADR 0016 sends no "evidence": every skill is then level 1
+  return { ...data, evidence: data.evidence ?? {} };
 }
 
 export interface Prediction {
