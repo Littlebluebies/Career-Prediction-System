@@ -4,7 +4,7 @@ Run from services/ai:  python -m unittest discover -s tests"""
 import unittest
 from pathlib import Path
 
-from app.extractors.skills import Extractor, build_extractors, normalize
+from app.extractors.skills import Extractor, build_extractors, count_sections, normalize
 
 TERMS = {
     "web design": "web design", "design": "design", "JavaScript": "JavaScript",
@@ -85,3 +85,22 @@ class RealDictionary(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CountSections(unittest.TestCase):
+    ex = Extractor(TERMS)
+
+    def test_counts_items_per_section(self):
+        got = count_sections(self.ex, {
+            "projects": ["web design site in JS", "JS game, JS again"],
+            "experience": ["ใช้Adobe Photoshopได้"],
+            "certificates": [],
+        })
+        self.assertEqual(got, {
+            "web design": {"projects": 1, "experience": 0, "certificates": 0},
+            "JavaScript": {"projects": 2, "experience": 0, "certificates": 0},
+            "Adobe Photoshop": {"projects": 0, "experience": 1, "certificates": 0},
+        })
+
+    def test_no_sections(self):
+        self.assertEqual(count_sections(self.ex, {}), {})

@@ -10,7 +10,7 @@ import uvicorn
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
-from app.extractors.skills import build_extractors
+from app.extractors.skills import build_extractors, count_sections
 from app.matching.careers import ReferenceModel, TrainedModel, predict
 
 SERVICE_NAME = "ai-service"
@@ -53,8 +53,15 @@ def health() -> dict:
     }
 
 
+class ResumeSections(BaseModel):
+    projects: list[str] = Field(default=[], max_length=50)
+    experience: list[str] = Field(default=[], max_length=50)
+    certificates: list[str] = Field(default=[], max_length=50)
+
+
 class ExtractRequest(BaseModel):
     text: str = Field(max_length=20_000)
+    sections: ResumeSections | None = None
 
 
 class PredictRequest(BaseModel):
@@ -63,12 +70,12 @@ class PredictRequest(BaseModel):
 
 @app.post("/extract")
 def extract(body: ExtractRequest) -> dict:
-    """Skills found in resume text by both methods of hypothesis 7.1 (ADR 0013 §4)."""
-    return {
-        "success": True,
-        "data": {method: sorted(ex.find(body.text)) for method, ex in
-                 (("proposed", EXTRACTORS["PROPOSED"]), ("baseline", EXTRACTORS["BASELINE"]))},
-    }
+    """Skills found in resume text by both methods of hypothesis 7.1 (ADR 0013 §4),
+    plus how many items of each resume section mention each skill (ADR 0016)."""
+    data = {method: sorted(ex.find(body.text)) for method, ex in
+            (("proposed", EXTRACTORS["PROPOSED"]), ("baseline", EXTRACTORS["BASELINE"]))}
+    data["evidence"] = count_sections(EXTRACTORS["PROPOSED"], body.sections.model_dump()) if body.sections else {}
+    return {"success": True, "data": data}
 
 
 @app.post("/predict")

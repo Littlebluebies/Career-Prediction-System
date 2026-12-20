@@ -1,7 +1,7 @@
 import type { PoolClient } from "pg";
 
 import { pool } from "../config/database";
-import type { GapStatus, SkillSource } from "../services/session.rules";
+import type { EvidenceLevel, GapStatus, SkillSource } from "../services/session.rules";
 import type { Gender, ResumeContent } from "../validators/session.validators";
 
 // Repository Layer: every SQL statement of the user flow (CLAUDE.md §12).
@@ -89,12 +89,9 @@ export async function saveExtraction(
   );
 }
 
-export async function findResumeSelected(db: Db, sessionId: string): Promise<string[] | null> {
-  const r = await db.query<{ selected: string[] }>(
-    "SELECT content->'selected_skills' AS selected FROM resume WHERE session_id = $1",
-    [sessionId],
-  );
-  return r.rows[0]?.selected ?? null;
+export async function findResumeContent(db: Db, sessionId: string): Promise<ResumeContent | null> {
+  const r = await db.query<{ content: ResumeContent }>("SELECT content FROM resume WHERE session_id = $1", [sessionId]);
+  return r.rows[0]?.content ?? null;
 }
 
 export async function findProposedExtraction(db: Db, sessionId: string): Promise<string[]> {
@@ -109,13 +106,14 @@ export async function findProposedExtraction(db: Db, sessionId: string): Promise
 export async function saveUserSkills(
   db: Db,
   sessionId: string,
-  skills: { id: number; source: SkillSource }[],
+  skills: { id: number; source: SkillSource; level: EvidenceLevel; hasCertificate: boolean }[],
 ): Promise<void> {
   await db.query("DELETE FROM user_skill WHERE session_id = $1", [sessionId]);
   await db.query(
-    `INSERT INTO user_skill (session_id, skill_id, source)
-     SELECT $1, t.id, t.source FROM unnest($2::bigint[], $3::text[]) AS t(id, source)`,
-    [sessionId, skills.map((s) => s.id), skills.map((s) => s.source)],
+    `INSERT INTO user_skill (session_id, skill_id, source, evidence_level, has_certificate)
+     SELECT $1, t.id, t.source, t.level, t.cert
+     FROM unnest($2::bigint[], $3::text[], $4::smallint[], $5::boolean[]) AS t(id, source, level, cert)`,
+    [sessionId, skills.map((s) => s.id), skills.map((s) => s.source), skills.map((s) => s.level), skills.map((s) => s.hasCertificate)],
   );
 }
 
@@ -154,17 +152,21 @@ export interface ResultRow {
   status: GapStatus | null;
   posting_share: string | null;
   user_selected: boolean | null;
+  evidence_level: EvidenceLevel | null;
+  has_certificate: boolean | null;
 }
 
 /** One row per (result, gap skill), ordered for the result page. */
 export async function findResults(sessionId: string): Promise<ResultRow[]> {
   const r = await pool.query<ResultRow>(
     `SELECT cr.rank_position, cf.family_code, cf.family_name, cr.score, cr.algorithm_version,
-            s.skill_name, s.category, g.status, g.posting_share, g.user_selected
+            s.skill_name, s.category, g.status, g.posting_share, g.user_selected,
+            us.evidence_level, us.has_certificate
      FROM career_result cr
      JOIN career_family cf USING (career_family_id)
      LEFT JOIN skill_gap g ON g.result_id = cr.result_id
      LEFT JOIN skill s ON s.skill_id = g.skill_id
+     LEFT JOIN user_skill us ON us.session_id = cr.session_id AND us.skill_id = g.skill_id
      WHERE cr.session_id = $1
      ORDER BY cr.rank_position, g.posting_share DESC NULLS LAST, s.skill_name`,
     [sessionId],

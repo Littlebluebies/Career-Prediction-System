@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 
 import * as ai from "../clients/python.client";
-import { withTransaction } from "../config/database";
+import { pool, withTransaction } from "../config/database";
 import { HttpError } from "../middlewares/error.middleware";
 import * as repo from "../repositories/session.repository";
 import type { Gender, ResumeContent } from "../validators/session.validators";
-import { gapStatus, shortCode, skillSource, skillType } from "./session.rules";
+import { type EvidenceCounts, type EvidenceLevel, evidenceLevel, gapStatus, shortCode, skillSource, skillType } from "./session.rules";
 
 // Service Layer: the user flow of RESUME_ONLY_DESIGN §3 (steps 0-7).
 
@@ -48,7 +48,17 @@ export interface SuggestedSkill {
   category: string;
   type: "HARD" | "SOFT";
   source: "SELECTED" | "EXTRACTED";
+  evidence_level: EvidenceLevel;
+  has_certificate: boolean;
+  /** items of each resume section mentioning the skill; null = none (ADR 0016) */
+  evidence: EvidenceCounts | null;
 }
+
+const sectionsOf = (c: ResumeContent): ai.ResumeSections => ({
+  projects: c.projects,
+  experience: c.experience,
+  certificates: c.certificates,
+});
 
 /**
  * Step 2-3: stores the form and both extraction results BEFORE the user edits
@@ -56,7 +66,9 @@ export interface SuggestedSkill {
  * skills to show on the confirm page.
  */
 export async function saveResume(sessionId: string, content: ResumeContent, text: string): Promise<SuggestedSkill[]> {
-  const found = text.trim() ? await ai.extractSkills(text) : { proposed: [], baseline: [] };
+  const found: ai.Extraction = text.trim()
+    ? await ai.extractSkills(text, sectionsOf(content))
+    : { proposed: [], baseline: [], evidence: {} };
   return withTransaction(async (db) => {
     const known = await repo.skillsByName(db, [...content.selected_skills, ...found.proposed, ...found.baseline]);
     const unknown = content.selected_skills.filter((n) => !known.has(n));
@@ -71,7 +83,13 @@ export async function saveResume(sessionId: string, content: ResumeContent, text
     for (const [names, source] of [[content.selected_skills, "SELECTED"], [found.proposed, "EXTRACTED"]] as const) {
       for (const n of names) {
         const k = known.get(n);
-        if (k && !suggested.has(n)) suggested.set(n, { skill_name: n, category: k.category, type: skillType(k.category), source });
+        if (k && !suggested.has(n)) {
+          const { level, has_certificate } = evidenceLevel(found.evidence[n]);
+          suggested.set(n, {
+            skill_name: n, category: k.category, type: skillType(k.category), source,
+            evidence_level: level, has_certificate, evidence: found.evidence[n] ?? null,
+          });
+        }
       }
     }
     return [...suggested.values()];
@@ -80,10 +98,15 @@ export async function saveResume(sessionId: string, content: ResumeContent, text
 
 /** Step 3-4: confirmed skills -> model -> top 3 families -> Skill Gap rows. */
 export async function confirmSkills(sessionId: string, names: string[]): Promise<CareerResult[]> {
-  const prediction = await ai.predictFamilies(names);
+  const content = await repo.findResumeContent(pool, sessionId);
+  if (content === null) throw new HttpError(409, "RESUME_REQUIRED", "Submit the resume first");
+  // Evidence is recomputed from the stored resume, never taken from the browser (ADR 0016)
+  const [prediction, found] = await Promise.all([
+    ai.predictFamilies(names),
+    ai.extractSkills("", sectionsOf(content)),
+  ]);
   await withTransaction(async (db) => {
-    const selected = await repo.findResumeSelected(db, sessionId);
-    if (selected === null) throw new HttpError(409, "RESUME_REQUIRED", "Submit the resume first");
+    const selected = content.selected_skills;
     const extracted = new Set(await repo.findProposedExtraction(db, sessionId));
     const profileSkills = prediction.top.flatMap((t) => t.profile.map((p) => p.skill));
     const known = await repo.skillsByName(db, [...names, ...profileSkills]);
@@ -91,7 +114,10 @@ export async function confirmSkills(sessionId: string, names: string[]): Promise
     if (unknown.length) throw new HttpError(400, "UNKNOWN_SKILL", `Unknown skill: ${unknown.slice(0, 5).join(", ")}`);
 
     const selectedSet = new Set(selected);
-    await repo.saveUserSkills(db, sessionId, names.map((n) => ({ id: known.get(n)!.id, source: skillSource(n, selectedSet, extracted) })));
+    await repo.saveUserSkills(db, sessionId, names.map((n) => {
+      const { level, has_certificate } = evidenceLevel(found.evidence[n]);
+      return { id: known.get(n)!.id, source: skillSource(n, selectedSet, extracted), level, hasCertificate: has_certificate };
+    }));
 
     const userSkills = new Set(names);
     await repo.saveResults(db, sessionId, prediction.model_version, prediction.top.slice(0, TOP_FAMILIES).map((t, i) => ({
@@ -114,7 +140,16 @@ export interface CareerResult {
   family_name: string;
   score: number;
   model_version: string;
-  skills: { skill_name: string; type: "HARD" | "SOFT"; status: string; posting_share: number; user_selected: boolean }[];
+  skills: {
+    skill_name: string;
+    type: "HARD" | "SOFT";
+    status: string;
+    posting_share: number;
+    user_selected: boolean;
+    /** set only for skills the user confirmed; null for sessions before migration 034 */
+    evidence_level: EvidenceLevel | null;
+    has_certificate: boolean;
+  }[];
 }
 
 export async function getResults(sessionId: string): Promise<CareerResult[]> {
@@ -139,6 +174,8 @@ export async function getResults(sessionId: string): Promise<CareerResult[]> {
         status: row.status ?? "NOT_IDENTIFIED",
         posting_share: Number(row.posting_share ?? 0),
         user_selected: row.user_selected ?? false,
+        evidence_level: row.evidence_level,
+        has_certificate: row.has_certificate ?? false,
       });
     }
   }

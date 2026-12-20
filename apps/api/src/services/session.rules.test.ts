@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { gapStatus, shortCode, skillSource, skillType } from "./session.rules";
+import { evidenceLevel, gapStatus, shortCode, skillSource, skillType } from "./session.rules";
 
 test("skill source: picked from the list > found in the text > added by hand", () => {
   const selected = new Set(["Figma"]);
@@ -25,4 +25,12 @@ test("soft skills are COMMUNICATION and BUSINESS", () => {
 test("short code matches the database CHECK ^[A-Z0-9]{6}$", () => {
   for (let i = 0; i < 200; i++) assert.match(shortCode(), /^[A-Z0-9]{6}$/);
   assert.equal(shortCode(() => 0.999999), "999999");
+});
+
+test("evidence level: best resume section wins, certificate is only a flag (ADR 0016)", () => {
+  const c = (projects: number, experience: number, certificates: number) => ({ projects, experience, certificates });
+  assert.deepEqual(evidenceLevel(undefined), { level: 1, has_certificate: false });
+  assert.deepEqual(evidenceLevel(c(0, 0, 1)), { level: 1, has_certificate: true });
+  assert.deepEqual(evidenceLevel(c(2, 0, 0)), { level: 2, has_certificate: false });
+  assert.deepEqual(evidenceLevel(c(1, 1, 0)), { level: 3, has_certificate: false });
 });
