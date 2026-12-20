@@ -179,11 +179,17 @@ function Shell({ children, code, step }: { children: React.ReactNode; code?: str
         <Link href="/" className="font-semibold">
           ระบบแนะนำอาชีพและวิเคราะห์ช่องว่างทักษะ
         </Link>
-        {code && (
-          <span className="rounded-full bg-canvas px-3 py-1 text-sm" title="แจ้งรหัสนี้กับผู้วิจัยเมื่อต้องการความช่วยเหลือ">
-            รหัสของคุณ <strong className="font-mono">{code}</strong>
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          {/* new tab: the answers live in this page's memory and would be lost on navigation */}
+          <Link href="/about" target="_blank" rel="noopener" className="text-primary underline underline-offset-4 hover:text-primary-dark">
+            วิธีใช้งาน
+          </Link>
+          {code && (
+            <span className="rounded-full bg-surface px-3 py-1" title="แจ้งรหัสนี้กับผู้วิจัยเมื่อต้องการความช่วยเหลือ">
+              รหัสของคุณ <strong className="font-mono">{code}</strong>
+            </span>
+          )}
+        </div>
       </header>
       {index >= 0 && (
         <ol className="flex flex-wrap gap-x-1 gap-y-2 text-sm" aria-label="ขั้นตอน">
