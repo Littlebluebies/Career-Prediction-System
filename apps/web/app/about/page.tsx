@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { CheckIcon, OpenIcon } from "@/components/icons";
+
 // About the system (RESUME_ONLY_DESIGN §10): how the recommendation works, what the
 // numbers and levels mean, what is stored. Wording follows the consent page and ADR 0013/0016.
 
@@ -27,7 +29,7 @@ export default function AboutPage() {
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-12 px-4 py-10 sm:px-6 sm:py-16">
       <header className="flex flex-col gap-3">
         <Link href="/" className="self-start text-[15px] text-primary hover:text-primary-dark">
-          ‹ บันทึกทักษะ
+          ‹ ระบบแนะนำอาชีพและวิเคราะห์ช่องว่างทักษะ
         </Link>
         <h1 className="mt-4 text-[40px] leading-[1.12] font-semibold tracking-tight text-balance">วิธีใช้งานและที่มาของผลลัพธ์</h1>
         <p className="text-[19px] leading-relaxed text-muted">
@@ -68,7 +70,8 @@ export default function AboutPage() {
 
       <Section title="ช่องว่างทักษะ (Skill Gap)">
         <p>
-          แสดงทักษะที่กลุ่มอาชีพต้องการ เรียงตามความถี่ ✓ คือทักษะที่คุณระบุแล้ว ○ คือทักษะที่ยังไม่พบในเรซูเม่
+          แสดงทักษะที่กลุ่มอาชีพต้องการ เรียงตามความถี่ <CheckIcon label="เครื่องหมายถูก" /> คือทักษะที่คุณระบุแล้ว{" "}
+          <OpenIcon label="วงกลมเปิด" className="text-warning" /> คือทักษะที่ยังไม่พบในเรซูเม่
           ซึ่งไม่ได้แปลว่าคุณไม่มีทักษะนั้น อาจมีอยู่แล้วแต่ยังไม่ได้เขียนไว้
         </p>
       </Section>

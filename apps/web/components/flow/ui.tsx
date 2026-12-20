@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 
+import { AlertIcon } from "@/components/icons";
 import { api } from "@/lib/api/client";
 import type { EvidenceCounts, EvidenceLevel, SkillOption } from "@/types/flow";
 
@@ -59,8 +60,8 @@ export function NextHint({ children }: { children: React.ReactNode }) {
 export function ErrorText({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <p role="alert" className="rounded-xl bg-error/8 px-4 py-3 text-[15px] text-error">
-      ⚠ {message}
+    <p role="alert" className="flex items-start gap-2 rounded-xl bg-error/8 px-4 py-3 text-[15px] text-error">
+      <AlertIcon className="mt-0.5" /> {message}
     </p>
   );
 }
@@ -88,7 +89,7 @@ export function LevelBars({ level }: { level: EvidenceLevel }) {
   return (
     <span className="inline-flex items-end gap-[3px]" aria-hidden>
       {[1, 2, 3].map((n) => (
-        <span key={n} className={`w-[5px] rounded-full ${n <= level ? "bg-primary" : "bg-line"}`} style={{ height: 6 + n * 4 }} />
+        <span key={n} className={`w-[5px] rounded-full ${n <= level ? "bg-ink" : "bg-line"}`} style={{ height: 6 + n * 4 }} />
       ))}
     </span>
   );
@@ -165,7 +166,7 @@ export function SkillPicker({ label, onAdd, exclude }: { label: string; onAdd: (
         className={inputClass}
         value={q}
         onChange={(e) => search(e.target.value)}
-        placeholder="พิมพ์อย่างน้อย 2 ตัวอักษร เช่น Premiere, ตัดต่อวิดีโอ, Figma"
+        placeholder="พิมพ์ 2 ตัวอักษรขึ้นไป เช่น Premiere"
         autoComplete="off"
       />
       {shown.length > 0 && (

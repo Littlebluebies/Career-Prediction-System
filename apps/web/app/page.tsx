@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { CheckIcon, Seal } from "@/components/icons";
+
 // Home (UI_UX_SPEC §6): what the system does, what to prepare, how long it takes, and the disclaimer.
 // The first viewport shows the mechanism: a sample Skill Record (labelled as a sample).
 
@@ -27,7 +29,7 @@ function Bars({ level }: { level: number }) {
   return (
     <span className="inline-flex items-end gap-[3px]" aria-hidden>
       {[1, 2, 3].map((n) => (
-        <span key={n} className={`w-[5px] rounded-full ${n <= level ? "bg-primary" : "bg-line"}`} style={{ height: 6 + n * 4 }} />
+        <span key={n} className={`w-[5px] rounded-full ${n <= level ? "bg-ink" : "bg-line"}`} style={{ height: 6 + n * 4 }} />
       ))}
     </span>
   );
@@ -40,9 +42,12 @@ export default function Home() {
   return (
     <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-20 px-4 pt-6 pb-12 sm:gap-28 sm:px-8 sm:pt-8">
       <section className="flex flex-col gap-12 sm:gap-16">
-        <header className="flex items-baseline justify-between gap-4">
-          <span className="text-[17px] font-semibold tracking-tight">บันทึกทักษะ</span>
-          <Link href="/about" className="text-[15px] text-primary hover:text-primary-dark">
+        <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <span className="text-[17px] font-semibold tracking-tight">
+            <span className="whitespace-nowrap">ระบบแนะนำอาชีพ</span>
+            <span className="whitespace-nowrap">และวิเคราะห์ช่องว่างทักษะ</span>
+          </span>
+          <Link href="/about" className="text-[15px] whitespace-nowrap text-primary hover:text-primary-dark">
             วิธีใช้งาน ›
           </Link>
         </header>
@@ -83,12 +88,13 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <figcaption className="flex flex-wrap items-center justify-between gap-4 border-t border-ink pt-5">
-            <span className="flex flex-col">
-              <span className="text-[15px] text-muted">กลุ่มอาชีพอันดับ 1</span>
-              <span className="text-[21px] font-semibold tracking-tight sm:text-[24px]">Post-Production &amp; Motion/VFX</span>
+          <figcaption className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 border-t border-ink pt-5 sm:flex sm:gap-6">
+            <Seal className="row-span-2 size-16 sm:size-20" />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="text-[15px] text-muted">กลุ่มอาชีพที่ตรงที่สุด</span>
+              <span className="text-[19px] leading-tight font-semibold tracking-tight text-balance sm:text-[24px]">Post-Production &amp; Motion/VFX</span>
             </span>
-            <span className="text-[44px] leading-none font-semibold tracking-tight text-primary tabular-nums sm:text-[56px]">62%</span>
+            <span className="text-[36px] leading-none font-semibold tracking-tight tabular-nums sm:text-[56px]">62%</span>
           </figcaption>
         </figure>
       </section>
@@ -100,7 +106,7 @@ export default function Home() {
         <ol className="flex flex-col divide-y divide-line border-y border-line">
           {STEPS.map(([title, detail], i) => (
             <li key={title} className="grid grid-cols-[2.5rem_1fr] gap-x-2 py-5">
-              <span className="text-[19px] font-semibold text-primary tabular-nums">{i + 1}</span>
+              <span className="text-[19px] font-semibold text-muted tabular-nums">{i + 1}</span>
               <div className="flex flex-col gap-1">
                 <h3 className="text-[19px] font-semibold">{title}</h3>
                 <p className="text-[15px] leading-relaxed text-muted">{detail}</p>
@@ -118,7 +124,7 @@ export default function Home() {
           <ul className="flex flex-col gap-3 text-[17px] leading-relaxed">
             {PREPARE.map((p) => (
               <li key={p} className="flex gap-3">
-                <span aria-hidden className="text-primary">✓</span>
+                <CheckIcon className="mt-1.5" />
                 {p}
               </li>
             ))}

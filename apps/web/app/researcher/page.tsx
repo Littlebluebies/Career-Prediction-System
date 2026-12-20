@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 import { Button, ErrorText, Field, inputClass, StepCard } from "@/components/flow/ui";
+import { CheckIcon, DownloadIcon } from "@/components/icons";
 import { researcherApi } from "@/lib/api/client";
 import type { ResearcherOverview } from "@/types/researcher";
 
@@ -162,11 +163,11 @@ export default function ResearcherPage() {
                 <td className="py-2">{q.program}</td>
                 <td className="py-2 text-right tabular-nums">{q.started}</td>
                 <td className="py-2 text-right tabular-nums">
-                  {q.finished}/{data.quota_per_program} {q.finished >= data.quota_per_program && <span className="text-success">✓ ครบ</span>}
+                  {q.finished}/{data.quota_per_program} {q.finished >= data.quota_per_program && <span className="text-success"><CheckIcon /> ครบ</span>}
                 </td>
                 <td className="py-2 pl-4">
                   <div className="h-1.5 rounded-full bg-line" aria-hidden>
-                    <div className="h-1.5 rounded-full bg-primary" style={{ width: `${Math.min(100, (100 * q.finished) / data.quota_per_program)}%` }} />
+                    <div className="h-1.5 rounded-full bg-ink" style={{ width: `${Math.min(100, (100 * q.finished) / data.quota_per_program)}%` }} />
                   </div>
                 </td>
               </tr>
@@ -177,7 +178,7 @@ export default function ResearcherPage() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <StepCard title="Hit@3 (ผลประกอบ)" hint="สัดส่วนผู้ใช้ที่กลุ่มอาชีพเป้าหมายอยู่ใน 3 อันดับที่ระบบแนะนำ">
-          <p className="text-[44px] leading-none font-semibold tracking-tight text-primary tabular-nums">
+          <p className="text-[44px] leading-none font-semibold tracking-tight tabular-nums">
             {all ? pct(all.hits, all.sessions) : "–"} <span className="text-[15px] font-normal tracking-normal text-muted">({all?.hits ?? 0}/{all?.sessions ?? 0} คน)</span>
           </p>
           <ul className="flex flex-col gap-1 text-sm">
@@ -195,7 +196,7 @@ export default function ResearcherPage() {
         </StepCard>
 
         <StepCard title="การใช้งาน 4 งาน (H3 ตอนที่ 1)" hint="ทำครบทุกงานสำเร็จโดยไม่ขอความช่วยเหลือ เกณฑ์ ≥ 80%">
-          <p className="text-[44px] leading-none font-semibold tracking-tight text-primary tabular-nums">
+          <p className="text-[44px] leading-none font-semibold tracking-tight tabular-nums">
             {pct(t.all_success_no_help, t.sessions)}{" "}
             <span className="text-[15px] font-normal tracking-normal text-muted">({t.all_success_no_help}/{t.sessions} คนที่ทำครบ 4 งาน)</span>
           </p>
@@ -262,7 +263,7 @@ export default function ResearcherPage() {
               บันทึก
             </Button>
           </div>
-          {notice && <p className="text-sm text-success">✓ {notice}</p>}
+          {notice && <p className="text-sm text-success"><CheckIcon /> {notice}</p>}
         </StepCard>
       </div>
 
@@ -277,7 +278,7 @@ export default function ResearcherPage() {
             ] as const
           ).map(([name, label]) => (
             <Button key={name} variant="ghost" onClick={() => researcherApi.download(token, name).catch((e: Error) => setError(e.message))}>
-              ⬇ {name}.csv · {label}
+              <DownloadIcon className="mr-1" /> {name}.csv · {label}
             </Button>
           ))}
         </div>

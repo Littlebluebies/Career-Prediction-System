@@ -4,6 +4,8 @@ import { useState } from "react";
 
 import type { CareerFamily, CareerResult, SuggestedSkill } from "@/types/flow";
 
+import { CheckIcon, ChevronIcon, OpenIcon, Seal } from "@/components/icons";
+
 import { Button, CATEGORY_TH, Chip, ErrorText, EvidenceBadge, Field, inputClass, LevelBars, NextHint, SkillPicker, StepCard } from "./ui";
 
 // Step 3 = task 2 (confirm skills), step 4 = task 3 (read the result),
@@ -42,7 +44,7 @@ export function ConfirmStep({
   const { busy, error, run } = useSubmit(() => onConfirm(all));
 
   return (
-    <StepCard title="ยืนยันทักษะของคุณ" hint="ระบบเสนอทักษะจากรายการที่คุณเลือกและข้อความในเรซูเม่ เอาเครื่องหมายออกถ้าไม่ใช่ทักษะของคุณ หรือเพิ่มทักษะที่ขาดไป">
+    <StepCard title="ยืนยันทักษะของคุณ" hint="ระบบเสนอทักษะจากรายการที่คุณเลือกและข้อความในเรซูเม่ เอาเครื่องหมายออกถ้าไม่ใช่ทักษะของคุณ หรือเพิ่มทักษะที่ระบบยังไม่พบ">
       <dl className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 rounded-2xl bg-canvas px-5 py-4 text-[15px]">
         {(
           [
@@ -94,7 +96,7 @@ export function ConfirmStep({
         );
       })}
       {suggested.length === 0 && <p className="text-[15px] text-muted">ระบบยังไม่พบทักษะในเรซูเม่ เพิ่มทักษะของคุณด้านล่าง</p>}
-      <SkillPicker label="เพิ่มทักษะที่ขาดไป" exclude={all} onAdd={(s) => setAdded([...added, s])} />
+      <SkillPicker label="เพิ่มทักษะที่ระบบยังไม่พบ" exclude={all} onAdd={(s) => setAdded([...added, s])} />
       {added.length > 0 && (
         <div className="flex flex-wrap gap-2" aria-label="ทักษะที่เพิ่มเอง">
           {added.map((s) => (
@@ -120,77 +122,79 @@ export function ConfirmStep({
 
 const percent = (score: number) => `${Math.round(score * 100)}%`;
 
-/** The record's seal: drawn once on the rank-1 family (static under reduced motion). */
-function Seal() {
+/** A matched skill as a record line: name, then its evidence meter. */
+function MatchedLine({ skill }: { skill: CareerResult["skills"][number] }) {
   return (
-    <svg viewBox="0 0 112 112" className="size-16 shrink-0 text-primary sm:size-28" aria-hidden>
-      <circle cx="56" cy="56" r="48" fill="none" stroke="currentColor" strokeOpacity="0.18" strokeWidth="2" />
-      <circle className="seal-ring" cx="56" cy="56" r="48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" transform="rotate(-90 56 56)" />
-      <circle cx="56" cy="56" r="38" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 4" />
-      <path d="M41 57l10 10 20-22" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5">
+      <span className="text-[17px]">{skill.skill_name}</span>
+      {skill.evidence_level !== null && (
+        <span className="flex items-center gap-2 text-sm text-muted tabular-nums">
+          <LevelBars level={skill.evidence_level} /> ระดับ {skill.evidence_level}
+        </span>
+      )}
+    </li>
   );
 }
 
-/** The top-3 families with score and matched skills (result page, and again on the gap page). */
-function ResultList({ results }: { results: CareerResult[] }) {
-  const [first, ...rest] = results;
-  if (!first) return null;
+/**
+ * The top-3 families as ruled record lines (result page, and again as a recap on the
+ * gap page, where `recap` keeps the seal still and the lines compact).
+ */
+function ResultList({ results, recap = false }: { results: CareerResult[]; recap?: boolean }) {
   const matched = (r: CareerResult) => r.skills.filter((s) => s.status === "IDENTIFIED");
   const low = (r: CareerResult) => r.score < 0.1;
   return (
-    <ol className="flex flex-col gap-4">
-      <li className="post-in flex flex-col gap-6 rounded-3xl border border-line p-6 sm:p-8">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex min-w-0 flex-col gap-1">
-            <p className="text-[15px] font-semibold text-primary">อันดับ 1 · ตรงกับทักษะของคุณที่สุด</p>
-            <h3 className="text-[26px] leading-tight font-semibold tracking-tight text-balance sm:text-[32px]">{first.family_name}</h3>
-            <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="text-[56px] leading-none font-semibold tracking-tight text-primary tabular-nums">{percent(first.score)}</span>
-              <span className="text-[15px] text-muted">ความสอดคล้องของทักษะ</span>
-            </p>
-          </div>
-          <Seal />
-        </div>
-        {matched(first).length > 0 ? (
-          <div className="flex flex-col gap-2">
-            <p className="text-sm font-semibold text-muted">ทักษะของคุณที่ทำให้ได้กลุ่มนี้</p>
-            <ul className="divide-y divide-line border-y border-line">
-              {matched(first).map((s) => (
-                <li key={s.skill_name} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
-                  <span className="text-[17px] font-medium">{s.skill_name}</span>
-                  {s.evidence_level !== null && (
-                    <span className="flex items-center gap-2 text-sm text-muted tabular-nums">
-                      <LevelBars level={s.evidence_level} /> ระดับ {s.evidence_level}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          <p className="text-[15px] text-muted">ยังไม่มีทักษะที่ระบุตรงกับทักษะหลักของกลุ่มนี้</p>
-        )}
-        {low(first) && <p className="text-[15px] text-muted">ร้อยละยังต่ำเพราะทักษะที่เขียนไว้ตรงกับกลุ่มนี้น้อย ดูทักษะที่กลุ่มนี้ต้องการได้ในขั้นถัดไป</p>}
-      </li>
-      {rest.map((r) => (
-        <li key={r.family_code} className="flex flex-col gap-2 rounded-3xl border border-line px-6 py-5">
-          <div className="flex items-baseline justify-between gap-4">
-            <h3 className="text-[19px] font-semibold">
-              <span className="mr-3 text-muted tabular-nums">{r.rank}</span>
-              {r.family_name}
-            </h3>
-            <span className="text-[28px] font-semibold tracking-tight tabular-nums">{percent(r.score)}</span>
-          </div>
-          <p className="text-[15px] text-muted">
-            {matched(r).length > 0
-              ? `ทักษะที่ตรงกัน: ${matched(r).map((s) => s.skill_name).join(", ")}`
-              : low(r)
-                ? "ร้อยละยังต่ำเพราะทักษะที่เขียนไว้ตรงกับกลุ่มนี้น้อย ไม่ได้แปลว่าคุณไม่เหมาะกับกลุ่มนี้"
-                : "ยังไม่มีทักษะที่ระบุตรงกับทักษะหลักของกลุ่มนี้"}
-          </p>
-        </li>
-      ))}
+    <ol className="flex flex-col border-t border-ink">
+      {results.map((r) => {
+        const first = r.rank === 1;
+        const skills = matched(r);
+        return (
+          <li key={r.family_code} className={`flex flex-col gap-4 border-b border-line ${first ? "py-6 sm:py-8" : "py-5"}`}>
+            <div className="flex items-start gap-4 sm:gap-6">
+              {first ? (
+                <span className="flex w-16 shrink-0 flex-col items-center gap-1 sm:w-24">
+                  <Seal draw={!recap} className="size-16 sm:size-24" />
+                  <span className="text-sm font-semibold text-primary">อันดับ 1</span>
+                </span>
+              ) : (
+                <span className="w-16 shrink-0 text-center text-[28px] leading-none font-semibold text-muted tabular-nums sm:w-24">{r.rank}</span>
+              )}
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <h3 className={`leading-tight font-semibold tracking-tight text-balance ${first ? "text-[24px] sm:text-[32px]" : "text-[19px] sm:text-[21px]"}`}>
+                  {r.family_name}
+                </h3>
+                <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className={`leading-none font-semibold tracking-tight tabular-nums ${first ? "text-[48px] sm:text-[56px]" : "text-[28px]"}`}>
+                    {percent(r.score)}
+                  </span>
+                  <span className="text-[15px] text-muted">ความสอดคล้องของทักษะ</span>
+                </p>
+              </div>
+            </div>
+            {!recap && (
+              <div className="flex flex-col sm:pl-30">
+                {skills.length > 0 ? (
+                  <>
+                    <p className="text-sm font-semibold text-muted">{first ? "ทักษะของคุณที่ทำให้ได้กลุ่มนี้" : "ทักษะที่ตรงกัน"}</p>
+                    <ul className="divide-y divide-line">
+                      {skills.map((s) => (
+                        <MatchedLine key={s.skill_name} skill={s} />
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <p className="text-[15px] text-muted">ยังไม่มีทักษะที่ระบุตรงกับทักษะหลักของกลุ่มนี้</p>
+                )}
+                {low(r) && (
+                  <p className="mt-2 text-[15px] text-muted">
+                    ร้อยละยังต่ำเพราะทักษะที่เขียนไว้ตรงกับกลุ่มนี้น้อย ไม่ได้แปลว่าคุณไม่เหมาะกับกลุ่มนี้ ดูทักษะที่กลุ่มนี้ต้องการได้ในขั้นถัดไป
+                  </p>
+                )}
+              </div>
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }
@@ -246,29 +250,35 @@ export function GapStep({ results, onSave }: { results: CareerResult[]; onSave: 
       title="ช่องว่างทักษะ (Skill Gap)"
       hint="ทักษะที่จะพาคุณไปต่อ เรียงตามความถี่ในข้อมูลของกลุ่มอาชีพ ทักษะที่ยังไม่พบในเรซูเม่ไม่ได้แปลว่าคุณไม่มี อาจมีอยู่แล้วแต่ยังไม่ได้เขียนไว้"
     >
-      <details className="rounded-2xl bg-canvas px-5 py-4">
-        <summary className="cursor-pointer text-[15px] font-semibold">ดูผลลัพธ์ 3 อันดับอีกครั้ง</summary>
+      <details className="group/recap">
+        <summary className="flex cursor-pointer list-none items-center gap-2 text-[15px] font-semibold text-primary [&::-webkit-details-marker]:hidden">
+          <ChevronIcon className="transition-transform duration-200 group-open/recap:rotate-90" />
+          ดูผลลัพธ์ 3 อันดับอีกครั้ง
+        </summary>
         <div className="mt-4">
-          <ResultList results={results} />
+          <ResultList results={results} recap />
         </div>
       </details>
+      <div className="flex flex-col border-t border-ink">
       {results.map((r) => {
         const have = r.skills.filter((s) => s.status === "IDENTIFIED");
         const next = r.skills.filter((s) => s.status !== "IDENTIFIED");
         return (
-          <details key={r.family_code} open={r.rank === 1} className="group rounded-3xl border border-line px-5 py-4 sm:px-6">
-            <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-x-3 gap-y-1 py-1 text-[19px] font-semibold [&::-webkit-details-marker]:hidden">
-              <span aria-hidden className="inline-block text-muted transition-transform duration-200 group-open:rotate-90">›</span>
-              <span>
-                <span className="mr-3 text-muted tabular-nums">{r.rank}</span>
-                {r.family_name}
-              </span>
-              <span className="basis-full pl-8 text-sm font-normal text-muted sm:ml-auto sm:basis-auto sm:pl-0">
-                มีแล้ว {have.length} · ยังไม่พบ {next.length}
+          <details key={r.family_code} open={r.rank === 1} className="group border-b border-line py-4">
+            <summary className="flex cursor-pointer list-none items-start gap-3 py-1 [&::-webkit-details-marker]:hidden">
+              <ChevronIcon className="mt-[0.45em] text-muted transition-transform duration-200 group-open:rotate-90" />
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                <span className="text-[19px] font-semibold">
+                  <span className="mr-3 text-muted tabular-nums">{r.rank}</span>
+                  {r.family_name}
+                </span>
+                <span className="text-sm text-muted sm:ml-auto">
+                  มีแล้ว {have.length} · ยังไม่พบ {next.length}
+                </span>
               </span>
             </summary>
             {next.length > 0 && (
-              <fieldset className="mt-4 flex flex-col">
+              <fieldset className="mt-3 flex flex-col sm:pl-8">
                 <legend className="mb-2 text-sm font-semibold text-muted">ยังไม่พบในเรซูเม่ · ติ๊กทักษะที่อยากพัฒนา</legend>
                 <ul className="divide-y divide-line border-y border-line">
                   {next.map((s) => (
@@ -277,20 +287,11 @@ export function GapStep({ results, onSave }: { results: CareerResult[]; onSave: 
                         <input type="checkbox" className="mt-1 size-5 shrink-0 sm:mt-0" checked={picked.includes(s.skill_name)} onChange={() => toggle(s.skill_name)} />
                         <span className="flex flex-1 flex-col gap-1">
                           <span className="text-[17px]">
-                            <span aria-hidden className="mr-2 text-warning">○</span>
+                            <OpenIcon className="mr-2 text-warning" />
                             {s.skill_name}
                           </span>
-                          <span className="flex items-center gap-3 text-sm text-muted">
-                            {typeLabel[s.type]}
-                            <span className="flex items-center gap-2 tabular-nums sm:hidden">
-                              · ความถี่ {percent(s.posting_share)}
-                            </span>
-                          </span>
-                        </span>
-                        <span className="hidden w-32 shrink-0 flex-col items-end gap-1 text-sm text-muted tabular-nums sm:flex">
-                          {percent(s.posting_share)}
-                          <span className="h-1 w-full overflow-hidden rounded-full bg-line" aria-hidden>
-                            <span className="block h-full rounded-full bg-ink/60" style={{ width: percent(Math.min(s.posting_share, 1)) }} />
+                          <span className="text-sm text-muted">
+                            {typeLabel[s.type]} · ความถี่ <span className="tabular-nums">{percent(s.posting_share)}</span>
                           </span>
                         </span>
                       </label>
@@ -309,12 +310,12 @@ export function GapStep({ results, onSave }: { results: CareerResult[]; onSave: 
               </fieldset>
             )}
             {have.length > 0 && (
-              <div className="mt-6 flex flex-col">
+              <div className="mt-6 flex flex-col sm:pl-8">
                 <p className="mb-2 text-sm font-semibold text-muted">คุณมีแล้ว</p>
                 <ul className="divide-y divide-line border-y border-line">
                   {have.map((s) => (
                     <li key={s.skill_name} className="flex items-start gap-4 py-3 sm:px-2">
-                      <span aria-hidden className="text-success">✓</span>
+                      <CheckIcon className="mt-1 text-ink" />
                       <span className="flex flex-1 flex-col gap-1">
                         <span className="text-[17px]">{s.skill_name}</span>
                         <EvidenceBadge level={s.evidence_level} hasCertificate={s.has_certificate} />
@@ -327,6 +328,7 @@ export function GapStep({ results, onSave }: { results: CareerResult[]; onSave: 
           </details>
         );
       })}
+      </div>
       {picked.length > 0 && (
         <div className="flex flex-col gap-2">
           <p className="text-[15px] font-semibold">ทักษะที่คุณอยากพัฒนา ({picked.length})</p>

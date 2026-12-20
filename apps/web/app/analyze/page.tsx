@@ -8,6 +8,7 @@ import { type Contact, ResumeForm } from "@/components/flow/resume-form";
 import { ConfirmStep, GapStep, ResultStep } from "@/components/flow/result-steps";
 import { ConsentStep, ProfileStep } from "@/components/flow/start-steps";
 import { Button, StepCard } from "@/components/flow/ui";
+import { CheckIcon } from "@/components/icons";
 import { api } from "@/lib/api/client";
 import type { CareerFamily, CareerResult, Major, ResumeContent, SuggestedSkill, SurveyItem } from "@/types/flow";
 
@@ -179,12 +180,12 @@ function Shell({ children, code, step }: { children: React.ReactNode; code?: str
       <header className="flex flex-col gap-4 px-2 sm:px-0">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <Link href="/" className="text-[17px] font-semibold tracking-tight">
-            บันทึกทักษะ
-            <span className="ml-2 hidden font-normal text-muted sm:inline">ระบบแนะนำอาชีพและวิเคราะห์ช่องว่างทักษะ</span>
+            <span className="whitespace-nowrap">ระบบแนะนำอาชีพ</span>
+            <span className="whitespace-nowrap">และวิเคราะห์ช่องว่างทักษะ</span>
           </Link>
           <div className="flex items-baseline gap-4 text-[15px]">
             {/* new tab: the answers live in this page's memory and would be lost on navigation */}
-            <Link href="/about" target="_blank" rel="noopener" className="text-primary hover:text-primary-dark">
+            <Link href="/about" target="_blank" rel="noopener" className="whitespace-nowrap text-primary hover:text-primary-dark">
               วิธีใช้งาน ›
             </Link>
             {code && (
@@ -209,7 +210,7 @@ function Shell({ children, code, step }: { children: React.ReactNode; code?: str
                   aria-current={i === index ? "step" : undefined}
                   className={i === index ? "font-semibold text-ink" : "text-muted"}
                 >
-                  {i < index ? <span aria-label="เสร็จแล้ว">✓ </span> : <span className="tabular-nums">{i + 1} </span>}
+                  {i < index ? <CheckIcon label="เสร็จแล้ว" className="mr-1" /> : <span className="tabular-nums">{i + 1} </span>}
                   {s.label}
                 </li>
               ))}
