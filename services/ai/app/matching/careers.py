@@ -69,14 +69,15 @@ class TrainedModel:
         self._profile = {fam: [(x["skill"], x["share"]) for x in raw[fam]["skills"]] for fam in FAMILIES}
         meta = json.loads((model_dir / "metadata.json").read_text("utf-8"))
         self.version = f"{meta['model']} {meta['trained_on']}"
+        self._families = meta.get("families", FAMILIES)  # trained families, in model output order
 
     def scores(self, user_skills: set[str]) -> dict[str, float]:
         x = [[0] * len(self._vocab)]
         for s in user_skills:
             if s in self._vocab:
                 x[0][self._vocab[s]] = 1
-        proba = self._model.predict_proba(x)[0]
-        return {fam: round(float(p), 4) for fam, p in zip(FAMILIES, proba)}
+        proba = dict(zip(self._families, self._model.predict_proba(x)[0]))
+        return {fam: round(float(proba.get(fam, 0.0)), 4) for fam in FAMILIES}  # untrained -> 0
 
     def profile(self, family: str) -> list[tuple[str, float]]:
         return self._profile[family][:GAP_LIMIT]

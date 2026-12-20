@@ -39,3 +39,7 @@ logs/
 # --- Full standard-source downloads (ADR 0010 §5) ---
 # Re-downloadable; version + SHA-256 recorded in datasets/metadata/
 datasets/raw/esco/
+
+# Provisional training input and trained models (built from raw postings; not committed)
+datasets/interim/
+models/
