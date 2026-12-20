@@ -14,6 +14,8 @@ import type { CareerFamily, CareerResult, Major, ResumeContent, SuggestedSkill, 
 // The whole user flow on one page (RESUME_ONLY_DESIGN §3, UI_UX_SPEC §5 "pages may be combined").
 // Each step that is one of the 4 usability tasks logs its start and finish (instrument 12.2.3).
 // ponytail: state lives in memory; a page refresh starts over (sessions are short, ~20 min)
+// Going back is allowed until the results are shown (profile <- resume <- confirm): the target
+// families and the skills must not change after the user has seen the recommendation (Hit@3).
 
 type Step = "consent" | "profile" | "resume" | "confirm" | "result" | "gap" | "print" | "survey" | "done";
 
@@ -33,6 +35,7 @@ export default function AnalyzePage() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [step, setStep] = useState<Step>("consent");
   const [session, setSession] = useState<{ id: string; code: string } | null>(null);
+  const [profile, setProfile] = useState({ gender: "", targets: [] as string[] });
   const [contact, setContact] = useState<Contact>({ name: "", phone: "", email: "", education: "" });
   const [resume, setResume] = useState<ResumeContent>(EMPTY_RESUME);
   const [suggested, setSuggested] = useState<SuggestedSkill[]>([]);
@@ -77,8 +80,10 @@ export default function AnalyzePage() {
         {step === "profile" && (
           <ProfileStep
             families={ref.career_families}
+            initial={profile}
             onSave={async (gender, targets) => {
               await api.saveProfile(sid, gender, targets);
+              setProfile({ gender, targets });
               await api.task(sid, 1, "start");
               go("resume");
             }}
@@ -90,6 +95,7 @@ export default function AnalyzePage() {
             setContact={setContact}
             content={resume}
             setContent={setResume}
+            onBack={() => go("profile")}
             onSubmit={async () => {
               const clean = { ...resume, projects: resume.projects.filter((x) => x.trim()), experience: resume.experience.filter((x) => x.trim()), certificates: resume.certificates.filter((x) => x.trim()) };
               const r = await api.saveResume(sid, clean);
@@ -103,6 +109,7 @@ export default function AnalyzePage() {
         {step === "confirm" && (
           <ConfirmStep
             suggested={suggested}
+            onBack={() => go("resume")}
             onConfirm={async (names) => {
               const r = await api.confirmSkills(sid, names);
               setSkills(names);
@@ -172,16 +179,29 @@ function Shell({ children, code, step }: { children: React.ReactNode; code?: str
         <Link href="/" className="font-semibold">
           ระบบแนะนำอาชีพและวิเคราะห์ช่องว่างทักษะ
         </Link>
-        {code && (
-          <span className="rounded-full bg-canvas px-3 py-1 text-sm" title="แจ้งรหัสนี้กับผู้วิจัยเมื่อต้องการความช่วยเหลือ">
-            รหัสของคุณ <strong className="font-mono">{code}</strong>
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          {/* new tab: the answers live in this page's memory and would be lost on navigation */}
+          <Link href="/about" target="_blank" rel="noopener" className="text-primary underline underline-offset-4 hover:text-primary-dark">
+            วิธีใช้งาน
+          </Link>
+          {code && (
+            <span className="rounded-full bg-surface px-3 py-1" title="แจ้งรหัสนี้กับผู้วิจัยเมื่อต้องการความช่วยเหลือ">
+              รหัสของคุณ <strong className="font-mono">{code}</strong>
+            </span>
+          )}
+        </div>
       </header>
       {index >= 0 && (
-        <ol className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-label="ขั้นตอน">
+        <ol className="flex flex-wrap gap-x-1 gap-y-2 text-sm" aria-label="ขั้นตอน">
           {STEPS.map((s, i) => (
-            <li key={s.key} className={i === index ? "font-semibold text-primary" : i < index ? "text-ink" : ""} aria-current={i === index ? "step" : undefined}>
+            <li
+              key={s.key}
+              aria-current={i === index ? "step" : undefined}
+              className={`rounded-full px-3 py-1 ${
+                i === index ? "bg-primary font-medium text-white" : i < index ? "text-ink" : "text-muted"
+              }`}
+            >
+              {i < index && <span className="mr-1 text-success" aria-label="เสร็จแล้ว">✓</span>}
               {i + 1}. {s.label}
             </li>
           ))}

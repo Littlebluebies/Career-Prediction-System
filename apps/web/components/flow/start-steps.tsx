@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 
+import { FAMILY_INFO } from "@/lib/career-families";
 import type { CareerFamily, Major } from "@/types/flow";
 
-import { Button, ErrorText, Field, inputClass, StepCard } from "./ui";
+import { Button, ErrorText, Field, inputClass, NextHint, StepCard } from "./ui";
 
 // Step 0: consent + major (creates the session). Step 1: questionnaire parts 1-2.
 
@@ -13,6 +14,7 @@ export function ConsentStep({ majors, onStart }: { majors: Major[]; onStart: (ma
   const [majorId, setMajorId] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const missing = [!majorId && "เลือกสาขาวิชา", !agree && "ติ๊กยินยอม"].filter(Boolean).join(" และ ");
 
   async function start() {
     setBusy(true);
@@ -48,6 +50,7 @@ export function ConsentStep({ majors, onStart }: { majors: Major[]; onStart: (ma
         <span>ฉันอ่านและยินยอมให้ใช้ข้อมูลข้างต้นในการวิจัย</span>
       </label>
       <ErrorText message={error} />
+      {missing && <NextHint>{missing} ก่อนเริ่มใช้งาน</NextHint>}
       <Button className="self-end" disabled={!agree || !majorId || busy} onClick={start}>
         {busy ? "กำลังเริ่ม…" : "เริ่มใช้งาน"}
       </Button>
@@ -64,15 +67,19 @@ const GENDERS = [
 
 export function ProfileStep({
   families,
+  initial,
   onSave,
 }: {
   families: CareerFamily[];
+  /** answers already given, when the user comes back from the resume form */
+  initial: { gender: string; targets: string[] };
   onSave: (gender: string, targets: string[]) => Promise<void>;
 }) {
-  const [gender, setGender] = useState("");
-  const [targets, setTargets] = useState<string[]>([]);
+  const [gender, setGender] = useState(initial.gender);
+  const [targets, setTargets] = useState<string[]>(initial.targets);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const missing = [!gender && "เพศ", targets.length === 0 && "กลุ่มอาชีพอย่างน้อย 1 กลุ่ม"].filter(Boolean).join(" และ ");
 
   function toggle(code: string) {
     setTargets((t) => (t.includes(code) ? t.filter((c) => c !== code) : t.length < 3 ? [...t, code] : t));
@@ -105,20 +112,36 @@ export function ProfileStep({
       <fieldset className="flex flex-col gap-2 text-sm">
         <legend className="mb-2 font-medium">กลุ่มอาชีพที่คุณอยากทำ (เลือก 1–3 กลุ่ม, เลือกแล้ว {targets.length}/3)</legend>
         <div className="grid gap-2 sm:grid-cols-2">
-          {families.map((f) => (
-            <label key={f.family_code} className="flex items-center gap-2 rounded-lg border border-line px-3 py-2 has-checked:border-primary has-checked:bg-primary/5">
-              <input
-                type="checkbox"
-                checked={targets.includes(f.family_code)}
-                disabled={!targets.includes(f.family_code) && targets.length >= 3}
-                onChange={() => toggle(f.family_code)}
-              />
-              {f.family_name}
-            </label>
-          ))}
+          {families.map((f) => {
+            const info = FAMILY_INFO[f.family_code];
+            return (
+              <label
+                key={f.family_code}
+                className="flex items-start gap-3 rounded-lg border border-line px-3 py-2.5 has-checked:border-primary has-checked:bg-primary/5 has-disabled:opacity-60"
+              >
+                <input
+                  type="checkbox"
+                  className="mt-1 size-4 shrink-0"
+                  checked={targets.includes(f.family_code)}
+                  disabled={!targets.includes(f.family_code) && targets.length >= 3}
+                  onChange={() => toggle(f.family_code)}
+                />
+                <span className="flex flex-col gap-0.5">
+                  <span className="font-semibold">{f.family_name}</span>
+                  {info && (
+                    <>
+                      <span className="leading-relaxed text-ink">{info.what}</span>
+                      <span className="text-muted">เช่น {info.examples}</span>
+                    </>
+                  )}
+                </span>
+              </label>
+            );
+          })}
         </div>
       </fieldset>
       <ErrorText message={error} />
+      {missing && <NextHint>เลือก{missing} เพื่อไปต่อ</NextHint>}
       <Button className="self-end" disabled={!gender || targets.length === 0 || busy} onClick={save}>
         ถัดไป: กรอกเรซูเม่
       </Button>

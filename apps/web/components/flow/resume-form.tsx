@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import type { ResumeContent } from "@/types/flow";
 
-import { Button, Chip, ErrorText, Field, inputClass, ListEditor, SkillPicker, StepCard } from "./ui";
+import { Button, Chip, ErrorText, Field, inputClass, ListEditor, NextHint, SkillPicker, StepCard } from "./ui";
 
 // Step 2 = task 1: the 5-step resume form (RESUME_ONLY_DESIGN §3).
 // Contact details stay in the browser for the printed resume and are never sent.
@@ -16,19 +16,45 @@ export interface Contact {
   education: string;
 }
 
-const PARTS = ["ข้อมูลส่วนตัวและการศึกษา", "ทักษะ", "โครงการ", "ประสบการณ์และฝึกงาน", "ใบรับรอง"];
+const PARTS = ["ข้อมูลส่วนตัว", "ทักษะ", "โครงการ", "ประสบการณ์", "ใบรับรอง"];
+
+/** What to write in each part. Shown above the fields so it stays visible while typing. */
+const GUIDE: { what: string; example?: string; skip?: boolean }[] = [
+  { what: "ข้อมูลส่วนนี้อยู่ในเครื่องของคุณเท่านั้น ใช้ตอนพิมพ์เรซูเม่เป็น PDF ไม่ถูกส่งไปที่ระบบ", skip: true },
+  {
+    what: "ค้นหาทักษะหรือชื่อโปรแกรมที่คุณใช้เป็น แล้วกดเลือกจากรายการ ถ้าหาไม่เจอให้พิมพ์ไว้ในช่องด้านล่าง ต้องมีอย่างน้อย 1 ทักษะ",
+    example: "Premiere Pro, Photoshop, Figma, ตัดต่อวิดีโอ, ทำงานเป็นทีม",
+  },
+  {
+    what: "เขียนโครงการละ 1 กล่อง: ทำอะไร หน้าที่ของคุณ และโปรแกรมที่ใช้ ชื่อโปรแกรมที่เขียนไว้จะนับเป็นหลักฐานว่าคุณใช้ทักษะนั้นในโครงการ (ระดับ 2)",
+    example: "ทำหนังสั้นจบภาค 10 นาที รับหน้าที่ตัดต่อและแก้สีด้วย Premiere Pro",
+    skip: true,
+  },
+  {
+    what: "เขียนงานหรือการฝึกงานละ 1 กล่อง: ตำแหน่ง ที่ทำงาน และงานที่ทำ ชื่อโปรแกรมที่เขียนไว้จะนับเป็นหลักฐานว่าคุณใช้ทักษะนั้นในการทำงาน (ระดับ 3)",
+    example: "ฝึกงานฝ่ายกราฟิก 3 เดือน ออกแบบโพสต์โซเชียลมีเดียด้วย Photoshop และ Illustrator",
+    skip: true,
+  },
+  {
+    what: "ชื่อใบรับรองหรือคอร์สที่เรียนจบ และผู้ออกใบรับรอง 1 กล่องต่อ 1 ใบ",
+    example: "Google Digital Marketing & E-commerce (Google)",
+    skip: true,
+  },
+];
 
 export function ResumeForm({
   contact,
   setContact,
   content,
   setContent,
+  onBack,
   onSubmit,
 }: {
   contact: Contact;
   setContact: (c: Contact) => void;
   content: ResumeContent;
   setContent: (c: ResumeContent) => void;
+  onBack: () => void;
   onSubmit: () => Promise<void>;
 }) {
   const [part, setPart] = useState(0);
@@ -36,6 +62,7 @@ export function ResumeForm({
   const [error, setError] = useState<string | null>(null);
   const set = <K extends keyof ResumeContent>(key: K, value: ResumeContent[K]) => setContent({ ...content, [key]: value });
   const hasSkills = content.selected_skills.length > 0 || content.skills_text.trim().length > 0;
+  const guide = GUIDE[part];
 
   async function submit() {
     setBusy(true);
@@ -50,19 +77,31 @@ export function ResumeForm({
 
   return (
     <StepCard title={`เรซูเม่ ขั้นที่ ${part + 1}/5: ${PARTS[part]}`}>
-      <ol className="flex gap-1" aria-label="ความคืบหน้า">
+      <ol className="grid grid-cols-5 gap-1" aria-label="ส่วนของเรซูเม่ กดเพื่อไปยังส่วนนั้น">
         {PARTS.map((p, i) => (
-          <li key={p} className={`h-1.5 flex-1 rounded-full ${i <= part ? "bg-primary" : "bg-line"}`} aria-current={i === part ? "step" : undefined}>
-            <span className="sr-only">{p}</span>
+          <li key={p}>
+            <button
+              type="button"
+              className="flex w-full flex-col gap-1.5 rounded py-1 text-left text-sm text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:cursor-not-allowed disabled:opacity-50 aria-[current=step]:font-medium aria-[current=step]:text-primary"
+              aria-current={i === part ? "step" : undefined}
+              disabled={i > 1 && !hasSkills}
+              onClick={() => setPart(i)}
+            >
+              <span className={`h-1.5 rounded-full ${i <= part ? "bg-primary" : "bg-line"}`} />
+              <span className="sr-only sm:not-sr-only">{p}</span>
+            </button>
           </li>
         ))}
       </ol>
 
+      <div className="flex flex-col gap-1 rounded-lg bg-canvas px-4 py-3 text-sm leading-relaxed">
+        <p>{guide.what}</p>
+        {guide.example && <p className="text-muted">ตัวอย่าง: {guide.example}</p>}
+        {guide.skip && <p className="text-muted">ไม่มีหรือไม่อยากกรอก กด “ถัดไป” ได้เลย</p>}
+      </div>
+
       {part === 0 && (
         <div className="grid gap-4 sm:grid-cols-2">
-          <p className="rounded-lg bg-canvas px-3 py-2 text-xs text-muted sm:col-span-2">
-            ข้อมูลในขั้นนี้อยู่ในเครื่องของคุณเท่านั้น ใช้ตอนพิมพ์เรซูเม่เป็น PDF ไม่ถูกส่งไปที่ระบบ
-          </p>
           <Field label="ชื่อ-นามสกุล">
             <input className={inputClass} value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
           </Field>
@@ -85,11 +124,13 @@ export function ResumeForm({
 
       {part === 1 && (
         <div className="flex flex-col gap-5">
-          <Field label="เลือกทักษะจากรายการมาตรฐาน">
-            <SkillPicker exclude={content.selected_skills} onAdd={(s) => set("selected_skills", [...content.selected_skills, s])} />
-          </Field>
+          <SkillPicker
+            label="ค้นหาทักษะจากรายการมาตรฐาน"
+            exclude={content.selected_skills}
+            onAdd={(s) => set("selected_skills", [...content.selected_skills, s])}
+          />
           {content.selected_skills.length > 0 && (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2" aria-label="ทักษะที่เลือกแล้ว">
               {content.selected_skills.map((s) => (
                 <Chip key={s} onRemove={() => set("selected_skills", content.selected_skills.filter((x) => x !== s))}>
                   {s}
@@ -97,11 +138,11 @@ export function ResumeForm({
               ))}
             </div>
           )}
-          <Field label="ทักษะอื่น ๆ ที่หาไม่เจอในรายการ" note="เขียนชื่อโปรแกรมหรือทักษะ คั่นด้วยเครื่องหมายจุลภาค">
+          <Field label="ทักษะอื่น ๆ ที่หาไม่เจอในรายการ" note="คั่นแต่ละทักษะด้วยเครื่องหมายจุลภาค ( , )">
             <textarea
               className={`${inputClass} min-h-24`}
               value={content.skills_text}
-              placeholder="เช่น Premiere Pro, ตัดต่อวิดีโอ, ทำงานเป็นทีม"
+              placeholder="เช่น DaVinci Resolve, ถ่ายภาพสินค้า"
               onChange={(e) => set("skills_text", e.target.value)}
             />
           </Field>
@@ -112,38 +153,42 @@ export function ResumeForm({
         <ListEditor
           items={content.projects}
           onChange={(v) => set("projects", v)}
+          itemLabel="โครงการที่"
           addLabel="เพิ่มโครงการ"
-          placeholder="ชื่อโครงการ หน้าที่ของคุณ และเครื่องมือที่ใช้ เช่น ตัดต่อหนังสั้นด้วย Premiere Pro และทำ Motion Graphic"
+          placeholder="ชื่อโครงการ หน้าที่ของคุณ และโปรแกรมที่ใช้"
         />
       )}
       {part === 3 && (
         <ListEditor
           items={content.experience}
           onChange={(v) => set("experience", v)}
+          itemLabel="ประสบการณ์ที่"
           addLabel="เพิ่มประสบการณ์"
-          placeholder="ตำแหน่ง ที่ทำงาน และงานที่ทำ เช่น ฝึกงานฝ่ายกราฟิก ออกแบบโพสต์โซเชียลมีเดีย"
+          placeholder="ตำแหน่ง ที่ทำงาน และงานที่ทำ"
         />
       )}
       {part === 4 && (
         <ListEditor
           items={content.certificates}
           onChange={(v) => set("certificates", v)}
+          itemLabel="ใบรับรองที่"
           addLabel="เพิ่มใบรับรอง"
-          placeholder="ชื่อใบรับรองหรือคอร์ส เช่น Google Digital Marketing"
+          placeholder="ชื่อใบรับรองหรือคอร์ส และผู้ออกใบรับรอง"
         />
       )}
 
       <ErrorText message={error} />
+      {part === 1 && !hasSkills && <NextHint>เลือกหรือพิมพ์ทักษะอย่างน้อย 1 ทักษะเพื่อไปต่อ</NextHint>}
       <div className="flex justify-between gap-3">
-        <Button variant="ghost" disabled={part === 0 || busy} onClick={() => setPart(part - 1)}>
-          ย้อนกลับ
+        <Button variant="ghost" disabled={busy} onClick={() => (part === 0 ? onBack() : setPart(part - 1))}>
+          {part === 0 ? "ย้อนกลับไปข้อมูลทั่วไป" : "ย้อนกลับ"}
         </Button>
         {part < 4 ? (
           <Button onClick={() => setPart(part + 1)} disabled={part === 1 && !hasSkills}>
             ถัดไป
           </Button>
         ) : (
-          <Button onClick={submit} disabled={busy}>
+          <Button onClick={submit} disabled={busy || !hasSkills}>
             {busy ? "กำลังวิเคราะห์ทักษะ…" : "ส่งเรซูเม่"}
           </Button>
         )}
