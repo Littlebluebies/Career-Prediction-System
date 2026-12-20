@@ -52,3 +52,21 @@ bash scripts/database/reset.sh reference
 - ถ้า `build_esco_reference.py` เจอ Candidate ใหม่ที่ยังไม่มีใน `occupation_selection.csv` จะหยุดและให้ผู้วิจัยตรวจก่อน
 - SHA-256 ของไฟล์ Raw อยู่ใน Metadata (`source_files`) ใช้ยืนยันว่าดาวน์โหลดเวอร์ชันเดียวกัน
 - เปลี่ยนเวอร์ชัน Dataset: แก้ `DATASET_VERSION` ใน `common.py` (รูปแบบ `YYYY.NN`, ADR 0010 §4)
+
+## โมเดลทดลอง (ป้ายชั่วคราวจากชื่อตำแหน่ง)
+
+ใช้ดูว่าขั้นตอนเทรนทำงานกับประกาศจริงได้ ระหว่างที่ยังไม่มีป้าย FINAL จาก R1/R2 + Kappa
+ผลนี้ **ห้ามใช้ในเล่ม** และไม่ใช้กับหน้าเว็บ (หน้าเว็บยังใช้โมเดลตั้งต้นจาก ESCO จนกว่าจะตั้ง `MODEL_DIR`)
+
+```powershell
+# ไฟล์ประกาศ (Sheet1) และชีตความคืบหน้า export จาก Google Sheets เป็น CSV
+py -3.13 scripts/dataset/build_training_input.py --postings <postings.csv> --rules <progress.csv> --out datasets/interim/training_provisional.csv
+cd services/ai
+py -3.13 -m pip install -r requirements-train.txt
+py -3.13 -m training.train --data ../../datasets/interim/training_provisional.csv --out ../../models/provisional
+```
+
+- ป้าย = กลุ่มที่กฎในคอลัมน์ "กฎนับจากชื่อตำแหน่ง" ตรงกับชื่อตำแหน่ง (`label_source = TITLE_RULE`)
+- ข้ามประกาศที่ `notes` ขึ้นต้นด้วย `exclude`, ประกาศที่ไม่ตรงกฎใด และประกาศที่หาทักษะไม่เจอ
+- กลุ่มที่มีประกาศในชุดเทรนน้อยกว่า 5 ชิ้น (หรือไม่มีในชุดทดสอบ) จะไม่ถูกเทรน และได้คะแนน 0 (`metadata.json` → `untrained_families`)
+- `datasets/interim/` และ `models/` ไม่เข้า Git

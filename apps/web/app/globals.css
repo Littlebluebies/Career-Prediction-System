@@ -2,7 +2,30 @@
    (docs/decisions/0008-runtime-and-dependency-versions.md, addendum) */
 @import "tailwindcss";
 
+/* Color and font tokens (UI_UX_SPEC §52-53). Status is never shown by color
+   alone: every status also has a symbol or text (✓ / ○ / ⚠). */
+@theme {
+  --color-primary: #1f5fa8;
+  --color-primary-dark: #174a84;
+  --color-ink: #1c2430;
+  --color-muted: #5b6573;
+  --color-line: #dde2e8;
+  --color-canvas: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-success: #2e7d50;
+  --color-warning: #b26a00;
+  --color-error: #b3261e;
+  /* System fonts with Thai coverage: no font download at build or run time */
+  --font-sans: "Sarabun", "Noto Sans Thai", "Leelawadee UI", Tahoma, system-ui, sans-serif;
+}
+
 body {
-  background: #ffffff;
-  color: #171717;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
 }

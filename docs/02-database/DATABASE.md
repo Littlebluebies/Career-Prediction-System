@@ -2393,6 +2393,8 @@ NOT USED AS MAIN DATABASE
 
 Migration 022–033 เปลี่ยน Schema ตาม `docs/decisions/0013-resume-only-redesign.md` สรุปรายไฟล์อยู่ใน `docs/00-source-of-truth/RESUME_ONLY_DESIGN.md` §8 เมื่อหัวข้อใดในเอกสารนี้ (เช่น §51–§52 และตาราง Portfolio, Evidence, Feedback) ขัดกับ Schema ใหม่ ให้ใช้ Schema ใหม่
 
+Migration 034 เพิ่ม `user_skill.evidence_level` (1–3, NULL ได้สำหรับเซสชันเก่า) และ `user_skill.has_certificate` ตาม `docs/decisions/0016-skill-evidence-level.md`
+
 ---
 
 # 67. Related Documents

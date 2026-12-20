@@ -157,6 +157,15 @@ SELECT pg_temp.expect_error(
     '23514', 'T4 CHECK: user_skill source PORTFOLIO no longer exists');
 
 SELECT pg_temp.expect_error(
+    $$UPDATE user_skill SET evidence_level = 4 WHERE session_id = '00000000-0000-0000-0000-000000000001'$$,
+    '23514', 'T4 CHECK: evidence_level outside 1-3 rejected (ADR 0016)');
+
+SELECT pg_temp.check(
+    (SELECT evidence_level IS NULL AND has_certificate = FALSE FROM user_skill
+      WHERE session_id = '00000000-0000-0000-0000-000000000001'),
+    'T4 DEFAULT: evidence_level NULL and has_certificate FALSE when not given');
+
+SELECT pg_temp.expect_error(
     $$INSERT INTO career_result (session_id, career_family_id, rank_position)
       VALUES ('00000000-0000-0000-0000-000000000001', (SELECT min(career_family_id) FROM career_family), 0)$$,
     '23514', 'T4 CHECK: rank_position must be > 0');

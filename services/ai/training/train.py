@@ -41,6 +41,7 @@ from sklearn.tree import DecisionTreeClassifier
 
 FAMILIES = [f"CF{i:02d}" for i in range(1, 16)]
 TEST_SIZE = 0.2
+MIN_TRAIN_POSITIVES = 5
 PROFILE_MIN_SHARE = 0.2  # a skill joins a family's profile when >= 20% of its postings ask for it
 
 
@@ -176,18 +177,23 @@ def skill_profiles(X, Y, vocab) -> dict:
 def train(data: Path, out: Path, seed: int = 42) -> dict:
     refs, X, Y, vocab = load(data)
     tr, te = iterative_split(Y, TEST_SIZE, seed)
-    empty = [FAMILIES[j] for j in range(15) if Y[tr, j].sum() == 0 or Y[te, j].sum() == 0]
-    if empty:
-        print(f"WARNING: families missing from train or test: {empty} (collect more postings)")
+    # A family is trained only with enough positives in train (the calibrated SVM splits
+    # them into 5 folds) and at least one in test; the others score 0 when deployed.
+    keep = [j for j in range(15) if Y[tr, j].sum() >= MIN_TRAIN_POSITIVES and Y[te, j].sum() >= 1]
+    families = [FAMILIES[j] for j in keep]
+    untrained = [f for f in FAMILIES if f not in families]
+    if untrained:
+        print(f"WARNING: not trained (too few postings): {untrained} (collect more postings)")
+    Yk = Y[:, keep]
 
     results = []
     fitted = {}
     for name, model in models(seed).items():
-        model.fit(X[tr], Y[tr])
+        model.fit(X[tr], Yk[tr])
         fitted[name] = model
-        results.append({"model": name, **metrics(Y[te], model.predict(X[te]))})
-    baseline = CosineBaseline().fit(X[tr], Y[tr])
-    results.append({"model": "Cosine Similarity (baseline)", **metrics(Y[te], baseline.predict(X[te]))})
+        results.append({"model": name, **metrics(Yk[te], model.predict(X[te]))})
+    baseline = CosineBaseline().fit(X[tr], Yk[tr])
+    results.append({"model": "Cosine Similarity (baseline)", **metrics(Yk[te], baseline.predict(X[te]))})
 
     best = max((r for r in results if r["model"] in fitted), key=lambda r: r["macro_f1"])
 
@@ -205,7 +211,7 @@ def train(data: Path, out: Path, seed: int = 42) -> dict:
         "model": best["model"], "trained_on": date.today().isoformat(), "seed": seed,
         "data_file": data.name, "data_sha256": hashlib.sha256(data.read_bytes()).hexdigest(),
         "postings": len(refs), "train": len(tr), "test": len(te), "skills": len(vocab),
-        "families": FAMILIES, "test_metrics": {k: v for k, v in best.items() if k != "model"},
+        "families": families, "untrained_families": untrained, "test_metrics": {k: v for k, v in best.items() if k != "model"},
         "test_refs": sorted(refs[i] for i in te),
     }
     dump("metadata.json", meta)

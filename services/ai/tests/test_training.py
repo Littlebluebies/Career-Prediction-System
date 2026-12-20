@@ -13,7 +13,7 @@ import numpy as np
 from training.train import FAMILIES, CosineBaseline, iterative_split, load, train
 
 
-def synthetic(path: Path, n=450, seed=0):
+def synthetic(path: Path, n=450, seed=0, families=FAMILIES):
     """Each family has 6 signature skills; postings take 3-5 of them plus noise;
     1 in 5 postings has a second family."""
     rng = random.Random(seed)
@@ -23,7 +23,7 @@ def synthetic(path: Path, n=450, seed=0):
         w = csv.writer(f)
         w.writerow(["posting_ref", "skills", "labels"])
         for i in range(n):
-            fams = [FAMILIES[i % 15]] + ([rng.choice(FAMILIES)] if rng.random() < 0.2 else [])
+            fams = [families[i % len(families)]] + ([rng.choice(families)] if rng.random() < 0.2 else [])
             fams = sorted(set(fams))
             skills = {s for fam in fams for s in rng.sample(sig[fam], rng.randint(3, 5))}
             skills |= set(rng.sample(noise, 3))
@@ -91,6 +91,32 @@ class EndToEnd(unittest.TestCase):
         bad.write_text("posting_ref,skills,labels\nJP-1,a|b,CF99\n", encoding="utf-8")
         with self.assertRaises(SystemExit):
             load(bad)
+
+
+class RareFamilies(unittest.TestCase):
+    """Families with too few postings are left out of training instead of crashing it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        data = cls.tmp / "train.csv"
+        synthetic(data, n=300, families=FAMILIES[:10])  # CF11-CF15 have no postings
+        with data.open("a", encoding="utf-8", newline="") as f:
+            csv.writer(f).writerow(["JP-9999", "CF15-skill0|CF15-skill1", "CF15"])  # 1 posting only
+        cls.result = train(data, cls.tmp / "out", seed=42)
+        cls.meta = json.loads((cls.tmp / "out" / "metadata.json").read_text(encoding="utf-8"))
+
+    def test_trains_only_families_with_enough_postings(self):
+        self.assertEqual(self.meta["families"], FAMILIES[:10])
+        self.assertEqual(self.meta["untrained_families"], FAMILIES[10:])
+
+    def test_deployed_model_scores_untrained_families_zero(self):
+        from app.matching.careers import TrainedModel
+
+        scores = TrainedModel(self.tmp / "out").scores({"CF01-skill0", "CF01-skill1", "CF01-skill2"})
+        self.assertEqual(set(scores), set(FAMILIES))
+        self.assertEqual(max(scores, key=scores.get), "CF01")
+        self.assertTrue(all(scores[f] == 0.0 for f in FAMILIES[10:]))
 
 
 if __name__ == "__main__":
