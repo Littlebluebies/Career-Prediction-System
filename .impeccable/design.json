@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T01:59:45+00:00",
+  "title": "Design System: ระบบแนะนำอาชีพและวิเคราะห์ช่องว่างทักษะ",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Record Cobalt",
+        "canonical": "#0a5cff",
+        "oklch": "oklch(54.6% 0.251 262.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.251 262.4)",
+          "oklch(26.4% 0.251 262.4)",
+          "oklch(37.9% 0.251 262.4)",
+          "oklch(49.3% 0.251 262.4)",
+          "oklch(60.7% 0.251 262.4)",
+          "oklch(72.1% 0.251 262.4)",
+          "oklch(83.6% 0.251 262.4)",
+          "oklch(95.0% 0.251 262.4)"
+        ],
+        "note": "Accent token (--color-primary / --color-primary-dark). A university-identity (RMUTT) variant is a planned swap of this pair, not yet built; any replacement must keep >= 4.5:1 against white both ways."
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Pressed Cobalt",
+        "canonical": "#0047cc",
+        "oklch": "oklch(45.9% 0.214 262.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.214 262.1)",
+          "oklch(26.4% 0.214 262.1)",
+          "oklch(37.9% 0.214 262.1)",
+          "oklch(49.3% 0.214 262.1)",
+          "oklch(60.7% 0.214 262.1)",
+          "oklch(72.1% 0.214 262.1)",
+          "oklch(83.6% 0.214 262.1)",
+          "oklch(95.0% 0.214 262.1)"
+        ],
+        "note": "Accent token (--color-primary / --color-primary-dark). A university-identity (RMUTT) variant is a planned swap of this pair, not yet built; any replacement must keep >= 4.5:1 against white both ways."
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Record Ink",
+        "canonical": "#1d1d1f",
+        "oklch": "oklch(23.2% 0.004 286.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.0 0.0)",
+          "oklch(26.4% 0.0 0.0)",
+          "oklch(37.9% 0.0 0.0)",
+          "oklch(49.3% 0.0 0.0)",
+          "oklch(60.7% 0.0 0.0)",
+          "oklch(72.1% 0.0 0.0)",
+          "oklch(83.6% 0.0 0.0)",
+          "oklch(95.0% 0.0 0.0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Annotation Grey",
+        "canonical": "#6e6e73",
+        "oklch": "oklch(54.0% 0.008 286.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 286.1)",
+          "oklch(26.4% 0.008 286.1)",
+          "oklch(37.9% 0.008 286.1)",
+          "oklch(49.3% 0.008 286.1)",
+          "oklch(60.7% 0.008 286.1)",
+          "oklch(72.1% 0.008 286.1)",
+          "oklch(83.6% 0.008 286.1)",
+          "oklch(95.0% 0.008 286.1)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d2d2d7",
+        "oklch": "oklch(86.5% 0.007 286.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 286.3)",
+          "oklch(26.4% 0.007 286.3)",
+          "oklch(37.9% 0.007 286.3)",
+          "oklch(49.3% 0.007 286.3)",
+          "oklch(60.7% 0.007 286.3)",
+          "oklch(72.1% 0.007 286.3)",
+          "oklch(83.6% 0.007 286.3)",
+          "oklch(95.0% 0.007 286.3)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "#86868b",
+        "oklch": "oklch(62.2% 0.007 286.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 286.2)",
+          "oklch(26.4% 0.007 286.2)",
+          "oklch(37.9% 0.007 286.2)",
+          "oklch(49.3% 0.007 286.2)",
+          "oklch(60.7% 0.007 286.2)",
+          "oklch(72.1% 0.007 286.2)",
+          "oklch(83.6% 0.007 286.2)",
+          "oklch(95.0% 0.007 286.2)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Desk Grey",
+        "canonical": "#f5f5f7",
+        "oklch": "oklch(97.1% 0.003 286.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.0 0.0)",
+          "oklch(26.4% 0.0 0.0)",
+          "oklch(37.9% 0.0 0.0)",
+          "oklch(49.3% 0.0 0.0)",
+          "oklch(60.7% 0.0 0.0)",
+          "oklch(72.1% 0.0 0.0)",
+          "oklch(83.6% 0.0 0.0)",
+          "oklch(95.0% 0.0 0.0)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.0 0.0)",
+          "oklch(26.4% 0.0 0.0)",
+          "oklch(37.9% 0.0 0.0)",
+          "oklch(49.3% 0.0 0.0)",
+          "oklch(60.7% 0.0 0.0)",
+          "oklch(72.1% 0.0 0.0)",
+          "oklch(83.6% 0.0 0.0)",
+          "oklch(95.0% 0.0 0.0)"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Filed Green",
+        "canonical": "#1f7a3d",
+        "oklch": "oklch(51.2% 0.126 149.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.126 149.9)",
+          "oklch(26.4% 0.126 149.9)",
+          "oklch(37.9% 0.126 149.9)",
+          "oklch(49.3% 0.126 149.9)",
+          "oklch(60.7% 0.126 149.9)",
+          "oklch(72.1% 0.126 149.9)",
+          "oklch(83.6% 0.126 149.9)",
+          "oklch(95.0% 0.126 149.9)"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Open-Ring Amber",
+        "canonical": "#a35200",
+        "oklch": "oklch(52.8% 0.131 54.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.131 54.6)",
+          "oklch(26.4% 0.131 54.6)",
+          "oklch(37.9% 0.131 54.6)",
+          "oklch(49.3% 0.131 54.6)",
+          "oklch(60.7% 0.131 54.6)",
+          "oklch(72.1% 0.131 54.6)",
+          "oklch(83.6% 0.131 54.6)",
+          "oklch(95.0% 0.131 54.6)"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Correction Red",
+        "canonical": "#c4211a",
+        "oklch": "oklch(52.9% 0.198 28.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.198 28.8)",
+          "oklch(26.4% 0.198 28.8)",
+          "oklch(37.9% 0.198 28.8)",
+          "oklch(49.3% 0.198 28.8)",
+          "oklch(60.7% 0.198 28.8)",
+          "oklch(72.1% 0.198 28.8)",
+          "oklch(83.6% 0.198 28.8)",
+          "oklch(95.0% 0.198 28.8)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "rgba(0, 0, 0, 0.05)",
+        "tonalRamp": [
+          "oklch(15.0% 0.0 0.0)",
+          "oklch(26.4% 0.0 0.0)",
+          "oklch(37.9% 0.0 0.0)",
+          "oklch(49.3% 0.0 0.0)",
+          "oklch(60.7% 0.0 0.0)",
+          "oklch(72.1% 0.0 0.0)",
+          "oklch(83.6% 0.0 0.0)",
+          "oklch(95.0% 0.0 0.0)"
+        ],
+        "note": "Tailwind black-alpha utility (bg-black/5, bg-black/10), not an @theme custom property."
+      },
+      "wash-strong": {
+        "role": "neutral",
+        "displayName": "Wash Strong",
+        "canonical": "rgba(0, 0, 0, 0.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.0 0.0)",
+          "oklch(26.4% 0.0 0.0)",
+          "oklch(37.9% 0.0 0.0)",
+          "oklch(49.3% 0.0 0.0)",
+          "oklch(60.7% 0.0 0.0)",
+          "oklch(72.1% 0.0 0.0)",
+          "oklch(83.6% 0.0 0.0)",
+          "oklch(95.0% 0.0 0.0)"
+        ],
+        "note": "Tailwind black-alpha utility (bg-black/5, bg-black/10), not an @theme custom property."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home headline only; 40px below 640px."
+      },
+      "display-compact": {
+        "displayName": "Display Compact",
+        "purpose": "Home headline on phones; About page title at every width."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Rank-1 compatibility percentage (48px on phones) and the home sample percentage (36px on phones); researcher figures at 44px. Tabular."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Record sheet titles, home section headings, researcher title; 28px below 640px."
+      },
+      "title-lg": {
+        "displayName": "Title Large",
+        "purpose": "Rank-1 family name on phones (32px from 640px), About section headings, home sample family name."
+      },
+      "numeral-sm": {
+        "displayName": "Numeral Small",
+        "purpose": "Rank 2-3 percentages and grey rank numerals. Tabular."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Record header label, home step names, gap-list family names, rank 2-3 family names (21px from 640px)."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Paragraph under a page title, Annotation Grey; Home sets 21px from 640px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy, input text, skill names on record lines (600 when the skill is the subject)."
+      },
+      "label-lg": {
+        "displayName": "Label Large",
+        "purpose": "Large call-to-action pills on Home and About."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, field labels, header links, NextHint lines."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Meta, evidence descriptions, flow step names, footers; group labels at 600. The 14px floor."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "The system is flat: no element casts a box-shadow. Depth is Desk Grey canvas, white sheet, Desk Grey panel."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px #ffffff, 0 0 0 4px rgba(10, 92, 255, 0.5)",
+        "purpose": "Keyboard focus on buttons and links (Tailwind ring-2 ring-primary/50 ring-offset-2). State, not elevation."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 4px rgba(10, 92, 255, 0.15)",
+        "purpose": "Focused input, select or textarea, with the border turning cobalt."
+      },
+      {
+        "name": "selected-ring",
+        "value": "0 0 0 1px #0a5cff",
+        "purpose": "Selected option card, together with a cobalt border and a 4% cobalt tint."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The world's one curve (--ease-out-expo), used by post-in and the seal draw."
+      },
+      {
+        "name": "post-in",
+        "value": "420ms ease-out-expo; from opacity 0, translateY(6px); 40ms stagger per line",
+        "purpose": "Confirmed skill lines posting into the record on the confirm step. Only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "seal-draw",
+        "value": "900ms ease-out-expo, 200ms delay; stroke-dashoffset 302 to 0",
+        "purpose": "The rank-1 seal ring drawing once on the result page; static on the recap and under reduced motion."
+      },
+      {
+        "name": "state-color",
+        "value": "200ms (Tailwind default easing)",
+        "purpose": "Colour changes on buttons, links, pills and option cards; chevron rotation on disclosure rows."
+      },
+      {
+        "name": "progress-width",
+        "value": "500ms ease-out",
+        "purpose": "Flow progress fill growing to the current step."
+      },
+      {
+        "name": "segment-color",
+        "value": "300ms",
+        "purpose": "Resume part segments turning cobalt."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "The working breakpoint: larger type steps, sheet padding 40px, home two-column sections."
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "Researcher page two-column panel grid only."
+      }
+    ],
+    "containers": [
+      {
+        "name": "flow",
+        "value": "768px"
+      },
+      {
+        "name": "home",
+        "value": "1024px"
+      },
+      {
+        "name": "about",
+        "value": "672px"
+      },
+      {
+        "name": "researcher",
+        "value": "1024px"
+      },
+      {
+        "name": "researcher-sign-in",
+        "value": "448px"
+      }
+    ],
+    "plannedVariants": [
+      {
+        "name": "university-identity",
+        "status": "planned, not built",
+        "description": "An RMUTT / faculty-identity version is a swap of --color-primary and --color-primary-dark plus a footer mark. Assets not yet supplied."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Cobalt pill for the forward action of a step; disabled state is Wash with a grey label and a NextHint line above.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">ถัดไป: กรอกเรซูเม่</button> <button class=\"ds-btn-primary\" type=\"button\" disabled>ถัดไป</button>",
+      "css": ".ds-btn-primary { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Segoe UI\", \"Leelawadee UI\", system-ui, sans-serif); min-height: 44px; padding: 10px 24px; border: 0; border-radius: 9999px; background: var(--color-primary, #0a5cff); color: #fff; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color 200ms; } .ds-btn-primary:hover { background: var(--color-primary-dark, #0047cc); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(10, 92, 255, 0.5); } .ds-btn-primary:disabled { background: rgba(0, 0, 0, 0.05); color: var(--color-muted, #6e6e73); cursor: not-allowed; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Wash pill for back, print, add-another and researcher utilities.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">ย้อนกลับไปแก้เรซูเม่</button>",
+      "css": ".ds-btn-ghost { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Segoe UI\", \"Leelawadee UI\", system-ui, sans-serif); min-height: 44px; padding: 10px 24px; border: 0; border-radius: 9999px; background: rgba(0, 0, 0, 0.05); color: var(--color-ink, #1d1d1f); font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color 200ms; } .ds-btn-ghost:hover { background: rgba(0, 0, 0, 0.1); } .ds-btn-ghost:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(10, 92, 255, 0.5); }"
+    },
+    {
+      "name": "Call-to-Action Pill and Chevron Link",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "Large cobalt pill (48px) beside a chevron text link, as on the Home hero and About footer.",
+      "html": "<div class=\"ds-cta-row\"><a class=\"ds-cta\" href=\"#\">เริ่มสร้างบันทึกทักษะ</a><a class=\"ds-link\" href=\"#\">ดูว่าระบบทำงานอย่างไร ›</a></div>",
+      "css": ".ds-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Segoe UI\", \"Leelawadee UI\", system-ui, sans-serif); } .ds-cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 9999px; background: var(--color-primary, #0a5cff); color: #fff; font-size: 17px; font-weight: 500; text-decoration: none; transition: background-color 200ms; } .ds-cta:hover { background: var(--color-primary-dark, #0047cc); } .ds-cta:focus-visible, .ds-link:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(10, 92, 255, 0.5); } .ds-link { color: var(--color-primary, #0a5cff); font-size: 17px; text-decoration: none; } .ds-link:hover { color: var(--color-primary-dark, #0047cc); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field: Field Stroke border, 12px corners, cobalt border and 15% ring on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">การศึกษา</span><input class=\"ds-input\" placeholder=\"เช่น ปริญญาตรี คณะเทคโนโลยีสื่อสารมวลชน ชั้นปีที่ 3\"><span class=\"ds-field-note\">คั่นแต่ละทักษะด้วยเครื่องหมายจุลภาค ( , )</span></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Segoe UI\", \"Leelawadee UI\", system-ui, sans-serif); font-size: 15px; color: var(--color-ink, #1d1d1f); } .ds-field-label { font-weight: 500; } .ds-field-note { font-size: 14px; color: var(--color-muted, #6e6e73); } .ds-input { font: inherit; font-size: 17px; padding: 12px 16px; border: 1px solid var(--color-field, #86868b); border-radius: 12px; background: #fff; color: var(--color-ink, #1d1d1f); transition: box-shadow 150ms; } .ds-input::placeholder { color: rgba(110, 110, 115, 0.8); } .ds-input:focus { outline: none; border-color: var(--color-primary, #0a5cff); box-shadow: 0 0 0 4px rgba(10, 92, 255, 0.15); }"
+    },
+    {
+      "name": "Skill Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Wash pill listing an added skill, with a 32px round remove target that turns red on hover. The build currently draws the remove control as a text \"×\" glyph; this snippet uses a mark in the icon set's stroke language instead so the glyph is not copied forward.",
+      "html": "<span class=\"ds-chip\">Adobe Premiere Pro<button class=\"ds-chip-x\" type=\"button\" aria-label=\"ลบ Adobe Premiere Pro\"><svg viewBox=\"0 0 20 20\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 6l8 8M14 6l-8 8\"/></svg></button></span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 4px; padding: 6px 8px 6px 16px; border-radius: 9999px; background: rgba(0, 0, 0, 0.05); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Segoe UI\", \"Leelawadee UI\", system-ui, sans-serif); font-size: 15px; color: var(--color-ink, #1d1d1f); } .ds-chip-x { display: grid; place-items: center; width: 32px; height: 32px; margin: -4px 0; border: 0; border-radius: 9999px; background: transparent; color: var(--color-muted, #6e6e73); font-size: 16px; cursor: pointer; } .ds-chip-x:hover { background: rgba(0, 0, 0, 0.1); color: var(--color-error, #c4211a); } .ds-chip-x:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(10, 92, 255, 0.5); }"
+    },
+    {
+      "name": "Choice Pills and Option Card",
+      "kind": "chip",
+      "refersTo": "option-card",
+      "description": "Single choice as Wash pills that fill with ink when selected; multiple choice as option cards with a cobalt border, ring and 4% tint when selected.",
+      "html": "<div class=\"ds-choices\"><label class=\"ds-pill\"><input type=\"radio\" name=\"ds-g\" checked>หญิง</label><label class=\"ds-pill\"><input type=\"radio\" name=\"ds-g\">ชาย</label><label class=\"ds-pill\"><input type=\"radio\" name=\"ds-g\">ไม่ระบุ</label></div><label class=\"ds-option\"><input type=\"checkbox\" checked><span><strong>Web Development</strong><span class=\"ds-option-ex\">เช่น Full Stack Developer, Web Developer</span></span></label>",
+      "css": ".ds-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Segoe UI\", \"Leelawadee UI\", system-ui, sans-serif); } .ds-pill { position: relative; padding: 10px 20px; border-radius: 9999px; background: rgba(0, 0, 0, 0.05); color: var(--color-ink, #1d1d1f); font-size: 15px; cursor: pointer; transition: background-color 200ms; } .ds-pill:hover { background: rgba(0, 0, 0, 0.1); } .ds-pill input { position: absolute; opacity: 0; width: 1px; height: 1px; } .ds-pill:has(input:checked) { background: var(--color-ink, #1d1d1f); color: #fff; } .ds-pill:has(input:focus-visible) { box-shadow: 0 0 0 2px rgba(10, 92, 255, 0.5); } .ds-option { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--color-line, #d2d2d7); border-radius: 16px; background: #fff; font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Segoe UI\", \"Leelawadee UI\", system-ui, sans-serif); font-size: 15px; color: var(--color-ink, #1d1d1f); cursor: pointer; transition: border-color 200ms; accent-color: var(--color-primary, #0a5cff); } .ds-option:hover { border-color: var(--color-field, #86868b); } .ds-option input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; } .ds-option span { display: flex; flex-direction: column; gap: 2px; } .ds-option strong { font-size: 17px; font-weight: 600; } .ds-option-ex { font-size: 14px; color: var(--color-muted, #6e6e73); } .ds-option:has(input:checked) { border-color: var(--color-primary, #0a5cff); background: rgba(10, 92, 255, 0.04); box-shadow: 0 0 0 1px var(--color-primary, #0a5cff); }"
+    },
+    {
+      "name": "Flow Record Header",
+      "kind": "nav",
+      "refersTo": "step-progress",
+      "description": "System name, help link and session code over a 3px hairline progress bar and the six step names (done = check, current = ink 600, ahead = numeral and grey).",
+      "html": "<header class=\"ds-rh\"><div class=\"ds-rh-top\"><a href=\"#\" class=\"ds-rh-name\">ระบบแนะนำอาชีพและวิเคราะห์ช่องว่างทักษะ</a><span class=\"ds-rh-meta\"><a href=\"#\" class=\"ds-rh-link\">วิธีใช้งาน ›</a><span class=\"ds-rh-code\">เลขที่ <strong>16SV04</strong></span></span></div><div class=\"ds-rh-track\" aria-hidden=\"true\"><div class=\"ds-rh-fill\" style=\"width:50%\"></div></div><ol class=\"ds-rh-steps\"><li><svg viewBox=\"0 0 20 20\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\"/></svg> ข้อมูลทั่วไป</li><li><svg viewBox=\"0 0 20 20\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\"/></svg> เรซูเม่</li><li aria-current=\"step\">3 ยืนยันทักษะ</li><li>4 ผลลัพธ์</li><li>5 Skill Gap</li><li>6 แบบสอบถาม</li></ol></header>",
+      "css": ".ds-rh { display: flex; flex-direction: column; gap: 16px; font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Segoe UI\", \"Leelawadee UI\", system-ui, sans-serif); color: var(--color-ink, #1d1d1f); } .ds-rh-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; } .ds-rh-name { font-size: 17px; font-weight: 600; letter-spacing: -0.025em; color: var(--color-ink, #1d1d1f); text-decoration: none; } .ds-rh-meta { display: flex; align-items: baseline; gap: 16px; font-size: 15px; } .ds-rh-link { color: var(--color-primary, #0a5cff); text-decoration: none; } .ds-rh-link:hover { color: var(--color-primary-dark, #0047cc); } .ds-rh-code { color: var(--color-muted, #6e6e73); } .ds-rh-code strong { color: var(--color-ink, #1d1d1f); font-weight: 600; letter-spacing: 0.05em; font-variant-numeric: tabular-nums; } .ds-rh-track { height: 3px; border-radius: 9999px; background: var(--color-line, #d2d2d7); overflow: hidden; } .ds-rh-fill { height: 100%; border-radius: 9999px; background: var(--color-primary, #0a5cff); transition: width 500ms ease-out; } .ds-rh-steps { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--color-muted, #6e6e73); font-variant-numeric: tabular-nums; } .ds-rh-steps svg { vertical-align: -0.125em; } .ds-rh-steps [aria-current=step] { color: var(--color-ink, #1d1d1f); font-weight: 600; }"
+    },
+    {
+      "name": "Record Lines with Level Meter",
+      "kind": "custom",
+      "refersTo": "level-meter-filled",
+      "description": "Signature: an ink-ruled record of hairline-separated skill lines, each with its source and a three-bar meter beside \"ระดับ N\"; lines post in with a 40ms stagger.",
+      "html": "<div class=\"ds-record\"><div class=\"ds-record-head\"><span>บันทึกทักษะ</span><span class=\"ds-record-no\">ตัวอย่าง · เลขที่ <span>A1B2C3</span></span></div><ul class=\"ds-lines\"><li class=\"ds-line\" style=\"animation-delay:0ms\"><span class=\"ds-line-name\">Adobe Premiere Pro</span><span class=\"ds-line-src\">พบในการฝึกงาน 1 รายการ</span><span class=\"ds-line-lvl\"><span class=\"ds-meter\" aria-hidden=\"true\"><span class=\"ds-meter-bar ds-meter-on\" style=\"height:10px\"></span><span class=\"ds-meter-bar ds-meter-on\" style=\"height:14px\"></span><span class=\"ds-meter-bar ds-meter-on\" style=\"height:18px\"></span></span> ระดับ 3</span></li><li class=\"ds-line\" style=\"animation-delay:40ms\"><span class=\"ds-line-name\">edit digital moving images</span><span class=\"ds-line-src\">พบในโครงการ 2 รายการ</span><span class=\"ds-line-lvl\"><span class=\"ds-meter\" aria-hidden=\"true\"><span class=\"ds-meter-bar ds-meter-on\" style=\"height:10px\"></span><span class=\"ds-meter-bar ds-meter-on\" style=\"height:14px\"></span><span class=\"ds-meter-bar\" style=\"height:18px\"></span></span> ระดับ 2</span></li><li class=\"ds-line\" style=\"animation-delay:80ms\"><span class=\"ds-line-name\">Figma</span><span class=\"ds-line-src\">ระบุไว้ในทักษะ · มีใบรับรอง</span><span class=\"ds-line-lvl\"><span class=\"ds-meter\" aria-hidden=\"true\"><span class=\"ds-meter-bar ds-meter-on\" style=\"height:10px\"></span><span class=\"ds-meter-bar\" style=\"height:14px\"></span><span class=\"ds-meter-bar\" style=\"height:18px\"></span></span> ระดับ 1</span></li></ul></div>",
+      "css": ".ds-record { padding: 28px 20px; border-radius: 28px; background: #fff; font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Segoe UI\", \"Leelawadee UI\", system-ui, sans-serif); color: var(--color-ink, #1d1d1f); } .ds-record-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--color-ink, #1d1d1f); font-size: 19px; font-weight: 600; } .ds-record-no { font-size: 14px; font-weight: 400; color: var(--color-muted, #6e6e73); } .ds-record-no span { letter-spacing: 0.05em; font-variant-numeric: tabular-nums; } .ds-lines { margin: 0; padding: 0; list-style: none; } .ds-line { display: grid; grid-template-columns: 1.2fr 1fr auto; align-items: center; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--color-line, #d2d2d7); } .ds-line:last-child { border-bottom: 0; } .ds-line-name { font-size: 17px; font-weight: 600; } .ds-line-src { font-size: 15px; color: var(--color-muted, #6e6e73); } .ds-line-lvl { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-meter { display: inline-flex; align-items: flex-end; gap: 3px; } .ds-meter-bar { width: 5px; border-radius: 9999px; background: var(--color-line, #d2d2d7); } .ds-meter-on { background: var(--color-ink, #1d1d1f); } @media (prefers-reduced-motion: no-preference) { .ds-line { animation: ds-post-in 420ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) both; } } @keyframes ds-post-in { from { opacity: 0; transform: translateY(6px); } }"
+    },
+    {
+      "name": "Rank-1 Seal and Result Line",
+      "kind": "custom",
+      "refersTo": "seal",
+      "description": "Signature: the cobalt seal issued to the rank-1 family only, its ring drawn once, the rank word as real text below, beside the family name and a tabular percentage.",
+      "html": "<div class=\"ds-result\"><span class=\"ds-seal-col\"><svg class=\"ds-seal\" viewBox=\"0 0 112 112\" aria-hidden=\"true\"><circle cx=\"56\" cy=\"56\" r=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.16\" stroke-width=\"2\"/><circle class=\"ds-seal-ring\" cx=\"56\" cy=\"56\" r=\"48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" transform=\"rotate(-90 56 56)\"/><circle cx=\"56\" cy=\"56\" r=\"40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"56\" y=\"70\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"40\" font-weight=\"700\">1</text></svg><span class=\"ds-seal-word\">อันดับ 1</span></span><span class=\"ds-result-body\"><span class=\"ds-result-name\">Post-Production &amp; Motion/VFX</span><span class=\"ds-result-score\"><span class=\"ds-result-pct\">62%</span><span class=\"ds-result-unit\">ความสอดคล้องของทักษะ</span></span></span></div>",
+      "css": ".ds-result { display: flex; align-items: flex-start; gap: 24px; padding: 32px 0; border-top: 1px solid var(--color-ink, #1d1d1f); border-bottom: 1px solid var(--color-line, #d2d2d7); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Segoe UI\", \"Leelawadee UI\", system-ui, sans-serif); color: var(--color-ink, #1d1d1f); } .ds-seal-col { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 96px; flex-shrink: 0; } .ds-seal { width: 96px; height: 96px; color: var(--color-primary, #0a5cff); } .ds-seal-word { font-size: 14px; font-weight: 600; color: var(--color-primary, #0a5cff); } .ds-result-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; } .ds-result-name { font-size: 32px; line-height: 1.25; font-weight: 600; letter-spacing: -0.025em; } .ds-result-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; } .ds-result-pct { font-size: 56px; line-height: 1; font-weight: 600; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; } .ds-result-unit { font-size: 15px; color: var(--color-muted, #6e6e73); } @media (prefers-reduced-motion: no-preference) { .ds-seal-ring { stroke-dasharray: 302; animation: ds-seal-draw 900ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) 200ms both; } } @keyframes ds-seal-draw { from { stroke-dashoffset: 302; } to { stroke-dashoffset: 0; } }"
+    },
+    {
+      "name": "Note Panel and Error Panel",
+      "kind": "card",
+      "refersTo": "note-panel",
+      "description": "Desk Grey panel inside a sheet for guidance, legends and the comprehension question; the error panel is red text on an 8% red tint led by the alert mark.",
+      "html": "<div class=\"ds-note\"><p>เขียนโครงการละ 1 กล่อง: ทำอะไร หน้าที่ของคุณ และโปรแกรมที่ใช้</p><p class=\"ds-note-muted\">ตัวอย่าง: ทำหนังสั้นจบภาค 10 นาที รับหน้าที่ตัดต่อและแก้สีด้วย Premiere Pro</p></div><p class=\"ds-error\" role=\"alert\"><svg viewBox=\"0 0 20 20\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3.5l7 12.5H3z\"/><path d=\"M10 8.5v3.5M10 14.2v.1\"/></svg> ส่งไม่สำเร็จ ลองอีกครั้ง</p>",
+      "css": ".ds-note { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border-radius: 16px; background: var(--color-canvas, #f5f5f7); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Segoe UI\", \"Leelawadee UI\", system-ui, sans-serif); font-size: 15px; line-height: 1.625; color: var(--color-ink, #1d1d1f); } .ds-note p { margin: 0; } .ds-note-muted { color: var(--color-muted, #6e6e73); } .ds-error { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; background: rgba(196, 33, 26, 0.08); color: var(--color-error, #c4211a); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Segoe UI\", \"Leelawadee UI\", system-ui, sans-serif); font-size: 15px; } .ds-error svg { margin-top: 2px; flex-shrink: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Skill Record",
+    "overview": "What a student has done is evidence, and the system issues it as a record: an official transcript translated into Apple minimalism. Every step is written on a white record sheet laid on a light grey desk. Every skill is a ruled line carrying its evidence level as a three-bar meter and a numeral, and the top career family is stamped with a cobalt seal. Near-black ink does almost all the work; one electric cobalt marks what can be pressed, where the student is, and the seal.\n\nDensity is calm and generous: one sheet per step, one column, large headings set tight, and lists drawn as hairline-ruled lines rather than boxes. The personality the owner asked for (confidence, progress, perseverance) comes from scale and from the record filling up, not from colour, illustration or gradients: confirmed skill lines post into the record, and the rank-1 seal draws its ring once. The world refuses the career-app defaults of drop-shadowed soft cards, chunky progress bars and a gradient blue hero block.\n\nThis file records the world as built in `apps/web`, from the direction contract in `.impeccable/surfaces/apps-web-app-page-tsx.md`. Where the two differ, the build wins: the home display headline is 64px, not the contract's 56px, and the flow header shows a six-step list under a hairline instead of the words \"step x of 6\". University identity is not part of the world yet. The accent lives in one token, so a version with RMUTT or faculty identity is a planned token swap, not yet built.",
+    "keyCharacteristics": [
+      "Desk grey canvas, white record sheets with 28px corners, near-black ink, no shadows anywhere.",
+      "One cobalt accent token for actions, the current step, selection and the rank-1 seal.",
+      "Lists are ruled lines: hairlines between lines, a 1px ink rule where a record opens.",
+      "A three-bar level meter, always beside the words \"ระดับ N\".",
+      "One system sans stack, no downloaded font; weights 600 / 500 / 400; tabular numerals for every number read as data.",
+      "One motion idea: lines post in and the seal draws once, both off under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Cobalt Rule",
+        "body": "Cobalt marks only what can be pressed, where the student is, what they have selected, and the rank-1 seal. Headings, body copy, decorative icons and background fills never take it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never By Colour Alone Rule",
+        "body": "Every status also carries a mark, a numeral or words: a check for skills the student has, an open ring for skills not yet found, \"ระดับ N\" beside every meter, the alert mark beside every error.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Accent Token Rule",
+        "body": "The accent lives in one token, `--color-primary` (with its hover partner `--color-primary-dark`), and everything cobalt reads it: buttons, links, progress, focus, selection, caret and the seal. A university-identity version (RMUTT logo or faculty colours) is planned as a swap of that token plus a footer mark; it is not built yet. Any replacement must keep at least 4.5:1 against white in both directions.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "One system sans stack for everything. No webfont, no display face; a self-hosted font needs an ADR first.",
+        "section": "typography"
+      },
+      {
+        "name": "The 14px Floor Rule",
+        "body": "No Thai text is set below 14px. Nothing in the build uses a smaller size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Every number read as data sets tabular numerals: percentages, levels, counts, step numbers and the session code. The session code also takes 0.05em tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Desk Rule",
+        "body": "Sheets lie flat on the desk. Separation comes from the white-on-grey step and from rules, never from a shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Ink Rule",
+        "body": "A 1px ink rule opens a record: above the results list, above the gap list, and under the home sample's header. Hairlines separate the lines inside it.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Ruled Line Rule",
+        "body": "Skills, results, steps, consent points and matched skills are lines separated by hairlines, not individual boxed cards. Boxes inside a sheet are reserved for note panels and for options the student selects.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do write each step on exactly one white record sheet (28px corners) on the Desk Grey (#f5f5f7) canvas.",
+      "Do pair every level meter with \"ระดับ N\" in tabular numerals.",
+      "Do mark a skill not yet found with the amber open ring (#a35200) and the words ยังไม่พบในเรซูเม่.",
+      "Do use pill buttons (at least 44px tall) for actions and chevron text links (\"… ›\") for navigation.",
+      "Do put a NextHint line above every disabled forward button saying what is still missing.",
+      "Do set -0.025em tracking on display, headline, title-large and numeral sizes.",
+      "Do keep motion to the line post-in and the seal draw, both on cubic-bezier(0.16, 1, 0.3, 1) and both behind prefers-reduced-motion.",
+      "Do use Field Stroke (#86868b) for control borders and Hairline (#d2d2d7) only for rules.",
+      "Do change the accent only through `--color-primary` and `--color-primary-dark`."
+    ],
+    "donts": [
+      "Don't add box-shadows to sheets, panels, cards or buttons.",
+      "Don't use cobalt on headings, body text, decorative icons or background fills.",
+      "Don't show any status by colour alone.",
+      "Don't box individual skill or result lines as cards; they are ruled lines inside a sheet.",
+      "Don't give ranks 2 and 3 a seal, or draw the seal more than once.",
+      "Don't set Thai text below 14px.",
+      "Don't load a webfont; fonts are system faces until an ADR says otherwise.",
+      "Don't use red for skill gaps, low scores or skills not yet found; red is for errors the student must fix.",
+      "Don't mark a skill not yet found with a cross; it gets an open ring."
+    ]
+  }
+}
