@@ -12,7 +12,7 @@ export function StepCard({ title, hint, children }: { title: string; hint?: stri
     <section className="flex flex-col gap-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">
       <header className="flex flex-col gap-1">
         <h2 className="text-xl font-semibold">{title}</h2>
-        {hint && <p className="text-sm text-muted">{hint}</p>}
+        {hint && <p className="text-sm leading-relaxed text-muted">{hint}</p>}
       </header>
       {children}
     </section>
@@ -31,7 +31,7 @@ export function Button({
     <button
       type="button"
       {...props}
-      className={`rounded-lg px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed ${look} ${props.className ?? ""}`}
+      className={`rounded-lg px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed ${look} ${props.className ?? ""}`}
     />
   );
 }
@@ -41,13 +41,18 @@ export function Field({ label, children, note }: { label: string; children: Reac
     <label className="flex flex-col gap-1.5 text-sm">
       <span className="font-medium">{label}</span>
       {children}
-      {note && <span className="text-xs text-muted">{note}</span>}
+      {note && <span className="text-sm text-muted">{note}</span>}
     </label>
   );
 }
 
 export const inputClass =
-  "rounded-lg border border-line bg-white px-3 py-2 text-base focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
+  "rounded-lg border border-field bg-white px-3 py-2 text-base focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
+
+/** Why the next button is still disabled, so a greyed-out button never looks broken. */
+export function NextHint({ children }: { children: React.ReactNode }) {
+  return <p className="self-end text-right text-sm text-muted">{children}</p>;
+}
 
 export function ErrorText({ message }: { message: string | null }) {
   if (!message) return null;
@@ -63,7 +68,12 @@ export function Chip({ children, onRemove }: { children: React.ReactNode; onRemo
     <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-sm text-primary-dark">
       {children}
       {onRemove && (
-        <button type="button" onClick={onRemove} aria-label={`ลบ ${children}`} className="ml-1 text-primary hover:text-error">
+        <button
+          type="button"
+          onClick={onRemove}
+          aria-label={`ลบ ${children}`}
+          className="-my-1 -mr-2 grid size-8 place-items-center rounded-full text-base text-primary hover:bg-primary/15 hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        >
           ×
         </button>
       )}
@@ -93,7 +103,7 @@ export function EvidenceBadge({
         ? `ใช้ในโครงการ${count(evidence?.projects)}`
         : "ระบุไว้ในทักษะ (ยังไม่พบหลักฐานการใช้งานในเรซูเม่)";
   return (
-    <span className="inline-flex flex-wrap items-center gap-1 text-xs">
+    <span className="inline-flex flex-wrap items-center gap-1 text-sm">
       <span
         className={`rounded-full px-2 py-0.5 ${level === 1 ? "bg-canvas text-muted" : "bg-success/10 text-success"}`}
       >

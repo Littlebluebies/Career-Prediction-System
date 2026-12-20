@@ -179,9 +179,16 @@ function Shell({ children, code, step }: { children: React.ReactNode; code?: str
         )}
       </header>
       {index >= 0 && (
-        <ol className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-label="ขั้นตอน">
+        <ol className="flex flex-wrap gap-x-1 gap-y-2 text-sm" aria-label="ขั้นตอน">
           {STEPS.map((s, i) => (
-            <li key={s.key} className={i === index ? "font-semibold text-primary" : i < index ? "text-ink" : ""} aria-current={i === index ? "step" : undefined}>
+            <li
+              key={s.key}
+              aria-current={i === index ? "step" : undefined}
+              className={`rounded-full px-3 py-1 ${
+                i === index ? "bg-primary font-medium text-white" : i < index ? "text-ink" : "text-muted"
+              }`}
+            >
+              {i < index && <span className="mr-1 text-success" aria-label="เสร็จแล้ว">✓</span>}
               {i + 1}. {s.label}
             </li>
           ))}
