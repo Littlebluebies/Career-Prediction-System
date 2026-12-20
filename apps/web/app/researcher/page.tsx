@@ -124,7 +124,7 @@ export default function ResearcherPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold">ส่วนผู้วิจัย</h1>
+        <h1 className="text-[32px] leading-tight font-semibold tracking-tight">ส่วนผู้วิจัย</h1>
         <div className="flex gap-2">
           <Button variant="ghost" onClick={() => load(token)}>
             รีเฟรช
@@ -139,7 +139,7 @@ export default function ResearcherPage() {
           >
             ออกจากระบบ
           </Button>
-          <Link href="/" className="rounded-lg px-3 py-2.5 text-sm text-muted hover:text-ink">
+          <Link href="/" className="rounded-full px-4 py-2.5 text-[15px] text-primary hover:text-primary-dark">
             หน้าแรก
           </Link>
         </div>
@@ -147,7 +147,7 @@ export default function ResearcherPage() {
       <ErrorText message={error} />
 
       <StepCard title="โควตารายหลักสูตร" hint={`เป้าหมาย ${data.quota_per_program} คนต่อหลักสูตร นับเฉพาะผู้ที่ทำครบถึงงานที่ 4`}>
-        <table className="w-full text-left text-sm">
+        <table className="w-full text-left text-[15px]">
           <thead className="text-muted">
             <tr>
               <th className="py-2 font-medium">หลักสูตร</th>
@@ -165,8 +165,8 @@ export default function ResearcherPage() {
                   {q.finished}/{data.quota_per_program} {q.finished >= data.quota_per_program && <span className="text-success">✓ ครบ</span>}
                 </td>
                 <td className="py-2 pl-4">
-                  <div className="h-2 rounded-full bg-line" aria-hidden>
-                    <div className="h-2 rounded-full bg-primary" style={{ width: `${Math.min(100, (100 * q.finished) / data.quota_per_program)}%` }} />
+                  <div className="h-1.5 rounded-full bg-line" aria-hidden>
+                    <div className="h-1.5 rounded-full bg-primary" style={{ width: `${Math.min(100, (100 * q.finished) / data.quota_per_program)}%` }} />
                   </div>
                 </td>
               </tr>
@@ -177,8 +177,8 @@ export default function ResearcherPage() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <StepCard title="Hit@3 (ผลประกอบ)" hint="สัดส่วนผู้ใช้ที่กลุ่มอาชีพเป้าหมายอยู่ใน 3 อันดับที่ระบบแนะนำ">
-          <p className="text-3xl font-semibold text-primary">
-            {all ? pct(all.hits, all.sessions) : "–"} <span className="text-sm font-normal text-muted">({all?.hits ?? 0}/{all?.sessions ?? 0} คน)</span>
+          <p className="text-[44px] leading-none font-semibold tracking-tight text-primary tabular-nums">
+            {all ? pct(all.hits, all.sessions) : "–"} <span className="text-[15px] font-normal tracking-normal text-muted">({all?.hits ?? 0}/{all?.sessions ?? 0} คน)</span>
           </p>
           <ul className="flex flex-col gap-1 text-sm">
             {data.hit_at_3
@@ -195,11 +195,11 @@ export default function ResearcherPage() {
         </StepCard>
 
         <StepCard title="การใช้งาน 4 งาน (H3 ตอนที่ 1)" hint="ทำครบทุกงานสำเร็จโดยไม่ขอความช่วยเหลือ เกณฑ์ ≥ 80%">
-          <p className="text-3xl font-semibold text-primary">
+          <p className="text-[44px] leading-none font-semibold tracking-tight text-primary tabular-nums">
             {pct(t.all_success_no_help, t.sessions)}{" "}
-            <span className="text-sm font-normal text-muted">({t.all_success_no_help}/{t.sessions} คนที่ทำครบ 4 งาน)</span>
+            <span className="text-[15px] font-normal tracking-normal text-muted">({t.all_success_no_help}/{t.sessions} คนที่ทำครบ 4 งาน)</span>
           </p>
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-left text-[15px]">
             <thead className="text-muted">
               <tr>
                 <th className="py-1 font-medium">งาน</th>

@@ -5,14 +5,16 @@ import { useId, useRef, useState } from "react";
 import { api } from "@/lib/api/client";
 import type { EvidenceCounts, EvidenceLevel, SkillOption } from "@/types/flow";
 
-// Small building blocks shared by the analysis steps.
+// Building blocks of the Skill Record world: white record sheets, hairline rules,
+// pill actions, three-bar level meters (DESIGN.md).
 
+/** One record sheet: the white page every step is written on. */
 export function StepCard({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-      <header className="flex flex-col gap-1">
-        <h2 className="text-xl font-semibold">{title}</h2>
-        {hint && <p className="text-sm leading-relaxed text-muted">{hint}</p>}
+    <section className="flex flex-col gap-8 rounded-[28px] bg-surface px-5 py-7 sm:px-10 sm:py-10">
+      <header className="flex flex-col gap-2">
+        <h2 className="text-[28px] leading-tight font-semibold tracking-tight text-balance sm:text-[32px]">{title}</h2>
+        {hint && <p className="text-[17px] leading-relaxed text-muted">{hint}</p>}
       </header>
       {children}
     </section>
@@ -25,20 +27,20 @@ export function Button({
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" }) {
   const look =
     variant === "primary"
-      ? "bg-primary text-white hover:bg-primary-dark disabled:bg-line disabled:text-muted"
-      : "border border-line text-ink hover:bg-canvas";
+      ? "bg-primary text-white hover:bg-primary-dark disabled:bg-black/5 disabled:text-muted"
+      : "bg-black/5 text-ink hover:bg-black/10 disabled:text-muted";
   return (
     <button
       type="button"
       {...props}
-      className={`rounded-lg px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed ${look} ${props.className ?? ""}`}
+      className={`min-h-11 rounded-full px-6 py-2.5 text-[15px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed ${look} ${props.className ?? ""}`}
     />
   );
 }
 
 export function Field({ label, children, note }: { label: string; children: React.ReactNode; note?: string }) {
   return (
-    <label className="flex flex-col gap-1.5 text-sm">
+    <label className="flex flex-col gap-2 text-[15px]">
       <span className="font-medium">{label}</span>
       {children}
       {note && <span className="text-sm text-muted">{note}</span>}
@@ -47,17 +49,17 @@ export function Field({ label, children, note }: { label: string; children: Reac
 }
 
 export const inputClass =
-  "rounded-lg border border-field bg-white px-3 py-2 text-base focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
+  "rounded-xl border border-field bg-white px-4 py-3 text-[17px] transition-shadow placeholder:text-muted/80 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15";
 
 /** Why the next button is still disabled, so a greyed-out button never looks broken. */
 export function NextHint({ children }: { children: React.ReactNode }) {
-  return <p className="self-end text-right text-sm text-muted">{children}</p>;
+  return <p className="self-end text-right text-[15px] text-muted">{children}</p>;
 }
 
 export function ErrorText({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <p role="alert" className="rounded-lg bg-error/10 px-3 py-2 text-sm text-error">
+    <p role="alert" className="rounded-xl bg-error/8 px-4 py-3 text-[15px] text-error">
       ⚠ {message}
     </p>
   );
@@ -65,18 +67,29 @@ export function ErrorText({ message }: { message: string | null }) {
 
 export function Chip({ children, onRemove }: { children: React.ReactNode; onRemove?: () => void }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-sm text-primary-dark">
+    <span className="inline-flex items-center gap-1 rounded-full bg-black/5 py-1.5 pr-2 pl-4 text-[15px]">
       {children}
       {onRemove && (
         <button
           type="button"
           onClick={onRemove}
           aria-label={`ลบ ${children}`}
-          className="-my-1 -mr-2 grid size-8 place-items-center rounded-full text-base text-primary hover:bg-primary/15 hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="-my-1 grid size-8 place-items-center rounded-full text-base text-muted hover:bg-black/10 hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
         >
           ×
         </button>
       )}
+    </span>
+  );
+}
+
+/** Three bars, the first `level` of them filled: the record's evidence mark. */
+export function LevelBars({ level }: { level: EvidenceLevel }) {
+  return (
+    <span className="inline-flex items-end gap-[3px]" aria-hidden>
+      {[1, 2, 3].map((n) => (
+        <span key={n} className={`w-[5px] rounded-full ${n <= level ? "bg-primary" : "bg-line"}`} style={{ height: 6 + n * 4 }} />
+      ))}
     </span>
   );
 }
@@ -103,13 +116,14 @@ export function EvidenceBadge({
         ? `ใช้ในโครงการ${count(evidence?.projects)}`
         : "ระบุไว้ในทักษะ (ยังไม่พบหลักฐานการใช้งานในเรซูเม่)";
   return (
-    <span className="inline-flex flex-wrap items-center gap-1 text-sm">
-      <span
-        className={`rounded-md px-2 py-0.5 ${level === 1 ? "border border-line bg-white text-muted" : "bg-success/10 text-success"}`}
-      >
-        ระดับ {level} · {label}
+    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+      <span>
+        <span className="mr-2 inline-block align-[-1px]">
+          <LevelBars level={level} />
+        </span>
+        <span className="font-semibold text-ink tabular-nums">ระดับ {level}</span> · {label}
       </span>
-      {hasCertificate && <span className="rounded-md bg-primary/10 px-2 py-0.5 text-primary-dark">มีใบรับรอง</span>}
+      {hasCertificate && <span className="rounded-full border border-line px-2 py-0.5 text-ink">มีใบรับรอง</span>}
     </span>
   );
 }
@@ -142,7 +156,7 @@ export function SkillPicker({ label, onAdd, exclude }: { label: string; onAdd: (
 
   const shown = options?.filter((o) => !exclude.includes(o.skill_name)) ?? [];
   return (
-    <div className="flex flex-col gap-1.5 text-sm">
+    <div className="flex flex-col gap-2 text-[15px]">
       <label htmlFor={id} className="font-medium">
         {label}
       </label>
@@ -155,12 +169,12 @@ export function SkillPicker({ label, onAdd, exclude }: { label: string; onAdd: (
         autoComplete="off"
       />
       {shown.length > 0 && (
-        <ul className="max-h-72 divide-y divide-line overflow-auto rounded-lg border border-line bg-white">
+        <ul className="max-h-80 divide-y divide-line overflow-auto rounded-2xl border border-line bg-white">
           {shown.map((o) => (
             <li key={o.skill_name}>
               <button
                 type="button"
-                className="flex w-full flex-col gap-0.5 px-3 py-2 text-left hover:bg-canvas focus-visible:bg-canvas focus-visible:outline-none"
+                className="flex w-full flex-col gap-0.5 px-4 py-3 text-left hover:bg-canvas focus-visible:bg-canvas focus-visible:outline-none"
                 onClick={() => {
                   onAdd(o.skill_name);
                   setQ("");
@@ -168,10 +182,10 @@ export function SkillPicker({ label, onAdd, exclude }: { label: string; onAdd: (
                 }}
               >
                 <span className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="font-medium">{o.skill_name}</span>
-                  <span className="text-muted">{CATEGORY_TH[o.category] ?? o.category}</span>
+                  <span className="text-[17px] font-medium">{o.skill_name}</span>
+                  <span className="text-sm text-muted">{CATEGORY_TH[o.category] ?? o.category}</span>
                 </span>
-                {o.description && <span className="line-clamp-2 text-muted">{o.description}</span>}
+                {o.description && <span className="line-clamp-2 text-sm text-muted">{o.description}</span>}
               </button>
             </li>
           ))}
@@ -203,7 +217,7 @@ export function ListEditor({
   return (
     <div className="flex flex-col gap-4">
       {list.map((item, i) => (
-        <div key={i} className="flex flex-col gap-1.5 text-sm">
+        <div key={i} className="flex flex-col gap-2 text-[15px]">
           <div className="flex items-center justify-between">
             <label htmlFor={`${base}-${i}`} className="font-medium">
               {itemLabel} {i + 1}
@@ -211,7 +225,7 @@ export function ListEditor({
             {(list.length > 1 || item) && (
               <button
                 type="button"
-                className="rounded px-2 py-1 text-muted hover:bg-canvas hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                className="rounded-full px-3 py-1 text-muted hover:bg-black/5 hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                 onClick={() => onChange(list.filter((_, j) => j !== i))}
               >
                 ลบ<span className="sr-only"> {itemLabel} {i + 1}</span>

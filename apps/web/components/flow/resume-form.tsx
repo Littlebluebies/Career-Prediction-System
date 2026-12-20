@@ -82,19 +82,19 @@ export function ResumeForm({
           <li key={p}>
             <button
               type="button"
-              className="flex w-full flex-col gap-1.5 rounded py-1 text-left text-sm text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:cursor-not-allowed disabled:opacity-50 aria-[current=step]:font-medium aria-[current=step]:text-primary"
+              className="flex w-full flex-col gap-2 rounded py-1 text-left text-sm text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:cursor-not-allowed disabled:opacity-50 aria-[current=step]:font-semibold aria-[current=step]:text-ink"
               aria-current={i === part ? "step" : undefined}
               disabled={i > 1 && !hasSkills}
               onClick={() => setPart(i)}
             >
-              <span className={`h-1.5 rounded-full ${i <= part ? "bg-primary" : "bg-line"}`} />
+              <span className={`h-1 rounded-full transition-colors duration-300 ${i <= part ? "bg-primary" : "bg-line"}`} />
               <span className="sr-only sm:not-sr-only">{p}</span>
             </button>
           </li>
         ))}
       </ol>
 
-      <div className="flex flex-col gap-1 rounded-lg bg-canvas px-4 py-3 text-sm leading-relaxed">
+      <div className="flex flex-col gap-1.5 rounded-2xl bg-canvas px-5 py-4 text-[15px] leading-relaxed">
         <p>{guide.what}</p>
         {guide.example && <p className="text-muted">ตัวอย่าง: {guide.example}</p>}
         {guide.skip && <p className="text-muted">ไม่มีหรือไม่อยากกรอก กด “ถัดไป” ได้เลย</p>}

@@ -2,23 +2,27 @@
    (docs/decisions/0008-runtime-and-dependency-versions.md, addendum) */
 @import "tailwindcss";
 
-/* Color and font tokens (UI_UX_SPEC §52-53). Status is never shown by color
-   alone: every status also has a symbol or text (✓ / ○ / ⚠). */
+/* Skill Record world: white record sheets on a light desk, near-black ink, one cobalt
+   accent for actions, the current step and the seal. Status is never shown by colour
+   alone: every status also has a symbol, a numeral or text (✓ / ○ / ⚠ / ระดับ N). */
 @theme {
-  --color-primary: #1f5fa8;
-  --color-primary-dark: #174a84;
-  --color-ink: #1c2430;
-  --color-muted: #5b6573;
-  --color-line: #dde2e8;
-  /* form control borders: 3.3:1 on white (WCAG 1.4.11); --color-line is for cards only */
-  --color-field: #848e9b;
-  --color-canvas: #f4f6f8;
+  --color-primary: #0a5cff;
+  --color-primary-dark: #0047cc;
+  --color-ink: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-line: #d2d2d7;
+  /* form control borders: 3.6:1 on white (WCAG 1.4.11); --color-line is for rules only */
+  --color-field: #86868b;
+  --color-canvas: #f5f5f7;
   --color-surface: #ffffff;
-  --color-success: #2a7449;
-  --color-warning: #b26a00;
-  --color-error: #b3261e;
-  /* System fonts with Thai coverage: no font download at build or run time */
-  --font-sans: "Sarabun", "Noto Sans Thai", "Leelawadee UI", Tahoma, system-ui, sans-serif;
+  --color-success: #1f7a3d;
+  --color-warning: #a35200;
+  --color-error: #c4211a;
+  /* System faces only (no font download at build or run time): SF and Sukhumvit on Apple
+     devices, Segoe UI and Leelawadee UI on Windows lab computers */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Sukhumvit Set", "Thonburi", "Segoe UI",
+    "Leelawadee UI", "Noto Sans Thai", Tahoma, system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body {
@@ -30,6 +34,33 @@ body {
 
 ::selection {
   background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+/* A confirmed skill line posts into the record (the world's one motion). */
+@media (prefers-reduced-motion: no-preference) {
+  .post-in {
+    animation: post-in 420ms var(--ease-out-expo) both;
+  }
+  .seal-ring {
+    stroke-dasharray: 302;
+    animation: seal-draw 900ms var(--ease-out-expo) 200ms both;
+  }
+}
+
+@keyframes post-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes seal-draw {
+  from {
+    stroke-dashoffset: 302;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 @media print {

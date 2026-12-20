@@ -16,21 +16,21 @@ const LEVELS = [
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-xl font-semibold">{title}</h2>
-      <div className="flex flex-col gap-3 leading-relaxed">{children}</div>
+      <h2 className="text-[24px] leading-tight font-semibold tracking-tight">{title}</h2>
+      <div className="flex flex-col gap-3 text-[17px] leading-relaxed">{children}</div>
     </section>
   );
 }
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
+    <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-12 px-4 py-10 sm:px-6 sm:py-16">
       <header className="flex flex-col gap-3">
-        <Link href="/" className="self-start text-sm text-muted hover:text-ink">
-          ← หน้าแรก
+        <Link href="/" className="self-start text-[15px] text-primary hover:text-primary-dark">
+          ‹ บันทึกทักษะ
         </Link>
-        <h1 className="text-3xl font-semibold leading-tight text-balance">วิธีใช้งานและที่มาของผลลัพธ์</h1>
-        <p className="text-lg leading-relaxed text-muted">
+        <h1 className="mt-4 text-[40px] leading-[1.12] font-semibold tracking-tight text-balance">วิธีใช้งานและที่มาของผลลัพธ์</h1>
+        <p className="text-[19px] leading-relaxed text-muted">
           ระบบนี้ช่วยนักศึกษาคณะเทคโนโลยีสื่อสารมวลชนดูว่า ทักษะในเรซูเม่สอดคล้องกับกลุ่มอาชีพไหนใน 15 กลุ่ม
           และมีทักษะอะไรที่กลุ่มอาชีพนั้นต้องการแต่ยังไม่อยู่ในเรซูเม่
         </p>
@@ -55,7 +55,7 @@ export default function AboutPage() {
 
       <Section title="ระดับของทักษะ">
         <p>ระดับบอกว่าพบทักษะในส่วนไหนของเรซูเม่ ไม่ได้วัดว่าคุณเก่งแค่ไหน</p>
-        <dl className="grid gap-x-6 gap-y-2 rounded-xl border border-line bg-surface p-4 sm:grid-cols-[auto_1fr]">
+        <dl className="grid gap-x-6 gap-y-2 rounded-3xl bg-surface p-6 sm:grid-cols-[auto_1fr]">
           {LEVELS.map(([term, detail]) => (
             <div key={term} className="contents">
               <dt className="font-semibold">{term}</dt>
@@ -86,9 +86,9 @@ export default function AboutPage() {
         <p className="text-sm text-muted">ผลการวิเคราะห์เป็นข้อมูลประกอบการวางแผนพัฒนาทักษะและอาชีพ ไม่ใช่การรับประกันการได้งาน</p>
         <Link
           href="/analyze"
-          className="self-start rounded-lg bg-primary px-6 py-3 font-medium text-white hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2"
+          className="inline-flex min-h-12 items-center self-start rounded-full bg-primary px-7 text-[17px] font-medium text-white transition-colors duration-200 hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2"
         >
-          เริ่มวิเคราะห์
+          เริ่มสร้างบันทึกทักษะ
         </Link>
       </footer>
     </main>

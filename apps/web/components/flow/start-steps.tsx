@@ -29,11 +29,11 @@ export function ConsentStep({ majors, onStart }: { majors: Major[]; onStart: (ma
 
   return (
     <StepCard title="ความยินยอมในการเข้าร่วมการวิจัย" hint="อ่านก่อนเริ่มใช้งาน ใช้เวลาประมาณ 15–20 นาที">
-      <ul className="flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed">
-        <li>ระบบไม่ต้องสมัครสมาชิก และไม่เก็บชื่อ เบอร์โทร หรืออีเมลของคุณ ข้อมูลติดต่อใช้แค่ตอนพิมพ์เรซูเม่ในเครื่องของคุณ</li>
-        <li>ระบบเก็บทักษะ โครงการ ประสบการณ์ ผลลัพธ์ และคำตอบแบบสอบถาม โดยใช้รหัสแทนตัวตน เพื่อใช้ในงานวิจัยเท่านั้น</li>
-        <li>ผลลัพธ์เป็นคำแนะนำจากการวิเคราะห์ทักษะ ไม่ใช่การรับประกันว่าจะได้งาน</li>
-        <li>คุณหยุดใช้งานได้ทุกเมื่อโดยไม่มีผลใด ๆ</li>
+      <ul className="flex flex-col divide-y divide-line border-y border-line text-[15px] leading-relaxed">
+        <li className="py-3">ระบบไม่ต้องสมัครสมาชิก และไม่เก็บชื่อ เบอร์โทร หรืออีเมลของคุณ ข้อมูลติดต่อใช้แค่ตอนพิมพ์เรซูเม่ในเครื่องของคุณ</li>
+        <li className="py-3">ระบบเก็บทักษะ โครงการ ประสบการณ์ ผลลัพธ์ และคำตอบแบบสอบถาม โดยใช้รหัสแทนตัวตน เพื่อใช้ในงานวิจัยเท่านั้น</li>
+        <li className="py-3">ผลลัพธ์เป็นคำแนะนำจากการวิเคราะห์ทักษะ ไม่ใช่การรับประกันว่าจะได้งาน</li>
+        <li className="py-3">คุณหยุดใช้งานได้ทุกเมื่อโดยไม่มีผลใด ๆ</li>
       </ul>
       <Field label="สาขาวิชาของคุณ">
         <select className={inputClass} value={majorId} onChange={(e) => setMajorId(Number(e.target.value))}>
@@ -45,8 +45,8 @@ export function ConsentStep({ majors, onStart }: { majors: Major[]; onStart: (ma
           ))}
         </select>
       </Field>
-      <label className="flex items-start gap-3 text-sm">
-        <input type="checkbox" className="mt-1 size-4" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+      <label className="flex items-start gap-3 text-[15px]">
+        <input type="checkbox" className="mt-1 size-5 shrink-0" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
         <span>ฉันอ่านและยินยอมให้ใช้ข้อมูลข้างต้นในการวิจัย</span>
       </label>
       <ErrorText message={error} />
@@ -98,40 +98,45 @@ export function ProfileStep({
 
   return (
     <StepCard title="ข้อมูลทั่วไป" hint="ตอบก่อนดูผล ระบบใช้กลุ่มอาชีพเป้าหมายเพื่อประเมินความแม่นยำเท่านั้น ไม่ได้ใช้ทำนาย">
-      <fieldset className="flex flex-col gap-2 text-sm">
-        <legend className="mb-2 font-medium">เพศ</legend>
-        <div className="flex flex-wrap gap-4">
+      <fieldset className="flex flex-col gap-2 text-[15px]">
+        <legend className="mb-3 font-medium">เพศ</legend>
+        <div className="flex flex-wrap gap-2">
           {GENDERS.map(([value, label]) => (
-            <label key={value} className="flex items-center gap-2">
-              <input type="radio" name="gender" value={value} checked={gender === value} onChange={() => setGender(value)} />
+            <label
+              key={value}
+              className="cursor-pointer rounded-full bg-black/5 px-5 py-2.5 transition-colors hover:bg-black/10 has-checked:bg-ink has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-primary/50"
+            >
+              <input type="radio" name="gender" className="sr-only" value={value} checked={gender === value} onChange={() => setGender(value)} />
               {label}
             </label>
           ))}
         </div>
       </fieldset>
-      <fieldset className="flex flex-col gap-2 text-sm">
-        <legend className="mb-2 font-medium">กลุ่มอาชีพที่คุณอยากทำ (เลือก 1–3 กลุ่ม, เลือกแล้ว {targets.length}/3)</legend>
+      <fieldset className="flex flex-col gap-2 text-[15px]">
+        <legend className="mb-3 font-medium">
+          กลุ่มอาชีพที่คุณอยากทำ <span className="font-normal text-muted">เลือก 1–3 กลุ่ม · เลือกแล้ว <span className="tabular-nums">{targets.length}/3</span></span>
+        </legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {families.map((f) => {
             const info = FAMILY_INFO[f.family_code];
             return (
               <label
                 key={f.family_code}
-                className="flex items-start gap-3 rounded-lg border border-line px-3 py-2.5 has-checked:border-primary has-checked:bg-primary/5 has-disabled:opacity-60"
+                className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line p-4 transition-colors hover:border-field has-checked:border-primary has-checked:bg-primary/[0.04] has-checked:ring-1 has-checked:ring-primary has-disabled:cursor-not-allowed has-disabled:opacity-50"
               >
                 <input
                   type="checkbox"
-                  className="mt-1 size-4 shrink-0"
+                  className="mt-1 size-5 shrink-0"
                   checked={targets.includes(f.family_code)}
                   disabled={!targets.includes(f.family_code) && targets.length >= 3}
                   onChange={() => toggle(f.family_code)}
                 />
                 <span className="flex flex-col gap-0.5">
-                  <span className="font-semibold">{f.family_name}</span>
+                  <span className="text-[17px] font-semibold">{f.family_name}</span>
                   {info && (
                     <>
-                      <span className="leading-relaxed text-ink">{info.what}</span>
-                      <span className="text-muted">เช่น {info.examples}</span>
+                      <span className="leading-relaxed">{info.what}</span>
+                      <span className="text-sm text-muted">เช่น {info.examples}</span>
                     </>
                   )}
                 </span>

@@ -43,3 +43,7 @@ datasets/raw/esco/
 # Provisional training input and trained models (built from raw postings; not committed)
 datasets/interim/
 models/
+
+# Impeccable review captures and decision-round state (local only)
+.impeccable/review/
+.impeccable/questions/

@@ -174,39 +174,49 @@ export default function AnalyzePage() {
 function Shell({ children, code, step }: { children: React.ReactNode; code?: string; step?: Step }) {
   const index = STEPS.findIndex((s) => s.key === (step === "print" ? "gap" : step));
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6 print:hidden">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <Link href="/" className="font-semibold">
-          ระบบแนะนำอาชีพและวิเคราะห์ช่องว่างทักษะ
-        </Link>
-        <div className="flex flex-wrap items-center gap-3 text-sm">
-          {/* new tab: the answers live in this page's memory and would be lost on navigation */}
-          <Link href="/about" target="_blank" rel="noopener" className="text-primary underline underline-offset-4 hover:text-primary-dark">
-            วิธีใช้งาน
+    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-3 py-6 sm:gap-8 sm:px-6 sm:py-10 print:hidden">
+      {/* the record header: what this is, its number (the session code), how far it has come */}
+      <header className="flex flex-col gap-4 px-2 sm:px-0">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <Link href="/" className="text-[17px] font-semibold tracking-tight">
+            บันทึกทักษะ
+            <span className="ml-2 hidden font-normal text-muted sm:inline">ระบบแนะนำอาชีพและวิเคราะห์ช่องว่างทักษะ</span>
           </Link>
-          {code && (
-            <span className="rounded-full bg-surface px-3 py-1" title="แจ้งรหัสนี้กับผู้วิจัยเมื่อต้องการความช่วยเหลือ">
-              รหัสของคุณ <strong className="font-mono">{code}</strong>
-            </span>
-          )}
+          <div className="flex items-baseline gap-4 text-[15px]">
+            {/* new tab: the answers live in this page's memory and would be lost on navigation */}
+            <Link href="/about" target="_blank" rel="noopener" className="text-primary hover:text-primary-dark">
+              วิธีใช้งาน ›
+            </Link>
+            {code && (
+              <span title="แจ้งรหัสนี้กับผู้วิจัยเมื่อต้องการความช่วยเหลือ" className="text-muted">
+                เลขที่ <strong className="font-semibold tracking-wider text-ink tabular-nums">{code}</strong>
+              </span>
+            )}
+          </div>
         </div>
+        {index >= 0 && (
+          <div className="flex flex-col gap-3">
+            <div className="h-[3px] overflow-hidden rounded-full bg-line" aria-hidden>
+              <div
+                className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
+                style={{ width: `${((index + 1) / STEPS.length) * 100}%` }}
+              />
+            </div>
+            <ol className="flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="ขั้นตอน">
+              {STEPS.map((s, i) => (
+                <li
+                  key={s.key}
+                  aria-current={i === index ? "step" : undefined}
+                  className={i === index ? "font-semibold text-ink" : "text-muted"}
+                >
+                  {i < index ? <span aria-label="เสร็จแล้ว">✓ </span> : <span className="tabular-nums">{i + 1} </span>}
+                  {s.label}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </header>
-      {index >= 0 && (
-        <ol className="flex flex-wrap gap-x-1 gap-y-2 text-sm" aria-label="ขั้นตอน">
-          {STEPS.map((s, i) => (
-            <li
-              key={s.key}
-              aria-current={i === index ? "step" : undefined}
-              className={`rounded-full px-3 py-1 ${
-                i === index ? "bg-primary font-medium text-white" : i < index ? "text-ink" : "text-muted"
-              }`}
-            >
-              {i < index && <span className="mr-1 text-success" aria-label="เสร็จแล้ว">✓</span>}
-              {i + 1}. {s.label}
-            </li>
-          ))}
-        </ol>
-      )}
       {children}
     </main>
   );
