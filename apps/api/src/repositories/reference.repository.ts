@@ -15,9 +15,12 @@ export async function listCareerFamilies(): Promise<{ family_code: string; famil
 }
 
 /** Skills whose name or alias contains q (case-insensitive); canonical names first. */
-export async function searchSkills(q: string, limit: number): Promise<{ skill_name: string; category: string }[]> {
+export async function searchSkills(
+  q: string,
+  limit: number,
+): Promise<{ skill_name: string; category: string; description: string | null }[]> {
   const r = await pool.query(
-    `SELECT s.skill_name, s.category
+    `SELECT s.skill_name, s.category, s.description
      FROM skill s
      WHERE s.is_active AND (s.skill_name ILIKE $1
            OR EXISTS (SELECT 1 FROM skill_alias a WHERE a.skill_id = s.skill_id AND a.alias ILIKE $1))

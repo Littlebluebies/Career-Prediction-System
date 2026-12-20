@@ -14,6 +14,8 @@ export interface CareerFamily {
 export interface SkillOption {
   skill_name: string;
   category: string;
+  /** ESCO description (English); only the skill search returns it */
+  description?: string | null;
 }
 
 /** 1 = named in the skill list, 2 = used in a project, 3 = used at work / internship (ADR 0016) */

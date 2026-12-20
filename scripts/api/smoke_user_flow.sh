@@ -20,6 +20,8 @@ call() {  # call METHOD PATH [JSON]  -> prints body, fails on success != true
 step "reference data"
 major="$(call GET /reference | jq '.data.majors[0].major_id')"
 call GET "/skills?q=premiere" | jq -e '.data | map(.skill_name) | index("Adobe Premiere Pro") != null' > /dev/null
+# the picker explains unfamiliar ESCO names with their description
+call GET "/skills?q=colour" | jq -e '.data[] | select(.skill_name == "colour grading") | (.description | length) > 0' > /dev/null
 
 step "consent is required"
 curl -sS -X POST "$BASE/sessions" -H "Content-Type: application/json" --data "{\"major_id\":$major}" \

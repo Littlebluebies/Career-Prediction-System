@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { api } from "@/lib/api/client";
 import type { EvidenceCounts, EvidenceLevel, SkillOption } from "@/types/flow";
@@ -105,93 +105,130 @@ export function EvidenceBadge({
   return (
     <span className="inline-flex flex-wrap items-center gap-1 text-sm">
       <span
-        className={`rounded-full px-2 py-0.5 ${level === 1 ? "bg-canvas text-muted" : "bg-success/10 text-success"}`}
+        className={`rounded-md px-2 py-0.5 ${level === 1 ? "border border-line bg-white text-muted" : "bg-success/10 text-success"}`}
       >
         ระดับ {level} · {label}
       </span>
-      {hasCertificate && <span className="rounded-full bg-primary/10 px-2 py-0.5 text-primary-dark">มีใบรับรอง</span>}
+      {hasCertificate && <span className="rounded-md bg-primary/10 px-2 py-0.5 text-primary-dark">มีใบรับรอง</span>}
     </span>
   );
 }
 
-/** Search the standard skill list (name, alias or Thai wording) and add the picked skill. */
-export function SkillPicker({ onAdd, exclude }: { onAdd: (skill: string) => void; exclude: string[] }) {
-  const [q, setQ] = useState("");
-  const [options, setOptions] = useState<SkillOption[]>([]);
+/** Thai names of the skill categories (skill.category). */
+export const CATEGORY_TH: Record<string, string> = {
+  SOFTWARE_TOOL: "โปรแกรม/เครื่องมือ",
+  DESIGN: "ออกแบบ",
+  CREATIVE: "งานสร้างสรรค์",
+  TECHNICAL: "เทคนิค",
+  COMMUNICATION: "การสื่อสาร",
+  BUSINESS: "ธุรกิจ",
+  OTHER: "อื่น ๆ",
+};
 
-  async function search(value: string) {
+/** Search the standard skill list (name, alias or Thai wording) and add the picked skill. */
+export function SkillPicker({ label, onAdd, exclude }: { label: string; onAdd: (skill: string) => void; exclude: string[] }) {
+  const id = useId();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [q, setQ] = useState("");
+  const [options, setOptions] = useState<SkillOption[] | null>(null); // null = not searched yet
+
+  function search(value: string) {
     setQ(value);
-    if (value.trim().length < 2) return setOptions([]);
-    try {
-      setOptions(await api.searchSkills(value.trim()));
-    } catch {
-      setOptions([]);
-    }
+    clearTimeout(timer.current);
+    if (value.trim().length < 2) return setOptions(null);
+    // ponytail: wait for a pause in typing instead of one request per key
+    timer.current = setTimeout(() => api.searchSkills(value.trim()).then(setOptions, () => setOptions([])), 250);
   }
 
-  const shown = options.filter((o) => !exclude.includes(o.skill_name));
+  const shown = options?.filter((o) => !exclude.includes(o.skill_name)) ?? [];
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5 text-sm">
+      <label htmlFor={id} className="font-medium">
+        {label}
+      </label>
       <input
+        id={id}
         className={inputClass}
         value={q}
         onChange={(e) => search(e.target.value)}
         placeholder="พิมพ์อย่างน้อย 2 ตัวอักษร เช่น Premiere, ตัดต่อวิดีโอ, Figma"
-        aria-label="ค้นหาทักษะ"
+        autoComplete="off"
       />
       {shown.length > 0 && (
-        <ul className="max-h-56 overflow-auto rounded-lg border border-line bg-white">
+        <ul className="max-h-72 divide-y divide-line overflow-auto rounded-lg border border-line bg-white">
           {shown.map((o) => (
             <li key={o.skill_name}>
               <button
                 type="button"
-                className="w-full px-3 py-2 text-left text-sm hover:bg-canvas"
+                className="flex w-full flex-col gap-0.5 px-3 py-2 text-left hover:bg-canvas focus-visible:bg-canvas focus-visible:outline-none"
                 onClick={() => {
                   onAdd(o.skill_name);
                   setQ("");
-                  setOptions([]);
+                  setOptions(null);
                 }}
               >
-                {o.skill_name}
+                <span className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="font-medium">{o.skill_name}</span>
+                  <span className="text-muted">{CATEGORY_TH[o.category] ?? o.category}</span>
+                </span>
+                {o.description && <span className="line-clamp-2 text-muted">{o.description}</span>}
               </button>
             </li>
           ))}
         </ul>
       )}
+      {options && shown.length === 0 && (
+        <p className="text-muted">ไม่พบ “{q.trim()}” ในรายการ พิมพ์ไว้ในช่อง “ทักษะอื่น ๆ” แทนได้</p>
+      )}
     </div>
   );
 }
 
-/** Editable list of short texts (projects, experience, certificates). */
+/** Editable list of short texts (projects, experience, certificates); always shows one box. */
 export function ListEditor({
   items,
   onChange,
   placeholder,
+  itemLabel,
   addLabel,
 }: {
   items: string[];
   onChange: (items: string[]) => void;
   placeholder: string;
+  itemLabel: string;
   addLabel: string;
 }) {
+  const base = useId();
+  const list = items.length > 0 ? items : [""]; // empty boxes are dropped when the resume is sent
   return (
-    <div className="flex flex-col gap-3">
-      {items.map((item, i) => (
-        <div key={i} className="flex gap-2">
+    <div className="flex flex-col gap-4">
+      {list.map((item, i) => (
+        <div key={i} className="flex flex-col gap-1.5 text-sm">
+          <div className="flex items-center justify-between">
+            <label htmlFor={`${base}-${i}`} className="font-medium">
+              {itemLabel} {i + 1}
+            </label>
+            {(list.length > 1 || item) && (
+              <button
+                type="button"
+                className="rounded px-2 py-1 text-muted hover:bg-canvas hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                onClick={() => onChange(list.filter((_, j) => j !== i))}
+              >
+                ลบ<span className="sr-only"> {itemLabel} {i + 1}</span>
+              </button>
+            )}
+          </div>
           <textarea
-            className={`${inputClass} min-h-20 flex-1`}
+            id={`${base}-${i}`}
+            className={`${inputClass} min-h-24`}
             value={item}
             placeholder={placeholder}
-            aria-label={`${addLabel} ${i + 1}`}
-            onChange={(e) => onChange(items.map((x, j) => (j === i ? e.target.value : x)))}
+            onChange={(e) => onChange(list.map((x, j) => (j === i ? e.target.value : x)))}
           />
-          <Button variant="ghost" onClick={() => onChange(items.filter((_, j) => j !== i))} aria-label="ลบรายการนี้">
-            ลบ
-          </Button>
         </div>
       ))}
-      {items.length < 20 && (
-        <Button variant="ghost" className="self-start" onClick={() => onChange([...items, ""])}>
+      {list.length < 20 && (
+        <Button variant="ghost" className="self-start" onClick={() => onChange([...list, ""])}>
           + {addLabel}
         </Button>
       )}

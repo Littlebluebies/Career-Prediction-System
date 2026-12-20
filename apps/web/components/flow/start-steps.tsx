@@ -67,13 +67,16 @@ const GENDERS = [
 
 export function ProfileStep({
   families,
+  initial,
   onSave,
 }: {
   families: CareerFamily[];
+  /** answers already given, when the user comes back from the resume form */
+  initial: { gender: string; targets: string[] };
   onSave: (gender: string, targets: string[]) => Promise<void>;
 }) {
-  const [gender, setGender] = useState("");
-  const [targets, setTargets] = useState<string[]>([]);
+  const [gender, setGender] = useState(initial.gender);
+  const [targets, setTargets] = useState<string[]>(initial.targets);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const missing = [!gender && "เพศ", targets.length === 0 && "กลุ่มอาชีพอย่างน้อย 1 กลุ่ม"].filter(Boolean).join(" และ ");
