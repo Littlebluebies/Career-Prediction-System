@@ -125,7 +125,7 @@ export default function ResearcherPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-[32px] leading-tight font-semibold tracking-tight">ส่วนผู้วิจัย</h1>
+        <h1 className="font-display text-[34px] leading-tight font-semibold">ส่วนผู้วิจัย</h1>
         <div className="flex gap-2">
           <Button variant="ghost" onClick={() => load(token)}>
             รีเฟรช
@@ -140,7 +140,7 @@ export default function ResearcherPage() {
           >
             ออกจากระบบ
           </Button>
-          <Link href="/" className="rounded-full px-4 py-2.5 text-[15px] text-primary hover:text-primary-dark">
+          <Link href="/" className="rounded-full px-4 py-2.5 text-[15px] font-semibold text-primary underline-offset-4 hover:underline">
             หน้าแรก
           </Link>
         </div>
@@ -166,8 +166,8 @@ export default function ResearcherPage() {
                   {q.finished}/{data.quota_per_program} {q.finished >= data.quota_per_program && <span className="text-success"><CheckIcon /> ครบ</span>}
                 </td>
                 <td className="py-2 pl-4">
-                  <div className="h-1.5 rounded-full bg-line" aria-hidden>
-                    <div className="h-1.5 rounded-full bg-ink" style={{ width: `${Math.min(100, (100 * q.finished) / data.quota_per_program)}%` }} />
+                  <div className="h-2.5 rounded-full bg-backing" aria-hidden>
+                    <div className="h-2.5 rounded-full bg-mint" style={{ width: `${Math.min(100, (100 * q.finished) / data.quota_per_program)}%` }} />
                   </div>
                 </td>
               </tr>
@@ -178,7 +178,7 @@ export default function ResearcherPage() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <StepCard title="Hit@3 (ผลประกอบ)" hint="สัดส่วนผู้ใช้ที่กลุ่มอาชีพเป้าหมายอยู่ใน 3 อันดับที่ระบบแนะนำ">
-          <p className="text-[44px] leading-none font-semibold tracking-tight tabular-nums">
+          <p className="font-display text-[48px] leading-none font-semibold tabular-nums">
             {all ? pct(all.hits, all.sessions) : "–"} <span className="text-[15px] font-normal tracking-normal text-muted">({all?.hits ?? 0}/{all?.sessions ?? 0} คน)</span>
           </p>
           <ul className="flex flex-col gap-1 text-sm">
@@ -196,7 +196,7 @@ export default function ResearcherPage() {
         </StepCard>
 
         <StepCard title="การใช้งาน 4 งาน (H3 ตอนที่ 1)" hint="ทำครบทุกงานสำเร็จโดยไม่ขอความช่วยเหลือ เกณฑ์ ≥ 80%">
-          <p className="text-[44px] leading-none font-semibold tracking-tight tabular-nums">
+          <p className="font-display text-[48px] leading-none font-semibold tabular-nums">
             {pct(t.all_success_no_help, t.sessions)}{" "}
             <span className="text-[15px] font-normal tracking-normal text-muted">({t.all_success_no_help}/{t.sessions} คนที่ทำครบ 4 งาน)</span>
           </p>
@@ -248,7 +248,7 @@ export default function ResearcherPage() {
         <StepCard title="บันทึกการขอความช่วยเหลือ" hint="ใช้รหัส 6 ตัวที่ผู้ใช้เห็นมุมขวาบนของหน้าจอ">
           <div className="flex flex-wrap items-end gap-3">
             <Field label="รหัสผู้ใช้">
-              <input className={`${inputClass} w-32 font-mono uppercase`} maxLength={6} value={helpCode} onChange={(e) => setHelpCode(e.target.value)} />
+              <input className={`${inputClass} w-32 tracking-widest uppercase`} maxLength={6} value={helpCode} onChange={(e) => setHelpCode(e.target.value)} />
             </Field>
             <Field label="งานที่">
               <select className={inputClass} value={helpTask} onChange={(e) => setHelpTask(Number(e.target.value))}>

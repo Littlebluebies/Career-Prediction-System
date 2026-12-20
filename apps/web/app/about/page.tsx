@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { CheckIcon, OpenIcon } from "@/components/icons";
+import { ArrowIcon, PlusIcon, Stars } from "@/components/icons";
 
 // About the system (RESUME_ONLY_DESIGN §10): how the recommendation works, what the
 // numbers and levels mean, what is stored. Wording follows the consent page and ADR 0013/0016.
@@ -9,16 +9,16 @@ import { CheckIcon, OpenIcon } from "@/components/icons";
 export const metadata: Metadata = { title: "วิธีใช้งานและที่มาของผลลัพธ์" };
 
 const LEVELS = [
-  ["ระดับ 1", "ทักษะอยู่ในรายการทักษะของเรซูเม่ แต่ยังไม่พบในโครงการหรือประสบการณ์"],
-  ["ระดับ 2", "พบทักษะนั้นในโครงการที่คุณเขียน"],
-  ["ระดับ 3", "พบทักษะนั้นในงานหรือการฝึกงานที่คุณเขียน"],
-  ["มีใบรับรอง", "พบทักษะนั้นในส่วนใบรับรองด้วย (เป็นเครื่องหมายเพิ่ม ไม่นับเป็นระดับ)"],
+  [1, "ทักษะอยู่ในรายการทักษะของเรซูเม่ แต่ยังไม่พบในโครงการหรือประสบการณ์"],
+  [2, "พบทักษะนั้นในโครงการที่คุณเขียน"],
+  [3, "พบทักษะนั้นในงานหรือการฝึกงานที่คุณเขียน"],
+  [0, "พบทักษะนั้นในส่วนใบรับรองด้วย (เป็นเครื่องหมายเพิ่ม ไม่นับเป็นระดับ)"],
 ] as const;
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-[24px] leading-tight font-semibold tracking-tight">{title}</h2>
+      <h2 className="font-display text-[26px] leading-tight font-semibold">{title}</h2>
       <div className="flex flex-col gap-3 text-[17px] leading-relaxed">{children}</div>
     </section>
   );
@@ -28,10 +28,10 @@ export default function AboutPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-12 px-4 py-10 sm:px-6 sm:py-16">
       <header className="flex flex-col gap-3">
-        <Link href="/" className="self-start text-[15px] text-primary hover:text-primary-dark">
-          ‹ ระบบแนะนำอาชีพและวิเคราะห์ช่องว่างทักษะ
+        <Link href="/" className="font-display self-start text-[15px] font-semibold text-primary underline-offset-4 hover:underline">
+          ระบบแนะนำอาชีพและวิเคราะห์ช่องว่างทักษะ
         </Link>
-        <h1 className="mt-4 text-[40px] leading-[1.12] font-semibold tracking-tight text-balance">วิธีใช้งานและที่มาของผลลัพธ์</h1>
+        <h1 className="font-display mt-4 text-[40px] leading-[1.15] font-semibold text-balance sm:text-[48px]">วิธีใช้งานและที่มาของผลลัพธ์</h1>
         <p className="text-[19px] leading-relaxed text-muted">
           ระบบนี้ช่วยนักศึกษาคณะเทคโนโลยีสื่อสารมวลชนดูว่า ทักษะในเรซูเม่สอดคล้องกับกลุ่มอาชีพไหนใน 15 กลุ่ม
           และมีทักษะอะไรที่กลุ่มอาชีพนั้นต้องการแต่ยังไม่อยู่ในเรซูเม่
@@ -57,10 +57,18 @@ export default function AboutPage() {
 
       <Section title="ระดับของทักษะ">
         <p>ระดับบอกว่าพบทักษะในส่วนไหนของเรซูเม่ ไม่ได้วัดว่าคุณเก่งแค่ไหน</p>
-        <dl className="grid gap-x-6 gap-y-2 rounded-3xl bg-surface p-6 sm:grid-cols-[auto_1fr]">
-          {LEVELS.map(([term, detail]) => (
-            <div key={term} className="contents">
-              <dt className="font-semibold">{term}</dt>
+        <dl className="grid gap-x-6 gap-y-3 rounded-[32px] bg-surface p-6 shadow-[var(--shadow-sheet)] sm:grid-cols-[auto_1fr]">
+          {LEVELS.map(([level, detail]) => (
+            <div key={level} className="contents">
+              <dt className="inline-flex items-center gap-1.5 font-semibold whitespace-nowrap">
+                {level ? (
+                  <>
+                    <Stars level={level} /> ระดับ {level}
+                  </>
+                ) : (
+                  <span className="rounded-full bg-sun px-2.5 py-0.5">มีใบรับรอง</span>
+                )}
+              </dt>
               <dd className="text-muted">{detail}</dd>
             </div>
           ))}
@@ -70,9 +78,11 @@ export default function AboutPage() {
 
       <Section title="ช่องว่างทักษะ (Skill Gap)">
         <p>
-          แสดงทักษะที่กลุ่มอาชีพต้องการ เรียงตามความถี่ <CheckIcon label="เครื่องหมายถูก" /> คือทักษะที่คุณระบุแล้ว{" "}
-          <OpenIcon label="วงกลมเปิด" className="text-warning" /> คือทักษะที่ยังไม่พบในเรซูเม่
-          ซึ่งไม่ได้แปลว่าคุณไม่มีทักษะนั้น อาจมีอยู่แล้วแต่ยังไม่ได้เขียนไว้
+          แสดงทักษะที่กลุ่มอาชีพต้องการ เรียงตามความถี่ ทักษะที่คุณระบุแล้วเป็นสติกเกอร์สี ส่วนทักษะที่ยังไม่พบในเรซูเม่เป็นช่องเส้นประ{" "}
+          <span className="font-display inline-flex items-center gap-1 rounded-full border-2 border-dashed border-field/70 px-2.5 text-[15px] text-muted">
+            <PlusIcon /> ช่องว่าง
+          </span>{" "}
+          ที่รอสติกเกอร์ชิ้นต่อไป ซึ่งไม่ได้แปลว่าคุณไม่มีทักษะนั้น อาจมีอยู่แล้วแต่ยังไม่ได้เขียนไว้
         </p>
       </Section>
 
@@ -85,13 +95,13 @@ export default function AboutPage() {
         </ul>
       </Section>
 
-      <footer className="flex flex-col gap-4 border-t border-line pt-6">
+      <footer className="flex flex-col gap-4 border-t-2 border-dashed border-field/40 pt-6">
         <p className="text-sm text-muted">ผลการวิเคราะห์เป็นข้อมูลประกอบการวางแผนพัฒนาทักษะและอาชีพ ไม่ใช่การรับประกันการได้งาน</p>
         <Link
           href="/analyze"
-          className="inline-flex min-h-12 items-center self-start rounded-full bg-primary px-7 text-[17px] font-medium text-white transition-colors duration-200 hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2"
+          className="font-display inline-flex min-h-14 items-center gap-2 self-start rounded-full bg-ink px-8 text-[18px] font-medium text-white shadow-[var(--shadow-sticker)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/35"
         >
-          เริ่มสร้างบันทึกทักษะ
+          เริ่มแปะทักษะแรก <ArrowIcon />
         </Link>
       </footer>
     </main>

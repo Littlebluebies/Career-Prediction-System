@@ -2,64 +2,82 @@
    (docs/decisions/0008-runtime-and-dependency-versions.md, addendum) */
 @import "tailwindcss";
 
-/* Skill Record world: white record sheets on a light desk, near-black ink, one cobalt
-   accent for actions, the current step and the seal. Status is never shown by colour
-   alone: every status also has a symbol, a numeral or text (✓ / ○ / ⚠ / ระดับ N). */
+/* Sticker Sheet world: white sticker sheets on lilac backing paper, every skill a die-cut
+   sticker, every gap an empty dashed slot. Ink text and ink actions; violet only for focus,
+   progress and links. Status is never colour alone: stars carry "ระดับ N", slots carry a plus. */
 @theme {
-  --color-primary: #0a5cff;
-  --color-primary-dark: #0047cc;
-  --color-ink: #1d1d1f;
-  --color-muted: #6e6e73;
-  --color-line: #d2d2d7;
-  /* form control borders: 3.6:1 on white (WCAG 1.4.11); --color-line is for rules only */
-  --color-field: #86868b;
-  --color-canvas: #f5f5f7;
+  --color-backing: #eceaff;
   --color-surface: #ffffff;
+  --color-ink: #1d1a33;
+  --color-muted: #5a5680;
+  --color-line: #dcd9f2;
+  /* form control borders: 3.3:1 on white (WCAG 1.4.11); --color-line is for rules only */
+  --color-field: #8d88b5;
+  --color-primary: #5b3df5;
+  --color-primary-dark: #4a2fe0;
+  /* sticker inks: ink text reads at 4.5:1 or more on every one of them */
+  --color-tomato: #ff5a3c;
+  --color-sun: #ffd23f;
+  --color-mint: #3ddc97;
+  --color-sky: #5ab8ff;
+  --color-grape: #8b6bff;
+  --color-bubble: #ff8ac2;
   --color-success: #1f7a3d;
   --color-warning: #a35200;
   --color-error: #c4211a;
-  /* System faces only (no font download at build or run time): SF and Sukhumvit on Apple
-     devices, Segoe UI and Leelawadee UI on Windows lab computers */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Sukhumvit Set", "Thonburi", "Segoe UI",
-    "Leelawadee UI", "Noto Sans Thai", Tahoma, system-ui, sans-serif;
+  /* ADR 0017: Mitr speaks (headings, numerals, buttons), Anuphan reads; system Thai faces behind them */
+  --font-sans: var(--font-anuphan), "Sukhumvit Set", "Leelawadee UI", "Noto Sans Thai", Tahoma, system-ui, sans-serif;
+  --font-display: var(--font-mitr), var(--font-anuphan), "Sukhumvit Set", "Leelawadee UI", Tahoma, system-ui, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-sticker: 0 6px 14px -8px rgb(29 26 51 / 0.55);
+  --shadow-sheet: 0 30px 60px -40px rgb(59 43 255 / 0.4);
 }
 
 body {
-  background: var(--color-canvas);
+  background: var(--color-backing);
   color: var(--color-ink);
   accent-color: var(--color-primary);
   caret-color: var(--color-primary);
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  background: color-mix(in srgb, var(--color-sun) 70%, transparent);
+  color: var(--color-ink);
 }
 
-/* A confirmed skill line posts into the record (the world's one motion). */
+/* The world's one motion: a sticker is slapped onto the sheet (slight overshoot, then rest). */
 @media (prefers-reduced-motion: no-preference) {
-  .post-in {
-    animation: post-in 420ms var(--ease-out-expo) both;
+  .slap {
+    animation: slap 460ms var(--ease-out-back) both;
   }
-  .seal-ring {
-    stroke-dasharray: 302;
-    animation: seal-draw 900ms var(--ease-out-expo) 200ms both;
+  .holo {
+    background-size: 300% 300%;
+    animation: holo 6s linear infinite;
+  }
+  .rise {
+    animation: rise 520ms var(--ease-out-expo) both;
   }
 }
 
-@keyframes post-in {
+@keyframes slap {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    scale: 1.35;
+    rotate: -10deg;
   }
 }
 
-@keyframes seal-draw {
-  from {
-    stroke-dashoffset: 302;
-  }
+@keyframes holo {
   to {
-    stroke-dashoffset: 0;
+    background-position: 300% 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
   }
 }
 

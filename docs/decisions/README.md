@@ -28,6 +28,7 @@
 | [0010](0010-phase-2-reference-data-decisions.md) | การตัดสินใจของ Phase 2: ESCO, ขอบเขต Pilot, `occupation_skill`, รูปแบบ Version, ข้อมูลดิบ, Python scripts, หมวดหมู่ Skill, Pipeline นำเข้า, แยก DEMO / Reference | Accepted |
 | [0011](0011-continuous-integration.md) | Continuous Integration ด้วย GitHub Actions: Job ที่ตรวจ, กติกาความปลอดภัย, Branch Protection, ยังไม่ทำ CD | Accepted |
 | [0013](0013-resume-only-redesign.md) | ระบบใช้ Resume อย่างเดียว: ตัด Portfolio, แบบจำลองหลายป้าย 15 กลุ่มอาชีพ, เครื่องมือวิจัยในระบบ, Migration 022–033 | Accepted |
+| [0017](0017-web-fonts.md) | ฟอนต์ภาษาไทยของหน้าเว็บ: Mitr + Anuphan ผ่าน next/font ไม่เพิ่ม dependency | Accepted |
 | [0014](0014-reference-data-15-career-families.md) | ขยาย Reference Dataset (ESCO) เป็น 15 กลุ่มอาชีพ: คำค้นจากภาคผนวก ข, 73 Occupation / 1,195 Skill, กฎหมวด R7–R9, Version 2026.02, ชื่อ CF12 | Accepted |
 | [0015](0015-custom-skills-and-aliases.md) | ทักษะและชื่อเรียกที่ผู้วิจัยเพิ่มเอง: ซอฟต์แวร์ที่ ESCO ไม่มี, คำไทย, คำที่ใช้จริงในเรซูเม่ (`esco/custom_*.csv`) | Accepted |
 | [0016](0016-skill-evidence-level.md) | ระดับทักษะ 1–3 จากส่วนของเรซูเม่ที่พบทักษะ (รายการทักษะ / โครงการ / การทำงาน) + ธงใบรับรอง ไม่ส่งเข้าแบบจำลอง (Migration 034) | Accepted |

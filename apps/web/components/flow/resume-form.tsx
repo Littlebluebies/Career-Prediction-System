@@ -4,7 +4,9 @@ import { useState } from "react";
 
 import type { ResumeContent } from "@/types/flow";
 
-import { Button, Chip, ErrorText, Field, inputClass, ListEditor, NextHint, SkillPicker, StepCard } from "./ui";
+import { CheckIcon } from "@/components/icons";
+
+import { Button, ErrorText, Field, inputClass, ListEditor, NextHint, SkillPicker, StepCard, Sticker } from "./ui";
 
 // Step 2 = task 1: the 5-step resume form (RESUME_ONLY_DESIGN §3).
 // Contact details stay in the browser for the printed resume and are never sent.
@@ -77,24 +79,30 @@ export function ResumeForm({
 
   return (
     <StepCard title={`เรซูเม่ ขั้นที่ ${part + 1}/5: ${PARTS[part]}`}>
-      <ol className="grid grid-cols-5 gap-1" aria-label="ส่วนของเรซูเม่ กดเพื่อไปยังส่วนนั้น">
+      <ol className="flex flex-wrap gap-2" aria-label="ส่วนของเรซูเม่ กดเพื่อไปยังส่วนนั้น">
         {PARTS.map((p, i) => (
           <li key={p}>
             <button
               type="button"
-              className="flex w-full flex-col gap-2 rounded py-1 text-left text-sm text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:cursor-not-allowed disabled:opacity-50 aria-[current=step]:font-semibold aria-[current=step]:text-ink"
+              className={`font-display inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-sm font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/35 disabled:cursor-not-allowed disabled:opacity-50 ${
+                i === part
+                  ? "border-4 border-white bg-ink text-white shadow-[var(--shadow-sticker)]"
+                  : i < part
+                    ? "border-4 border-white bg-sky text-ink shadow-[var(--shadow-sticker)]"
+                    : "border-2 border-dashed border-field/70 text-muted hover:border-ink hover:text-ink"
+              }`}
               aria-current={i === part ? "step" : undefined}
               disabled={i > 1 && !hasSkills}
               onClick={() => setPart(i)}
             >
-              <span className={`h-1 rounded-full transition-colors duration-300 ${i <= part ? "bg-primary" : "bg-line"}`} />
-              <span className="sr-only sm:not-sr-only">{p}</span>
+              {i < part ? <CheckIcon label="ผ่านแล้ว" /> : <span className="tabular-nums">{i + 1}</span>}
+              {p}
             </button>
           </li>
         ))}
       </ol>
 
-      <div className="flex flex-col gap-1.5 rounded-2xl bg-canvas px-5 py-4 text-[15px] leading-relaxed">
+      <div className="flex flex-col gap-1.5 rounded-3xl bg-backing px-5 py-4 text-[15px] leading-relaxed">
         <p>{guide.what}</p>
         {guide.example && <p className="text-muted">ตัวอย่าง: {guide.example}</p>}
         {guide.skip && <p className="text-muted">ไม่มีหรือไม่อยากกรอก กด “ถัดไป” ได้เลย</p>}
@@ -130,12 +138,16 @@ export function ResumeForm({
             onAdd={(s) => set("selected_skills", [...content.selected_skills, s])}
           />
           {content.selected_skills.length > 0 && (
-            <div className="flex flex-wrap gap-2" aria-label="ทักษะที่เลือกแล้ว">
-              {content.selected_skills.map((s) => (
-                <Chip key={s} onRemove={() => set("selected_skills", content.selected_skills.filter((x) => x !== s))}>
-                  {s}
-                </Chip>
-              ))}
+            <div className="flex flex-col gap-3">
+              <p className="font-display text-[16px] font-medium" aria-live="polite">
+                แปะแล้ว <span className="tabular-nums">{content.selected_skills.length}</span> ทักษะ
+                {content.selected_skills.length >= 3 ? " เยี่ยมเลย ใส่เพิ่มได้อีกเรื่อย ๆ" : ""}
+              </p>
+              <div className="flex flex-wrap gap-3" aria-label="ทักษะที่เลือกแล้ว">
+                {content.selected_skills.map((s) => (
+                  <Sticker key={s} name={s} onRemove={() => set("selected_skills", content.selected_skills.filter((x) => x !== s))} />
+                ))}
+              </div>
             </div>
           )}
           <Field label="ทักษะอื่น ๆ ที่หาไม่เจอในรายการ" note="คั่นแต่ละทักษะด้วยเครื่องหมายจุลภาค ( , )">
@@ -189,7 +201,7 @@ export function ResumeForm({
           </Button>
         ) : (
           <Button onClick={submit} disabled={busy || !hasSkills}>
-            {busy ? "กำลังวิเคราะห์ทักษะ…" : "ส่งเรซูเม่"}
+            {busy ? "กำลังอ่านทักษะจากเรซูเม่…" : "ส่งเรซูเม่"}
           </Button>
         )}
       </div>

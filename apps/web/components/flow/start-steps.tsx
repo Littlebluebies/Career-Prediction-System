@@ -2,12 +2,20 @@
 
 import { useState } from "react";
 
+import { CheckIcon } from "@/components/icons";
 import { FAMILY_INFO } from "@/lib/career-families";
 import type { CareerFamily, Major } from "@/types/flow";
 
 import { Button, ErrorText, Field, inputClass, NextHint, StepCard } from "./ui";
 
 // Step 0: consent + major (creates the session). Step 1: questionnaire parts 1-2.
+
+const CONSENT = [
+  "ระบบไม่ต้องสมัครสมาชิก และไม่เก็บชื่อ เบอร์โทร หรืออีเมลของคุณ ข้อมูลติดต่อใช้แค่ตอนพิมพ์เรซูเม่ในเครื่องของคุณ",
+  "ระบบเก็บทักษะ โครงการ ประสบการณ์ ผลลัพธ์ และคำตอบแบบสอบถาม โดยใช้รหัสแทนตัวตน เพื่อใช้ในงานวิจัยเท่านั้น",
+  "ผลลัพธ์เป็นคำแนะนำจากการวิเคราะห์ทักษะ ไม่ใช่การรับประกันว่าจะได้งาน",
+  "คุณหยุดใช้งานได้ทุกเมื่อโดยไม่มีผลใด ๆ",
+];
 
 export function ConsentStep({ majors, onStart }: { majors: Major[]; onStart: (majorId: number) => Promise<void> }) {
   const [agree, setAgree] = useState(false);
@@ -28,12 +36,16 @@ export function ConsentStep({ majors, onStart }: { majors: Major[]; onStart: (ma
   }
 
   return (
-    <StepCard title="ความยินยอมในการเข้าร่วมการวิจัย" hint="อ่านก่อนเริ่มใช้งาน ใช้เวลาประมาณ 15–20 นาที">
-      <ul className="flex flex-col divide-y divide-line border-y border-line text-[15px] leading-relaxed">
-        <li className="py-3">ระบบไม่ต้องสมัครสมาชิก และไม่เก็บชื่อ เบอร์โทร หรืออีเมลของคุณ ข้อมูลติดต่อใช้แค่ตอนพิมพ์เรซูเม่ในเครื่องของคุณ</li>
-        <li className="py-3">ระบบเก็บทักษะ โครงการ ประสบการณ์ ผลลัพธ์ และคำตอบแบบสอบถาม โดยใช้รหัสแทนตัวตน เพื่อใช้ในงานวิจัยเท่านั้น</li>
-        <li className="py-3">ผลลัพธ์เป็นคำแนะนำจากการวิเคราะห์ทักษะ ไม่ใช่การรับประกันว่าจะได้งาน</li>
-        <li className="py-3">คุณหยุดใช้งานได้ทุกเมื่อโดยไม่มีผลใด ๆ</li>
+    <StepCard title="ก่อนเริ่ม ขอเวลาอ่านนิดนึง" hint="ความยินยอมในการเข้าร่วมการวิจัย ใช้เวลาทั้งหมดประมาณ 15–20 นาที">
+      <ul className="flex flex-col gap-3 text-[16px] leading-relaxed">
+        {CONSENT.map((text) => (
+          <li key={text} className="flex gap-3">
+            <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border-[3px] border-white bg-mint text-ink shadow-[var(--shadow-sticker)]">
+              <CheckIcon />
+            </span>
+            {text}
+          </li>
+        ))}
       </ul>
       <Field label="สาขาวิชาของคุณ">
         <select className={inputClass} value={majorId} onChange={(e) => setMajorId(Number(e.target.value))}>
@@ -45,14 +57,14 @@ export function ConsentStep({ majors, onStart }: { majors: Major[]; onStart: (ma
           ))}
         </select>
       </Field>
-      <label className="flex items-start gap-3 text-[15px]">
+      <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-backing px-4 py-3.5 text-[16px] font-medium has-checked:bg-sun/50">
         <input type="checkbox" className="mt-1 size-5 shrink-0" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
         <span>ฉันอ่านและยินยอมให้ใช้ข้อมูลข้างต้นในการวิจัย</span>
       </label>
       <ErrorText message={error} />
       {missing && <NextHint>{missing} ก่อนเริ่มใช้งาน</NextHint>}
       <Button className="self-end" disabled={!agree || !majorId || busy} onClick={start}>
-        {busy ? "กำลังเริ่ม…" : "เริ่มใช้งาน"}
+        {busy ? "กำลังเริ่ม…" : "เริ่มเลย"}
       </Button>
     </StepCard>
   );
@@ -97,14 +109,14 @@ export function ProfileStep({
   }
 
   return (
-    <StepCard title="ข้อมูลทั่วไป" hint="ตอบก่อนดูผล ระบบใช้กลุ่มอาชีพเป้าหมายเพื่อประเมินความแม่นยำเท่านั้น ไม่ได้ใช้ทำนาย">
+    <StepCard title="เล่าเกี่ยวกับตัวคุณสักหน่อย" hint="ข้อมูลทั่วไป ตอบก่อนดูผล ระบบใช้กลุ่มอาชีพที่คุณอยากทำเพื่อประเมินความแม่นยำเท่านั้น ไม่ได้ใช้ทำนาย">
       <fieldset className="flex flex-col gap-2 text-[15px]">
-        <legend className="mb-3 font-medium">เพศ</legend>
+        <legend className="mb-3 font-semibold">เพศ</legend>
         <div className="flex flex-wrap gap-2">
           {GENDERS.map(([value, label]) => (
             <label
               key={value}
-              className="cursor-pointer rounded-full bg-black/5 px-5 py-2.5 transition-colors hover:bg-black/10 has-checked:bg-ink has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-primary/50"
+              className="font-display cursor-pointer rounded-full border-2 border-dashed border-field/70 px-5 py-2 font-medium transition-[background-color,border-color] hover:border-ink has-checked:border-solid has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:ring-4 has-focus-visible:ring-primary/35"
             >
               <input type="radio" name="gender" className="sr-only" value={value} checked={gender === value} onChange={() => setGender(value)} />
               {label}
@@ -113,7 +125,7 @@ export function ProfileStep({
         </div>
       </fieldset>
       <fieldset className="flex flex-col gap-2 text-[15px]">
-        <legend className="mb-3 font-medium">
+        <legend className="mb-3 font-semibold">
           กลุ่มอาชีพที่คุณอยากทำ <span className="font-normal text-muted">เลือก 1–3 กลุ่ม · เลือกแล้ว <span className="tabular-nums">{targets.length}/3</span></span>
         </legend>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -122,7 +134,7 @@ export function ProfileStep({
             return (
               <label
                 key={f.family_code}
-                className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line p-4 transition-colors hover:border-field has-checked:border-primary has-checked:bg-primary/[0.04] has-checked:ring-1 has-checked:ring-primary has-disabled:cursor-not-allowed has-disabled:opacity-50"
+                className="flex cursor-pointer items-start gap-3 rounded-3xl border-2 border-line p-4 transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-field has-checked:border-ink has-checked:bg-sun/45 has-disabled:cursor-not-allowed has-disabled:opacity-50 has-disabled:hover:translate-y-0"
               >
                 <input
                   type="checkbox"
@@ -132,7 +144,7 @@ export function ProfileStep({
                   onChange={() => toggle(f.family_code)}
                 />
                 <span className="flex flex-col gap-0.5">
-                  <span className="text-[17px] font-semibold">{f.family_name}</span>
+                  <span className="font-display text-[17px] font-semibold">{f.family_name}</span>
                   {info && (
                     <>
                       <span className="leading-relaxed">{info.what}</span>

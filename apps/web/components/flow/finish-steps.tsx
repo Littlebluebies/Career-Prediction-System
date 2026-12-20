@@ -4,6 +4,8 @@ import { useState } from "react";
 
 import type { ResumeContent, SurveyItem } from "@/types/flow";
 
+import { DownloadIcon } from "@/components/icons";
+
 import type { Contact } from "./resume-form";
 import { Button, ErrorText, Field, inputClass, StepCard } from "./ui";
 
@@ -43,22 +45,27 @@ export function SurveyStep({
         if (group.length === 0) return null;
         return (
           <div key={dim} className="flex flex-col gap-4">
-            <h3 className="font-medium">{DIMENSIONS[dim]}</h3>
+            <h3 className="font-display text-[19px] font-semibold">{DIMENSIONS[dim]}</h3>
             {group.map((item) => (
-              <fieldset key={item.item_no} className="flex flex-col gap-2 border-b border-line pb-4 text-sm">
-                <legend className="mb-2">
+              <fieldset key={item.item_no} className="flex flex-col gap-2 border-b-2 border-dashed border-line pb-4 text-[15px]">
+                <legend className="mb-2 leading-relaxed">
                   {item.item_no}. {item.item_text}
                 </legend>
                 <div className="flex flex-wrap gap-2">
                   {SCALE.map((label, i) => (
-                    <label key={label} className="flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 has-checked:border-primary has-checked:bg-primary/5">
+                    <label
+                      key={label}
+                      className="flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-dashed border-field/70 px-3.5 py-1.5 transition-colors hover:border-ink has-checked:border-solid has-checked:border-ink has-checked:bg-sun has-focus-visible:ring-4 has-focus-visible:ring-primary/35"
+                    >
                       <input
                         type="radio"
                         name={`item-${item.item_no}`}
                         checked={scores[item.item_no] === i + 1}
+                        className="sr-only"
                         onChange={() => setScores({ ...scores, [item.item_no]: i + 1 })}
                       />
-                      {i + 1} {label}
+                      <span className="font-display font-semibold tabular-nums">{i + 1}</span>
+                      {label}
                     </label>
                   ))}
                 </div>
@@ -80,9 +87,10 @@ export function SurveyStep({
 
 export function PrintStep({ onNext }: { onNext: () => void }) {
   return (
-    <StepCard title="ดาวน์โหลดเรซูเม่" hint="กดพิมพ์ แล้วเลือกปลายทางเป็น “บันทึกเป็น PDF”">
+    <StepCard title="เก็บเรซูเม่ของคุณไว้" hint="ดาวน์โหลดเรซูเม่: กดพิมพ์ แล้วเลือกปลายทางเป็น “บันทึกเป็น PDF” เรซูเม่ที่ได้เป็นแบบเรียบ อ่านง่าย พร้อมส่งสมัครงาน">
       <div className="flex flex-wrap justify-end gap-3">
         <Button variant="ghost" onClick={() => window.print()}>
+          <DownloadIcon className="mr-2" />
           พิมพ์ / บันทึกเป็น PDF
         </Button>
         <Button onClick={onNext}>ถัดไป: แบบสอบถาม</Button>

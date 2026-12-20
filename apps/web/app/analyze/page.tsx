@@ -63,7 +63,7 @@ export default function AnalyzePage() {
       </Shell>
     );
   }
-  if (!ref) return <Shell><p className="text-muted">กำลังโหลด…</p></Shell>;
+  if (!ref) return <Shell><p className="px-2 text-muted">กำลังโหลด…</p></Shell>;
 
   return (
     <>
@@ -176,46 +176,49 @@ function Shell({ children, code, step }: { children: React.ReactNode; code?: str
   const index = STEPS.findIndex((s) => s.key === (step === "print" ? "gap" : step));
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-3 py-6 sm:gap-8 sm:px-6 sm:py-10 print:hidden">
-      {/* the record header: what this is, its number (the session code), how far it has come */}
-      <header className="flex flex-col gap-4 px-2 sm:px-0">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <Link href="/" className="text-[17px] font-semibold tracking-tight">
+      {/* the sheet's header: what this is, its number (the session code), and six slots that fill as you go */}
+      <header className="flex flex-col gap-5 px-2 sm:px-0">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <Link href="/" className="font-display text-[17px] font-semibold">
             <span className="whitespace-nowrap">ระบบแนะนำอาชีพ</span>
             <span className="whitespace-nowrap">และวิเคราะห์ช่องว่างทักษะ</span>
           </Link>
-          <div className="flex items-baseline gap-4 text-[15px]">
+          <div className="flex items-center gap-4 text-[15px]">
             {/* new tab: the answers live in this page's memory and would be lost on navigation */}
-            <Link href="/about" target="_blank" rel="noopener" className="whitespace-nowrap text-primary hover:text-primary-dark">
-              วิธีใช้งาน ›
+            <Link href="/about" target="_blank" rel="noopener" className="font-semibold whitespace-nowrap text-primary underline-offset-4 hover:underline">
+              วิธีใช้งาน
             </Link>
             {code && (
-              <span title="แจ้งรหัสนี้กับผู้วิจัยเมื่อต้องการความช่วยเหลือ" className="text-muted">
-                เลขที่ <strong className="font-semibold tracking-wider text-ink tabular-nums">{code}</strong>
+              <span
+                title="แจ้งรหัสนี้กับผู้วิจัยเมื่อต้องการความช่วยเหลือ"
+                className="rounded-full bg-surface px-3.5 py-1.5 text-muted shadow-[var(--shadow-sticker)]"
+              >
+                เลขที่ <strong className="font-display font-semibold tracking-wider text-ink tabular-nums">{code}</strong>
               </span>
             )}
           </div>
         </div>
         {index >= 0 && (
-          <div className="flex flex-col gap-3">
-            <div className="h-[3px] overflow-hidden rounded-full bg-line" aria-hidden>
-              <div
-                className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
-                style={{ width: `${((index + 1) / STEPS.length) * 100}%` }}
-              />
-            </div>
-            <ol className="flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="ขั้นตอน">
-              {STEPS.map((s, i) => (
+          <ol className="flex flex-wrap gap-2 text-sm" aria-label="ขั้นตอน">
+            {STEPS.map((s, i) => {
+              const look =
+                i < index
+                  ? "border-4 border-white bg-mint text-ink shadow-[var(--shadow-sticker)]"
+                  : i === index
+                    ? "border-4 border-white bg-ink text-white shadow-[var(--shadow-sticker)]"
+                    : "border-2 border-dashed border-field/70 text-muted";
+              return (
                 <li
                   key={s.key}
                   aria-current={i === index ? "step" : undefined}
-                  className={i === index ? "font-semibold text-ink" : "text-muted"}
+                  className={`font-display inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium transition-colors duration-300 ${look} ${i === index ? "slap" : ""}`}
                 >
-                  {i < index ? <CheckIcon label="เสร็จแล้ว" className="mr-1" /> : <span className="tabular-nums">{i + 1} </span>}
+                  {i < index ? <CheckIcon label="เสร็จแล้ว" /> : <span className="tabular-nums">{i + 1}</span>}
                   {s.label}
                 </li>
-              ))}
-            </ol>
-          </div>
+              );
+            })}
+          </ol>
         )}
       </header>
       {children}

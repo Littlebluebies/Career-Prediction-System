@@ -33,7 +33,7 @@ Recommendations come from skills the student confirms, compared with what the jo
 - Stack is fixed: Next.js + React + Tailwind CSS v4, Express API, Python AI service, PostgreSQL. No new dependencies.
 - The flow, API calls, task timing, back-navigation rule, and print-to-PDF must keep working unchanged.
 - Thai is the interface language; skill names are mostly English (ESCO), with Thai categories and English ESCO descriptions as help.
-- Fonts: currently system fonts only (no download at build or run time). A self-hosted OFL font needs an ADR.
+- Fonts: Mitr (display) and Anuphan (reading) through next/font, downloaded at build time and served by the app itself (ADR 0017); system fonts are the fallback.
 - Copy rules: score means skill compatibility, never chance of being hired; a skill not found is "not yet found in the resume", never "missing"; the disclaimer that results are not a job guarantee stays visible.
 - Contact details stay in the browser for the printed resume and are never sent.
 
@@ -41,7 +41,7 @@ Recommendations come from skills the student confirms, compared with what the jo
 
 - Name: "ระบบแนะนำอาชีพและวิเคราะห์ช่องว่างทักษะ" (full name, no short name).
 - Personality (stated by the owner): confidence, progress, perseverance. Using it should feel good for the student and like a step in developing themselves; it must not feel boring.
-- Owner likes Apple-style minimalism.
+- Owner likes Apple-style minimalism, and wants it modern, creative and never dull or corporate; chose the Sticker Sheet world with a collectible-card reveal (Dec 2026).
 - University / faculty identity (RMUTT logo, faculty colours): undecided; the owner wants to see one direction with it and one without. Faculty name appears as a footer line today.
 
 ## Evidence on Hand

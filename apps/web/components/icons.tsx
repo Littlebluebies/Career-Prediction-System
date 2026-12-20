@@ -1,13 +1,13 @@
-// The record's mark set: one stroke weight, drawn on a 20-unit grid, sized by font size.
+// The sheet's mark set: one stroke weight, drawn on a 20-unit grid, sized by font size.
 // Server- and client-safe (no hooks). Decorative unless given a label.
 
 type Props = { className?: string; label?: string };
 
-function Svg({ className = "", label, children }: Props & { children: React.ReactNode }) {
+function Svg({ className = "", label, children, fill = "none" }: Props & { children: React.ReactNode; fill?: string }) {
   return (
     <svg
       viewBox="0 0 20 20"
-      fill="none"
+      fill={fill}
       stroke="currentColor"
       strokeWidth="1.8"
       strokeLinecap="round"
@@ -28,10 +28,16 @@ export const CheckIcon = (p: Props) => (
   </Svg>
 );
 
-/** A skill not yet found in the resume: an open ring, never a cross. */
-export const OpenIcon = (p: Props) => (
+/** An empty slot's mark: a plus, never a cross. */
+export const PlusIcon = (p: Props) => (
   <Svg {...p}>
-    <circle cx="10" cy="10" r="5.5" />
+    <path d="M10 4.5v11M4.5 10h11" />
+  </Svg>
+);
+
+export const CloseIcon = (p: Props) => (
+  <Svg {...p}>
+    <path d="M6 6l8 8M14 6l-8 8" />
   </Svg>
 );
 
@@ -54,29 +60,23 @@ export const ChevronIcon = (p: Props) => (
   </Svg>
 );
 
-/**
- * The record's seal: issued on the rank-1 family. `draw` plays the ring once (static under
- * reduced motion). The rank word sits beside it as real text (14px floor), not inside.
- */
-export function Seal({ rank = 1, draw = true, className = "" }: { rank?: number; draw?: boolean; className?: string }) {
+export const ArrowIcon = (p: Props) => (
+  <Svg {...p}>
+    <path d="M4 10h12M11 5l5 5-5 5" />
+  </Svg>
+);
+
+const STAR = "M10 2.8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z";
+
+/** Evidence stars: `level` of three filled (ADR 0016). Always paired with "ระดับ N" text. */
+export function Stars({ level, className = "" }: { level: number; className?: string }) {
   return (
-    <svg viewBox="0 0 112 112" className={`shrink-0 text-primary ${className}`} aria-hidden>
-      <circle cx="56" cy="56" r="50" fill="none" stroke="currentColor" strokeOpacity="0.16" strokeWidth="2" />
-      <circle
-        className={draw ? "seal-ring" : undefined}
-        cx="56"
-        cy="56"
-        r="48"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        transform="rotate(-90 56 56)"
-      />
-      <circle cx="56" cy="56" r="40" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 4" />
-      <text x="56" y="70" textAnchor="middle" fill="currentColor" fontSize="40" fontWeight="700">
-        {rank}
-      </text>
-    </svg>
+    <span className={`inline-flex gap-px ${className}`} aria-hidden>
+      {[1, 2, 3].map((n) => (
+        <Svg key={n} fill={n <= level ? "currentColor" : "none"} className={n <= level ? "" : "opacity-40"}>
+          <path d={STAR} />
+        </Svg>
+      ))}
+    </span>
   );
 }
