@@ -82,6 +82,27 @@ class RealDictionary(unittest.TestCase):
                               "edit digital moving images", "teamwork principles"}, proposed)
         self.assertEqual(baseline, {"Figma"})
 
+    def test_game_wording(self):
+        """Names game postings use: short software names, engine versions, craft terms (ADR 0015)."""
+        cases = {
+            "In depth knowledge of Maya. Experience in UE5 advantageous.": {"Autodesk Maya", "Unreal Engine"},
+            "Unreal 5 / UE4, Unity 6 and Unity 3D": {"Unreal Engine", "Unity (digital game creation systems)"},
+            "MotionBuilder, Houdini, Krita, Spine 2D": {"Autodesk MotionBuilder", "Houdini", "Krita", "Spine (2D animation)"},
+            "character rigging, texturing, VFX, shaders": {"rig 3D characters", "3D texturing", "visual effects", "shader programming"},
+            "level design, game balancing, economy design": {"level design", "game balancing"},
+            "playtesting, test cases, bug reports in Jira": {"game testing", "execute software tests", "report test findings", "Jira"},
+            "ออกแบบเกม พัฒนาเกม ทดสอบเกม": {"game design", "game development", "game testing"},
+        }
+        for text, expected in cases.items():
+            self.assertLessEqual(expected, self.ex["PROPOSED"].find(text), text)
+
+    def test_game_words_do_not_hit_other_fields(self):
+        text = "Print the book spine. Drilling rigs. Unity of the team. Line shaded in blueprint colour."
+        found = self.ex["PROPOSED"].find(text)
+        self.assertFalse(found & {"Spine (2D animation)", "rig 3D characters", "shader programming"}, found)
+        # normalize() drops Thai tone marks, so "ด่าน" (level) and "ด้าน" (field) look the same
+        self.assertNotIn("level design", self.ex["PROPOSED"].find("มี creative ออกแบบด้าน VDO, Artwork"))
+
 
 if __name__ == "__main__":
     unittest.main()

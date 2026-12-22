@@ -5,10 +5,12 @@ skill_name,alias
 3D modelling,3D rendering
 3D modelling,3D representation
 3D modelling,three-dimensional modelling
+3D modelling,ปั้นโมเดล
 3D modelling,โมเดล 3 มิติ
 3D printing process,3D Printing
 3D texturing,3D Surface Texturing Techniques
 3D texturing,3D texturing process
+3D texturing,texturing
 ABAP,ABAP Programming Techniques
 ABAP,ABAP software development
 ABAP,ABAP software techniques
@@ -386,6 +388,7 @@ application usability,software usability
 apply 3D imaging techniques,apply curve modelling
 apply 3D imaging techniques,apply digital scuplting
 apply 3D imaging techniques,create 3D vector graphics
+apply 3D imaging techniques,digital sculpting
 apply 3D imaging techniques,edit point clouds
 apply 3D imaging techniques,implement 3D imaging techniques
 apply colour grading,apply color grading
@@ -645,6 +648,9 @@ augmented reality,augmented reality techniques
 Autodesk 3ds Max,3D Studio Max
 Autodesk 3ds Max,3ds Max
 Autodesk 3ds Max,Autodesk 3D Studio Max
+Autodesk Maya,Maya
+Autodesk MotionBuilder,Motion Builder
+Autodesk MotionBuilder,MotionBuilder
 behavioural science,behavioral research
 behavioural science,psychology of behavior
 behavioural science,study of human behavior
@@ -952,6 +958,7 @@ comply with legal regulations,complying with legal regulations
 comply with legal regulations,legal regulation compliance
 compose description for web elements,create content for web elements
 compose description for web elements,write description for web elements
+compose digital game story,narrative design
 compose digital game story,write digital game story
 comprehend financial business terminology,comprehend business finance terminology
 comprehend financial business terminology,comprehending business finance terminology
@@ -1020,6 +1027,8 @@ computer programming,Turing
 computer programming,Visual Basic .NET
 computer programming,X10
 computer programming,Z shell
+concept art,concept artist
+concept art,คอนเซปต์อาร์ต
 conduct content quality assurance,implement content quality control
 conduct content quality assurance,perform quantent quality assessment
 conduct costume research,conduct costumes research
@@ -1250,6 +1259,7 @@ create 3D environments,build 3D environments
 create 3D environments,design 3D environments
 create 3D environments,develop 3D environments
 create 3D environments,develop 3D representation
+create 3D environments,environment art
 create 3D environments,generate 3D environments
 create 3D texture map,build 3D texture map
 create 3D texture map,construct 3D texture map
@@ -1257,6 +1267,8 @@ create 3D texture map,design 3D texture map
 create 3D texture map,develop 3D texture map
 create 3D texture map,generate 3D texture map
 create 3D texture map,produce 3D texture map
+create 3D texture map,UV mapping
+create 3D texture map,UV unwrapping
 create a product's virtual model,conceive product's virtual model
 create a product's virtual model,create a virtual model of the product
 create a product's virtual model,create products' virtual models
@@ -1298,6 +1310,7 @@ create digital files,create digital file
 create digital files,creating digital files
 create digital files,generate digital files
 create digital files,make digital files
+create digital game characters,character design
 create digital game characters,compose digital game characters
 create digital game characters,write digital game characters
 create digital images,come up with digital images
@@ -1461,6 +1474,7 @@ deal with pressure from unexpected circumstances,respond positively to unexpecte
 deal with pressure from unexpected circumstances,respond positively to unexpected contingencies
 deal with pressure from unexpected circumstances,respond positively to unexpected events
 debug software,analyse testing results for incorrect software output
+debug software,debugging
 debug software,fix computer code for software
 debug software,locate defects causing unexpected software output
 debug software,repair computer code for software
@@ -1625,6 +1639,7 @@ develop an artistic framework,developing artistic framework
 develop an artistic framework,generate artistic framework
 develop an artistic framework,produce artistic framework
 develop animations,animation
+develop animations,animations
 develop animations,design animations
 develop animations,design graphics and animation
 develop animations,develop an animation
@@ -1747,6 +1762,7 @@ DevOps,DevOps based software development
 DevOps,DevOps development
 DevOps,DevOps methodology
 digital arts,born-digital artworks
+digital arts,digital painting
 digital arts,digital photography
 digital arts,pixel art
 digital communication and collaboration,digital communications
@@ -2160,7 +2176,10 @@ execute marketing plan,execute a marketing plan
 execute marketing plan,executing a marketing plan
 execute marketing plan,marketing plan execution
 execute marketing plan,undertake marketing plan
+execute software tests,software testing
 execute software tests,test application
+execute software tests,test cases
+execute software tests,test plans
 execute software tests,test programs
 Express.js,ExpressJS
 familiarise with personal directing styles,adapt to director's style
@@ -2300,6 +2319,20 @@ Frostbite (digital game creation systems),Frostbite
 Frostbite (digital game creation systems),Frostbite 1.5
 Frostbite (digital game creation systems),Frostbite 2
 Frostbite (digital game creation systems),Frostbite 3
+game balancing,economy design
+game balancing,game balance
+game balancing,game economy
+game design,game designs
+game design,gameplay design
+game design,ออกแบบเกม
+game development,game dev
+game development,gameplay programming
+game development,games development
+game development,พัฒนาเกม
+game testing,game QA
+game testing,playtesting
+game testing,playtests
+game testing,ทดสอบเกม
 Gamemaker Studio,Gamemaker engine
 GameSalad,GameSalad interface
 GameSalad,GameSalad platform
@@ -2884,6 +2917,8 @@ legal requirements of ICT products,legal requirements for the design of ICT prod
 legal requirements of ICT products,legal requirements for the development and use of ICT products
 legal requirements of ICT products,legal requirements for the development of ICT products
 LESS,LESS language
+level design,level designs
+level design,ออกแบบด่านเกม
 levels of software testing,software integration testing
 liaise with advertising agencies,collaborate with advertising agencies
 liaise with advertising agencies,cooperate with advertising agencies
@@ -3566,6 +3601,7 @@ monitor stock level,supervise stock level
 monitor stock level,view stock level
 monitor stock level,watch stock level
 motion capture,Mo-cap
+motion capture,mocap
 motion capture,motion capturing
 motion graphics,motion graphic
 motion graphics,โมชันกราฟิก
@@ -3943,6 +3979,7 @@ participate in artistic mediation activities,participating in artistic mediation
 participate in artistic mediation activities,take part in artistic mediation activities
 particle animation,particle animation software
 particle animation,particle based animation
+particle animation,particle effects
 particle animation,particle simulation software
 particle animation,particles movement simulation
 Pascal (computer programming),Pascal
@@ -4717,6 +4754,8 @@ report live online,broadcast online
 report live online,give a live account online
 report live online,report live
 report live online,report live on streaming
+report test findings,bug reporting
+report test findings,bug reports
 report test findings,describe test findings: record test findings
 report test findings,note test findings
 report test findings,report a test finding
@@ -4778,6 +4817,8 @@ rhetoric,debate
 rhetoric,oration
 rig 3D characters,develop 3D character rigs
 rig 3D characters,rig 3D character skeletons
+rig 3D characters,rigger
+rig 3D characters,rigging
 Ruby (computer programming),Ruby
 run a projection,operate a projector and it's sources
 run a projection,operate projection equipment
@@ -4995,6 +5036,10 @@ sew signatures,fasten signatures
 sew signatures,sew signature
 sew signatures,sewing signatures
 sew signatures,stich signatures
+shader programming,GLSL
+shader programming,HLSL
+shader programming,shader
+shader programming,shaders
 share through digital technologies,act as intermediary in digital technology
 share through digital technologies,share data through appropriate digital technologies
 share through digital technologies,share digital content through appropriate digital technologies
@@ -5045,6 +5090,9 @@ specialise in conservation-restoration of specific types of objects,specialize i
 specify digital game scenes,create digital game locations
 spelling,orthography
 spelling,spellings
+Spine (2D animation),Esoteric Spine
+Spine (2D animation),Spine 2D
+Spine (2D animation),Spine2D
 Spiral development,Spiral development methodology
 stack goods,carry out cargo piling activities
 stack goods,carry out freight packing activities
@@ -5162,6 +5210,7 @@ style sheet languages,Document Style Semantics and Specification Language
 style sheet languages,Extensible Stylesheet Language
 style sheet languages,Formatted Output Specification Instance
 style sheet languages,SMIL Timesheets
+Substance Designer,Substance 3D Designer
 Substance Painter,Substance 3D Painter
 supervise brand management,brand management supervision
 supervise brand management,manage brand management
@@ -5343,7 +5392,9 @@ tools for software configuration management,NixOS
 tools for software configuration management,NOC
 tools for software configuration management,OCS Inventory NG with GLPI
 tools for software configuration management,Open pc server integration
+tools for software configuration management,Perforce
 tools for software configuration management,PIKT
+tools for software configuration management,Plastic SCM
 tools for software configuration management,Quattor
 tools for software configuration management,Radmind
 tools for software configuration management,revision control
@@ -5354,6 +5405,7 @@ tools for software configuration management,software tools for version control
 tools for software configuration management,source control
 tools for software configuration management,Synctool
 tools for software configuration management,tools for software version control
+tools for software configuration management,version control
 track changes in text editing,highlight changes in text editing
 track changes in text editing,keep track of changes in text editing
 track changes in text editing,track changes when editing text
@@ -5494,9 +5546,19 @@ understand artistic concepts,understand an artist's concept
 understand artistic concepts,understand concepts of art
 understand artistic concepts,use artistic concepts
 Unity (digital game creation systems),Unity
+Unity (digital game creation systems),Unity 3D
 Unity (digital game creation systems),Unity 4
 Unity (digital game creation systems),Unity 5
+Unity (digital game creation systems),Unity 6
+Unity (digital game creation systems),Unity Engine
 Unity (digital game creation systems),Unity3D
+Unreal Engine,UE
+Unreal Engine,UE4
+Unreal Engine,UE5
+Unreal Engine,Unreal
+Unreal Engine,Unreal 5
+Unreal Engine,Unreal Engine 4
+Unreal Engine,Unreal Engine 5
 Unreal Engine,Unreal Engine software
 update budget,check budget is updated
 update budget,ensure budget is up to date
@@ -5669,6 +5731,8 @@ use microsoft office,utilise microsoft office
 use microsoft office,utilise microsoft office applications
 use microsoft office,utilise microsoft office programmes
 use microsoft office,utilise microsoft office software
+use object-oriented programming,object-oriented programming
+use object-oriented programming,OOP
 use object-oriented programming,utilise object-oriented programming
 use online tools to collaborate,AccuConference
 use online tools to collaborate,Asana
@@ -5925,6 +5989,9 @@ Visual Basic,VB
 Visual Basic,VB.NET
 Visual Basic,Visual Studio
 Visual Basic,Visual Studio .NET
+visual effects,VFX
+visual effects,visual effect
+visual effects,วิชวลเอฟเฟกต์
 visual presentation techniques,information visualisation
 visual presentation techniques,information visualization
 visual presentation techniques,Infovis

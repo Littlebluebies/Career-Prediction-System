@@ -80,3 +80,70 @@ TailwindCSS,Tailwind CSS,Common spelling
 Postgres,PostgreSQL,Short name
 GitHub,tools for software configuration management,Git hosting service; ESCO lists git under this skill
 GitLab,tools for software configuration management,Git hosting service; ESCO lists git under this skill
+Maya,Autodesk Maya,Short software name used in game postings
+Unreal,Unreal Engine,Short software name
+Unreal 5,Unreal Engine,Version name
+Unreal Engine 4,Unreal Engine,Version name
+Unreal Engine 5,Unreal Engine,Version name
+UE,Unreal Engine,Common abbreviation
+UE4,Unreal Engine,Common abbreviation
+UE5,Unreal Engine,Common abbreviation
+Unity 3D,Unity (digital game creation systems),Common spelling
+Unity 6,Unity (digital game creation systems),Version name
+Unity Engine,Unity (digital game creation systems),Common wording
+MotionBuilder,Autodesk MotionBuilder,Short software name
+Motion Builder,Autodesk MotionBuilder,Common spelling
+Spine 2D,Spine (2D animation),Common wording; bare 'Spine' is left out because print postings use it for book spines
+Spine2D,Spine (2D animation),Common spelling
+Esoteric Spine,Spine (2D animation),Full product name
+Substance 3D Designer,Substance Designer,Current product name
+mocap,motion capture,Common abbreviation
+animations,develop animations,Plural form
+rigging,rig 3D characters,Common game and animation wording
+rigger,rig 3D characters,Job wording
+texturing,3D texturing,Common posting wording
+UV mapping,create 3D texture map,Common posting wording
+UV unwrapping,create 3D texture map,Common posting wording
+character design,create digital game characters,Common posting wording
+environment art,create 3D environments,Common posting wording
+digital sculpting,apply 3D imaging techniques,ESCO lists this under a misspelled alias
+digital painting,digital arts,Common posting wording
+ปั้นโมเดล,3D modelling,Thai wording
+VFX,visual effects,Common abbreviation
+visual effect,visual effects,Singular form
+วิชวลเอฟเฟกต์,visual effects,Thai wording
+particle effects,particle animation,Common posting wording
+game designs,game design,Plural form
+ออกแบบเกม,game design,Thai wording
+gameplay design,game design,Common posting wording
+ออกแบบด่านเกม,level design,Thai wording; without เกม it also matches ออกแบบด้าน (tone marks are dropped)
+level designs,level design,Plural form
+game balance,game balancing,Common posting wording
+economy design,game balancing,Game designer posting wording
+game economy,game balancing,Game designer posting wording
+narrative design,compose digital game story,Common posting wording
+playtesting,game testing,Common posting wording
+playtests,game testing,Common posting wording
+game QA,game testing,Common posting wording
+ทดสอบเกม,game testing,Thai wording
+test cases,execute software tests,Common QA wording
+test plans,execute software tests,Common QA wording
+software testing,execute software tests,Common QA wording
+bug reports,report test findings,Common QA wording
+bug reporting,report test findings,Common QA wording
+พัฒนาเกม,game development,Thai wording
+games development,game development,Common posting wording
+game dev,game development,Common abbreviation
+gameplay programming,game development,Common posting wording
+debugging,debug software,Common posting wording
+object-oriented programming,use object-oriented programming,Noun form
+OOP,use object-oriented programming,Common abbreviation
+Perforce,tools for software configuration management,Version control software used by game studios
+Plastic SCM,tools for software configuration management,Version control software for Unity projects
+version control,tools for software configuration management,Common posting wording
+shaders,shader programming,Common posting wording
+shader,shader programming,Common posting wording
+HLSL,shader programming,Shader language
+GLSL,shader programming,Shader language
+concept artist,concept art,Job wording
+คอนเซปต์อาร์ต,concept art,Thai wording
