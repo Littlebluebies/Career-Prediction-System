@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # scripts/dataset/
 
 import clean  # noqa: E402
-from check_raw import TEMPLATE, check  # noqa: E402
+from check_raw import TEMPLATE, check, url_key  # noqa: E402
 
 with TEMPLATE.open(encoding="utf-8", newline="") as _f:
     COLUMNS = next(csv.reader(_f))
@@ -161,6 +161,21 @@ class RefGapTest(RawFileCase):
         path = self.write([posting("JP-0001")])
         result = check(path, unused_refs={"JP-0001": "number skipped"})
         self.assertTrue(any("listed in jobs/unused_refs.csv" in w for w in result.warnings))
+
+
+class UrlKey(unittest.TestCase):
+    """Same cases as jobs/collect.test.mjs: company sites, Facebook and tracking parameters."""
+
+    def test_same_job_same_key(self):
+        for a, b in (("https://th.jobsdb.com/th/job/9?ref=x", "https://th.jobsdb.com/company/job/9"),
+                     ("https://www.studio.com/jobs/1/?utm_source=fb&fbclid=2", "http://studio.com/jobs/1"),
+                     ("https://www.facebook.com/groups/11/posts/222/?x=1", "https://m.facebook.com/groups/11/permalink/222/")):
+            self.assertEqual(url_key(a), url_key(b), a)
+
+    def test_different_job_different_key(self):
+        for a, b in (("https://s.com/jobs/#LEAD", "https://s.com/jobs/#ARTIST"),
+                     ("https://s.com/careers/?vacancy=a-1", "https://s.com/careers/?vacancy=b-2")):
+            self.assertNotEqual(url_key(a), url_key(b), a)
 
 
 if __name__ == "__main__":

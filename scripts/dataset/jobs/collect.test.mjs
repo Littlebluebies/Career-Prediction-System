@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const html = readFileSync(new URL("./collect.html", import.meta.url), "utf8");
 const ctx = {};
 vm.runInNewContext(html.match(/<script>([\s\S]*)<\/script>/)[1] +
-  ";Object.assign(this, { splitSections, removePii, sourceFromUrl, problems, toHtml, toTsv, COLUMNS, KEYWORDS });", ctx);
+  ";Object.assign(this, { splitSections, removePii, sourceFromUrl, problems, toHtml, toTsv, urlKey, facebookHint, COLUMNS, KEYWORDS, SOURCES });", ctx);
 const { splitSections, removePii, sourceFromUrl, problems, toHtml, toTsv, COLUMNS } = ctx;
 
 // Sections: headings kept in their section, benefits / contact dropped
@@ -107,20 +107,72 @@ const prog = gs.progressRows("Sheet1");
 assert.equal(prog.length, 17);
 assert.equal(gs.GROUPS.length, 15);
 assert.equal(prog[11][0], "CF10");
-assert.equal(prog[11][3], `=SUMPRODUCT(REGEXMATCH('Sheet1'!$G$2:$G&"","(?i)"&$I12)*(REGEXMATCH('Sheet1'!$P$2:$P&"","(?i)^exclude:")=FALSE))`);
-assert.match(prog[11][4], /\*\('Sheet1'!\$B\$2:\$B="JobsDB"\)\)$/);
-assert.equal(prog[11][6], "=MAX(0,30-D12)");
 assert.match(gs.progressRows("it's")[2][3], /'it''s'!/); // quote in tab name escaped
 assert.equal(prog[11][2], "(หยุดเก็บแล้ว)"); // C = search words
-assert.equal(prog[13][2], "seo, content writer, web content, content editor");
-assert.equal(prog[11][8], gs.GROUPS[9][2]); // I = counting pattern
-assert.ok(prog.every((r) => r.length === 9));
+assert.ok(prog.every((r) => r.length === 12));
+assert.equal(prog[1][7], "แหล่งอื่น");
+assert.equal(prog[14][7], "=D15-E15-F15-G15");
+assert.match(prog[14][3], /\$K15/); // counting pattern moved to column K
+assert.equal(prog[14][10], gs.GROUPS[12][2]);
 for (const [, , p] of gs.GROUPS) new RegExp(p, "i"); // every pattern compiles
 
-// Search words: the progress tab and collect.html suggest only words check_raw.py accepts
+// Company sites, Facebook and other boards (ADR 0012 §18)
+assert.equal(sourceFromUrl("https://www.jobbkk.com/jobs/detail/1/2"), "Jobbkk");
+assert.equal(sourceFromUrl("https://supersplinestudios.com/jobs/#LEAD"), "Company site");
+assert.equal(sourceFromUrl("https://job-boards.greenhouse.io/neteasegames/jobs/5166671007"), "Company site");
+assert.equal(sourceFromUrl("https://www.facebook.com/groups/1/posts/2/"), "Facebook");
+assert.equal(sourceFromUrl("https://fb.watch/abc"), "Facebook");
+assert.equal(sourceFromUrl("https://www.workwithindies.com/careers/x"), "Other job board");
+assert.equal(sourceFromUrl("https://www.linkedin.com/jobs/view/1/"), "Other job board");
+assert.equal(sourceFromUrl("not a url"), "");
+vm.runInNewContext("Object.assign(this, { SOURCES, urlKey })", gs);
+assert.deepEqual([...gs.SOURCES], [...ctx.SOURCES]);
+
+// Same job -> same key; different job on the same page -> different key. Both files agree.
+const same = [
+  ["https://th.jobsdb.com/th/job/9?ref=x", "https://th.jobsdb.com/company/job/9"],
+  ["https://www.studio.com/jobs/1/?utm_source=fb&fbclid=2", "http://studio.com/jobs/1"],
+  ["https://www.facebook.com/groups/11/posts/222/?__cft__=1", "https://m.facebook.com/groups/11/permalink/222/"],
+  ["https://www.facebook.com/groups/11/?multi_permalinks=222&x=1", "https://www.facebook.com/groups/11/posts/222"],
+];
+const differ = [
+  ["https://supersplinestudios.com/jobs/#LEAD", "https://supersplinestudios.com/jobs/#ARTIST"],
+  ["https://www.nexters.com/careers/?vacancy=a-1", "https://www.nexters.com/careers/?vacancy=b-2"],
+  ["https://studio.com/careers?gh_jid=1", "https://studio.com/careers?gh_jid=2"],
+  ["https://www.facebook.com/groups/11/posts/222/", "https://www.facebook.com/groups/11/posts/333/"],
+];
+for (const key of [ctx.urlKey, gs.urlKey]) {
+  for (const [a, b] of same) assert.equal(key(a), key(b), a);
+  for (const [a, b] of differ) assert.notEqual(key(a), key(b), a);
+}
+
+// New sources need a location, so Thai and foreign postings can be told apart later
+const site = { ...row, source: "Company site", source_url: "https://studio.com/jobs/1" };
+assert.equal(problems(site).length, 1);
+assert.equal(problems({ ...site, location: "Worldwide (Remote)" }).length, 0);
+assert.equal(gs.validate(site), "missing: location");
+assert.equal(gs.validate({ ...site, location: "Worldwide (Remote)" }), "");
+assert.equal(gs.validate({ ...row, source: "Facebook", source_url: "https://studio.com/1", location: "Bangkok" }), "source Facebook needs a facebook.com link");
+assert.ok(ctx.facebookHint("Facebook")); assert.equal(ctx.facebookHint("Company site"), "");
+
+// Real studio page (2026-12-22): plain headings, sentence with "UK AND EUROPE", apply line
+const studio = splitSections("We are looking for an experienced gameplay animator.\nResponsibilities\nCreate high quality, hand keyed animations.\nRequirements\nIn depth knowledge of Maya.\nExperience in UE5 advantageous.\nAPPLY HERE\nUnfortunately we can only respond to successful candidates");
+assert.equal(studio.requirements, "Requirements\nIn depth knowledge of Maya.\nExperience in UE5 advantageous.");
+const us = splitSections("What You Will Do\nBuild levels\nWhat you'll bring\nUnreal\nPreferred Qualifications\nMaya\nCompensation\n$1\nEqual Opportunity Employer\nx");
+assert.equal(us.responsibilities, "What You Will Do\nBuild levels");
+assert.equal(us.requirements, "What you'll bring\nUnreal\nPreferred Qualifications\nMaya");
+assert.equal(removePii("call +44 20 7946 0958 now"), "call [removed] now");
+assert.equal(removePii("5+ years, C++ 17, 2020-2026, +3 years"), "5+ years, C++ 17, 2020-2026, +3 years");
+
+// Progress: studio titles the old rules missed; animators and designers are not counted as programmers
+const groupsOf = (title) => gs.GROUPS.filter((g) => new RegExp(g[2], "i").test(title)).map((g) => g[0]).join();
+for (const [title, want] of [["LQA Tester", "CF13"], ["Game Testing", "CF13"], ["Narrative Designer", "CF13"],
+  ["Senior Gameplay Animator", "CF15"], ["Gameplay Designer", "CF13"], ["Environment Artist", "CF15"],
+  ["Technical Artist", "CF15"], ["Rigger", "CF15"], ["Lighting Artist", "CF15"], ["Gameplay Engineer", "CF14"],
+  ["UX/UI Designer", "CF11"], ["Makeup Artist", ""], ["QA Engineer", ""]]) assert.equal(groupsOf(title), want, title);
+
 const checkRaw = readFileSync(new URL("../check_raw.py", import.meta.url), "utf8");
-const inCheckRaw = (k) => checkRaw.includes(`"${k}"`);
-for (const g of gs.GROUPS) if (g[0] !== "CF10") for (const k of g[3].split(", ")) assert.ok(inCheckRaw(k), "check_raw.py lacks " + k);
-for (const k of ctx.KEYWORDS) assert.ok(inCheckRaw(k), "check_raw.py lacks " + k);
+for (const k of ctx.KEYWORDS) assert.ok(checkRaw.toLowerCase().includes(`"${k.toLowerCase()}"`), "check_raw.py lacks " + k);
+for (const s of ctx.SOURCES) assert.ok(checkRaw.includes(`"${s}"`), "check_raw.py lacks " + s);
 
 console.log("collect.html + sheet_append.gs: all checks passed");

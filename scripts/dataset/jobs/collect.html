@@ -29,14 +29,14 @@
 
 <div class="row">
   <div><label for="source_url">source_url *</label><input id="source_url"></div>
-  <div><label for="source">source *</label><select id="source"><option></option><option>JobsDB</option><option>JobThai</option></select></div>
+  <div><label for="source">source *</label><select id="source"><option></option></select></div>
   <div><label for="search_keyword">search_keyword * (จำค่าเดิม)</label><input id="search_keyword" list="keywords"></div>
   <div><label for="date_collected">date_collected *</label><input id="date_collected"></div>
 </div>
 <div class="row">
   <div><label for="job_title">job_title *</label><input id="job_title"></div>
   <div><label for="company">company * (ซ่อนชื่อ = Confidential)</label><input id="company"></div>
-  <div><label for="location">location</label><input id="location"></div>
+  <div><label for="location">location (เว็บบริษัท / Facebook ต้องใส่)</label><input id="location" placeholder="Bangkok, Worldwide (Remote), Europe (Remote)"></div>
   <div><label for="date_posted">date_posted (YYYY-MM-DD)</label><input id="date_posted"></div>
 </div>
 <div class="row">
@@ -76,14 +76,17 @@ const COLUMNS = ["source", "source_url", "search_keyword", "date_collected", "da
   "company", "location", "employment_type", "experience", "education",
   "responsibilities", "requirements", "description", "notes"];
 const REQUIRED = ["source", "source_url", "search_keyword", "date_collected", "job_title", "company"];
+const SOURCES = ["JobsDB", "JobThai", "Jobbkk", "Company site", "Facebook", "Other job board"];
+const THAI_BOARDS = SOURCES.slice(0, 3);
 const TEXT = ["responsibilities", "requirements", "description", "job_title", "company", "notes"];
 
 // Suggestions only (COLLECTION_GUIDE.md §2). check_raw.py SEARCH_KEYWORDS is the list that is enforced.
-const KEYWORDS = ["ux ui designer", "ui designer", "ux designer", "web designer", "videographer", "ช่างภาพวิดีโอ", "video producer", "ผู้กำกับ", "cameraman", "video editor", "ตัดต่อวิดีโอ", "motion graphic", "vfx", "sound engineer", "audio engineer", "ช่างเสียง", "broadcast engineer", "copywriter", "ก๊อปปี้ไรเตอร์", "creative director", "art director", "account executive", "digital marketing", "content creator", "social media", "การตลาดออนไลน์", "public relations", "corporate communication", "สื่อสารองค์กร", "ประชาสัมพันธ์", "graphic designer", "กราฟิก", "กราฟฟิก", "packaging designer", "ออกแบบบรรจุภัณฑ์", "prepress", "print production", "งานพิมพ์", "seo", "content writer", "web content", "content editor", "game designer", "game tester", "game qa", "ทดสอบเกม", "game developer", "game programmer", "unity", "unreal", "3d artist", "2d artist", "concept artist", "animator", "แอนิเมชัน"];
+const KEYWORDS = ["facebook group", "remote games sheet", "company careers page", "videographer", "ช่างภาพวิดีโอ", "video producer", "ผู้กำกับ", "cameraman", "photographer", "ช่างภาพ", "video editor", "ตัดต่อวิดีโอ", "motion graphic", "vfx", "โสตทัศนูปกรณ์", "audio visual", "av technician", "sound technician", "ระบบเสียง", "เครื่องเสียง", "ห้องส่ง", "ถ่ายทอดสด", "ผู้ดำเนินรายการ", "สถานีโทรทัศน์", "สถานีวิทยุ", "นักพากย์", "ช่างเทคนิคเสียง", "ช่างควบคุมเสียง", "sound engineer", "audio engineer", "ช่างเสียง", "sound designer", "ผู้ประกาศข่าว", "พิธีกร", "ผู้ผลิตรายการ", "ช่างเทคนิคโทรทัศน์", "ช่างเทคนิคห้องส่ง", "broadcast engineer", "นักจัดรายการวิทยุ", "ดีเจ", "podcast", "copywriter", "ก๊อปปี้ไรเตอร์", "creative director", "art director", "account executive", "creative", "ครีเอทีฟ", "digital marketing", "content creator", "social media", "การตลาดออนไลน์", "pr", "pr marketing", "pr communication", "marketing communication", "สื่อสารการตลาด", "communications", "csr", "press release", "ผู้สื่อข่าว", "นิเทศศาสตร์", "นักประชาสัมพันธ์", "PR Executive", "PR Officer", "public relations", "เจ้าหน้าที่สื่อสารองค์กร", "corporate communication", "สื่อสารองค์กร", "communication officer", "internal communication", "corporate affairs", "media relations", "brand communication", "ประชาสัมพันธ์", "graphic designer", "กราฟิก", "กราฟฟิก", "packaging design", "packaging engineer", "product packaging", "structural designer", "ออกแบบกล่อง", "ออกแบบฉลาก", "ออกแบบสิ่งพิมพ์", "กล่องกระดาษ", "packaging designer", "ออกแบบบรรจุภัณฑ์", "ก่อนพิมพ์", "เตรียมไฟล์พิมพ์", "พริ้นติ้ง", "pre-press operator", "artwork designer", "พิสูจน์อักษร", "ช่างพิมพ์สกรีน", "หลังพิมพ์", "เข้าเล่ม", "เทคโนโลยีการพิมพ์", "prepress", "ช่างพิมพ์ออฟเซ็ท", "ช่างพิมพ์", "ช่างเพลท", "ฝ่ายผลิตสิ่งพิมพ์", "print production", "artwork", "อาร์ตเวิร์ค", "ตรวจปรู๊ฟ", "ควบคุมคุณภาพงานพิมพ์", "วางแผนการผลิตโรงพิมพ์", "ช่างไดคัท", "digital printing", "ช่างพิมพ์ดิจิทัล", "โรงพิมพ์", "งานพิมพ์", "ux ui designer", "ui designer", "ux designer", "web designer", "seo", "content writer", "web content", "content editor", "เกม", "game", "in-game", "game operation", "game project manager", "game producer", "game planner", "game master", "game localization", "level designer", "นักออกแบบเกม", "game designer", "game tester", "game qa", "ทดสอบเกม", "พัฒนาเกม", "นักพัฒนาเกม", "unity developer", "gameplay programmer", "game server", "game engineer", "vr developer", "ar vr", "interactive developer", "game developer", "game programmer", "unity", "unreal", "3d modeler", "3d animator", "2d animator", "3d designer", "ปั้นโมเดล", "illustrator", "นักวาดภาพประกอบ", "character designer", "storyboard", "game artist", "vfx artist", "3d artist", "2d artist", "concept artist", "animator", "แอนิเมชัน"];
 
 // Same personal-data patterns as check_raw.py PII_PATTERNS, widened to cover the whole value.
 const PII = [
   /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}/g,
+  /(?<![\w+])\+\d{1,3}[\s().-]*\d(?:[\s().-]?\d){6,12}(?!\d)/g, // phone with a country code
   /(?<!\d)(?:\+66|0)[\s-]?\d{1,2}[\s-]?\d{3}[\s-]?\d{3,4}(?!\d)/g,
   /\bline\s*(?:id)?\s*[:@]\s*@?[\w.-]*/gi,
 ];
@@ -96,10 +99,10 @@ function removePii(text) {
 const HEADINGS = [
   // "bonus" may sit anywhere: "คุณสมบัติที่จะได้รับการพิจารณาเป็นพิเศษ (Nice to have)"
   ["bonus", /^(bonus|preferred|plus|optional)|nice[\s-]*to[\s-]*have|พิจารณาเป็นพิเศษ/i],
-  ["responsibilities", /^(หน้าที่|ความรับผิดชอบ|ลักษณะงาน|รายละเอียดงาน|job\s*description|(key\s+)?responsibilit|duties|what\s+you.?ll\s+do|your\s+role|the\s+role)/i],
-  ["requirements", /^(คุณสมบัติ|qualification|requirement|required\s+skill|skills?\s*(and|&)?\s*(qualification|requirement)?s?\s*:?\s*$|what\s+we.?re\s+looking|who\s+you\s+are|must\s+have)|(required|requirements?|qualifications?|looking\s+for)\s*:?\s*$/i],
+  ["responsibilities", /^(หน้าที่|ความรับผิดชอบ|ลักษณะงาน|รายละเอียดงาน|job\s*description|(key\s+)?responsibilit|duties|what\s+you(.?ll|\s+will)\s+(do|be\s+doing)|your\s+(role|responsibilit|mission|tasks)|(about\s+)?the\s+role|about\s+the\s+(job|position)|role\s+overview)/i],
+  ["requirements", /^(คุณสมบัติ|qualification|requirement|required\s+skill|skills?\s*(and|&)?\s*(qualification|requirement)?s?\s*:?\s*$|what\s+we.?re\s+looking|we.?re\s+looking\s+for|what\s+you(.?ll|\s+will)?\s+(need|bring|have)|what\s+we\s+need|who\s+you\s+are|about\s+you|your\s+profile|minimum\s+qualif|must\s+have)|(required|requirements?|qualifications?|looking\s+for)\s*:?\s*$/i],
   // "benefit" may sit anywhere in the heading: "Culture & benefits:" (seen in Dataset 2026.02)
-  ["drop", /^(เงินเดือน|salary|วิธีการสมัคร|how\s+to\s+apply|ติดต่อ|contact|เกี่ยวกับ(เรา|บริษัท)|about\s+(us|the\s+company)|perks|what\s+we\s+offer|why\s+join|เอกสาร(ประกอบ)?(การ)?สมัคร|documents?\s+required)|สวัสดิการ|benefits?\s*:?\s*$/i],
+  ["drop", /^(เงินเดือน|salary|วิธีการสมัคร|how\s+to\s+apply|ติดต่อ|contact|เกี่ยวกับ(เรา|บริษัท)|about\s+(us|the\s+company)|perks|what\s+we\s+offer|why\s+join|compensation|pay\s+range|equal\s+opportunit|apply\s+(here|now)|เอกสาร(ประกอบ)?(การ)?สมัคร|documents?\s+required)|สวัสดิการ|benefits?\s*:?\s*$/i],
 ];
 // ponytail: heading match by keyword list; add words here when a posting splits wrongly
 function splitSections(raw) {
@@ -122,19 +125,49 @@ function splitSections(raw) {
   return { responsibilities: join(out.responsibilities), requirements: join(out.requirements), description: join(out.description) };
 }
 
+// Boards that repost other studios' jobs; any other http(s) address counts as the employer's own page
+// (including its applicant system: greenhouse, lever, ashby, workable). The dropdown can override it.
+const OTHER_BOARDS = /linkedin\.|workwithindies\.|indeed\.|glassdoor\.|hitmarker\.|grackle|jobtopgun\.|jobstreet\.|remotegamejobs\.|workingames\./i;
 function sourceFromUrl(url) {
   if (/jobsdb\./i.test(url)) return "JobsDB";
   if (/jobthai\./i.test(url)) return "JobThai";
-  return "";
+  if (/jobbkk\./i.test(url)) return "Jobbkk";
+  if (!/^https?:\/\/[^\/]+\.[^\/]+/i.test(url)) return "";
+  const host = url.split("/")[2];
+  if (/(^|\.)(facebook\.com|fb\.com|fb\.watch|fb\.me)$/i.test(host)) return "Facebook";
+  return OTHER_BOARDS.test(host) ? "Other job board" : "Company site";
+}
+function facebookHint(source) {
+  return source === "Facebook"
+    ? "โพสต์ Facebook: ถ้าในโพสต์มีลิงก์ไปหน้าประกาศของบริษัท ให้ใช้ลิงก์นั้นแทน\nลบชื่อผู้โพสต์และชื่อผู้ติดต่อออกจากข้อความเองก่อนบันทึก (ระบบลบให้เฉพาะอีเมล เบอร์โทร และ LINE)"
+    : "";
 }
 
-function urlKey(url) { // same as check_raw.py url_key
-  return url.split("?")[0].split("#")[0].replace(/\/+$/, "").toLowerCase();
+function urlKey(url) { // same in collect.html, sheet_append.gs and check_raw.py url_key
+  const raw = String(url).trim();
+  const bare = raw.split("?")[0].split("#")[0].replace(/\/+$/, "").toLowerCase();
+  // Same job, different address (/th/job/1, /company/job/1, ?ref=...) -> same key: site + job number.
+  const m = /(jobsdb|jobthai|jobbkk)\.com\/.*\/(\d+)$/.exec(bare);
+  if (m) return m[1] + ":" + m[2];
+  if (/(jobsdb|jobthai|jobbkk)\./.test(bare)) return bare;
+  const f = /facebook\.com/i.test(bare) &&
+    (/(?:posts|permalink|videos|reel)\/(?:[^\/?#]*\/)?(\d+|pfbid\w+)/i.exec(raw) || /(?:story_fbid|multi_permalinks|fbid)=(\d+|pfbid\w+)/i.exec(raw));
+  if (f) return "facebook:" + f[1].toLowerCase();
+  // Company sites may name the job only after ? or # (careers/?vacancy=7, jobs/#LEAD): keep both, drop tracking.
+  const cut = raw.indexOf("#");
+  const hash = cut < 0 || raw.startsWith("#:~:", cut) ? "" : raw.slice(cut);
+  const parts = (cut < 0 ? raw : raw.slice(0, cut)).split("?");
+  const query = parts.slice(1).join("?").split("&")
+    .filter((p) => p && !/^(utm_|fbclid|gclid|gh_src|lever-|trk|refid|trackingid|(ref|source|src)=)/i.test(p)).sort().join("&");
+  return (parts[0].replace(/^https?:\/\/(www\.)?/i, "").replace(/\/+$/, "") + (query && "?" + query) + hash).toLowerCase();
 }
 
 function problems(row) {
   const out = REQUIRED.filter((c) => !row[c]).map((c) => "ยังไม่ได้กรอก " + c);
   if (!row.requirements && !row.description) out.push("ต้องมี requirements หรือ description อย่างน้อยหนึ่งช่อง");
+  if (row.source && !THAI_BOARDS.includes(row.source) && !row.location)
+    out.push("แหล่งนี้ต้องใส่ location เช่น Bangkok หรือ Worldwide (Remote) เพื่อแยกงานในไทยกับต่างประเทศ");
+  if (row.source === "Facebook" && sourceFromUrl(row.source_url) !== "Facebook") out.push("source เป็น Facebook แต่ลิงก์ไม่ใช่ Facebook");
   if (row.source_url && !/^https?:\/\//i.test(row.source_url)) out.push("source_url ไม่ใช่ URL");
   for (const c of ["date_collected", "date_posted"])
     if (row[c] && !/^\d{4}-\d{2}-\d{2}$/.test(row[c])) out.push(c + " ต้องเป็น YYYY-MM-DD");
@@ -163,6 +196,7 @@ if (typeof document !== "undefined") {
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
                   set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   const say = (text, cls) => { $("msg").textContent = text; $("msg").className = cls; };
+  $("source").innerHTML += SOURCES.map((s) => "<option>" + s + "</option>").join("");
   $("keywords").innerHTML = KEYWORDS.map((k) => "<option>" + k + "</option>").join("");
   $("search_keyword").value = store.get("search_keyword") || "";
   $("date_collected").value = today();
@@ -170,6 +204,10 @@ if (typeof document !== "undefined") {
   $("source_url").addEventListener("input", () => {
     const s = sourceFromUrl($("source_url").value);
     if (s) $("source").value = s;
+    say(facebookHint(s), s === "Facebook" ? "warn" : "");
+  });
+  $("source").addEventListener("change", () => {
+    if (facebookHint($("source").value)) say(facebookHint($("source").value), "warn");
   });
   $("split").addEventListener("click", () => {
     const parts = splitSections($("raw").value);

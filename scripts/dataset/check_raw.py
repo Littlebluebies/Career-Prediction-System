@@ -32,7 +32,8 @@ DEFAULT_FILE = JOB_RAW / "job_postings.csv"
 # A gap in the numbering that is not listed here is reported as a warning.
 UNUSED_REFS = JOB_CONFIG / "unused_refs.csv"
 
-SOURCES = {"JobsDB", "JobThai"}
+SOURCES = {"JobsDB", "JobThai", "Jobbkk", "Company site", "Facebook", "Other job board"}  # same as collect.html
+THAI_BOARDS = {"JobsDB", "JobThai", "Jobbkk"}  # the others must state a location (Thai or foreign posting)
 SEARCH_KEYWORDS = {  # COLLECTION_GUIDE.md §2 (15 groups, ADR 0012 addendum 2026-11-30)
     # CF10 (collection stopped, kept to check the existing rows)
     "frontend developer", "front-end developer", "ui developer",
@@ -54,6 +55,26 @@ SEARCH_KEYWORDS = {  # COLLECTION_GUIDE.md §2 (15 groups, ADR 0012 addendum 202
     "game designer", "game tester", "game qa", "ทดสอบเกม",  # CF13
     "game developer", "game programmer", "unity", "unreal",  # CF14
     "3d artist", "2d artist", "concept artist", "animator", "แอนิเมชัน",  # CF15
+    # Words added for the scarce groups, and where a company / Facebook posting was found (2026-12-22)
+    "facebook group", "remote games sheet", "company careers page", "photographer", "ช่างภาพ",
+    "โสตทัศนูปกรณ์", "audio visual", "av technician", "sound technician", "ระบบเสียง", "เครื่องเสียง",
+    "ห้องส่ง", "ถ่ายทอดสด", "ผู้ดำเนินรายการ", "สถานีโทรทัศน์", "สถานีวิทยุ", "นักพากย์", "ช่างเทคนิคเสียง",
+    "ช่างควบคุมเสียง", "sound designer", "ผู้ประกาศข่าว", "พิธีกร", "ผู้ผลิตรายการ", "ช่างเทคนิคโทรทัศน์",
+    "ช่างเทคนิคห้องส่ง", "นักจัดรายการวิทยุ", "ดีเจ", "podcast", "creative", "ครีเอทีฟ", "pr",
+    "pr marketing", "pr communication", "marketing communication", "สื่อสารการตลาด", "communications",
+    "csr", "press release", "ผู้สื่อข่าว", "นิเทศศาสตร์", "นักประชาสัมพันธ์", "pr executive", "pr officer",
+    "เจ้าหน้าที่สื่อสารองค์กร", "communication officer", "internal communication", "corporate affairs",
+    "media relations", "brand communication", "packaging design", "packaging engineer", "product packaging",
+    "structural designer", "ออกแบบกล่อง", "ออกแบบฉลาก", "ออกแบบสิ่งพิมพ์", "กล่องกระดาษ", "ก่อนพิมพ์",
+    "เตรียมไฟล์พิมพ์", "พริ้นติ้ง", "pre-press operator", "artwork designer", "พิสูจน์อักษร",
+    "ช่างพิมพ์สกรีน", "หลังพิมพ์", "เข้าเล่ม", "เทคโนโลยีการพิมพ์", "ช่างพิมพ์ออฟเซ็ท", "ช่างพิมพ์",
+    "ช่างเพลท", "ฝ่ายผลิตสิ่งพิมพ์", "artwork", "อาร์ตเวิร์ค", "ตรวจปรู๊ฟ", "ควบคุมคุณภาพงานพิมพ์",
+    "วางแผนการผลิตโรงพิมพ์", "ช่างไดคัท", "digital printing", "ช่างพิมพ์ดิจิทัล", "โรงพิมพ์", "เกม", "game",
+    "in-game", "game operation", "game project manager", "game producer", "game planner", "game master",
+    "game localization", "level designer", "นักออกแบบเกม", "พัฒนาเกม", "นักพัฒนาเกม", "unity developer",
+    "gameplay programmer", "game server", "game engineer", "vr developer", "ar vr", "interactive developer",
+    "3d modeler", "3d animator", "2d animator", "3d designer", "ปั้นโมเดล", "illustrator",
+    "นักวาดภาพประกอบ", "character designer", "storyboard", "game artist", "vfx artist",
 }
 REQUIRED = ["posting_ref", "source", "source_url", "search_keyword", "date_collected", "job_title", "company"]
 TEXT_COLUMNS = ["responsibilities", "requirements", "description", "company", "job_title", "notes"]
@@ -90,8 +111,26 @@ def parse_date(text: str) -> date | None:
 
 
 def url_key(url: str) -> str:
-    """URL without query string / fragment: tracking parameters differ between visits."""
-    return url.split("?")[0].split("#")[0].rstrip("/").lower()
+    """Same job -> same key; same rules as urlKey() in jobs/collect.html and sheet_append.gs."""
+    raw = url.strip()
+    bare = raw.split("?")[0].split("#")[0].rstrip("/").lower()
+    if m := re.search(r"(jobsdb|jobthai|jobbkk)\.com/.*/(\d+)$", bare):
+        return f"{m[1]}:{m[2]}"
+    if re.search(r"(jobsdb|jobthai|jobbkk)\.", bare):
+        return bare
+    if "facebook.com" in bare:
+        m = (re.search(r"(?i)(?:posts|permalink|videos|reel)/(?:[^/?#]*/)?(\d+|pfbid\w+)", raw)
+             or re.search(r"(?i)(?:story_fbid|multi_permalinks|fbid)=(\d+|pfbid\w+)", raw))
+        if m:
+            return "facebook:" + m[1].lower()
+    # Company sites may name the job only after ? or # (careers/?vacancy=7, jobs/#LEAD): keep both, drop tracking.
+    head, sep, frag = raw.partition("#")
+    frag = "" if frag.startswith(":~:") else sep + frag
+    path, _, query = head.partition("?")
+    kept = "&".join(sorted(p for p in query.split("&") if p and not re.match(
+        r"(?i)utm_|fbclid|gclid|gh_src|lever-|trk|refid|trackingid|(ref|source|src)=", p)))
+    path = re.sub(r"(?i)^https?://(www\.)?", "", path).rstrip("/")
+    return (path + ("?" + kept if kept else "") + frag).lower()
 
 
 def rough_occupation(title: str) -> str:
@@ -193,6 +232,8 @@ def check(path: Path, unused_refs: dict[str, str] | None = None) -> RawCheck:
             err(ref, "missing: " + ", ".join(missing))
         if v["source"] and v["source"] not in SOURCES:
             err(ref, f"source '{v['source']}' is not one of {sorted(SOURCES)}")
+        elif v["source"] and v["source"] not in THAI_BOARDS and not v["location"]:
+            err(ref, f"source '{v['source']}' needs a location (Thai or foreign posting)")
         if v["search_keyword"] and v["search_keyword"].lower() not in SEARCH_KEYWORDS:
             warn(ref, f"search_keyword '{v['search_keyword']}' is not in the guide's list")
         if v["source_url"] and not v["source_url"].lower().startswith(("http://", "https://")):

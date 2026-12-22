@@ -9,11 +9,27 @@ const COLUMNS = ["source", "source_url", "search_keyword", "date_collected", "da
   "company", "location", "employment_type", "experience", "education",
   "responsibilities", "requirements", "description", "notes"];
 const REQUIRED = ["source", "source_url", "search_keyword", "date_collected", "job_title", "company"];
-const SOURCES = ["JobsDB", "JobThai"];
+const SOURCES = ["JobsDB", "JobThai", "Jobbkk", "Company site", "Facebook", "Other job board"];
+const THAI_BOARDS = SOURCES.slice(0, 3); // the others must state a location (Thai or foreign posting)
 const MAX_CELL = 20000; // Sheets allows 50,000 characters per cell
 
-function urlKey(url) { // same as check_raw.py url_key
-  return String(url).split("?")[0].split("#")[0].replace(/\/+$/, "").toLowerCase();
+function urlKey(url) { // same in collect.html, sheet_append.gs and check_raw.py url_key
+  const raw = String(url).trim();
+  const bare = raw.split("?")[0].split("#")[0].replace(/\/+$/, "").toLowerCase();
+  // Same job, different address (/th/job/1, /company/job/1, ?ref=...) -> same key: site + job number.
+  const m = /(jobsdb|jobthai|jobbkk)\.com\/.*\/(\d+)$/.exec(bare);
+  if (m) return m[1] + ":" + m[2];
+  if (/(jobsdb|jobthai|jobbkk)\./.test(bare)) return bare;
+  const f = /facebook\.com/i.test(bare) &&
+    (/(?:posts|permalink|videos|reel)\/(?:[^\/?#]*\/)?(\d+|pfbid\w+)/i.exec(raw) || /(?:story_fbid|multi_permalinks|fbid)=(\d+|pfbid\w+)/i.exec(raw));
+  if (f) return "facebook:" + f[1].toLowerCase();
+  // Company sites may name the job only after ? or # (careers/?vacancy=7, jobs/#LEAD): keep both, drop tracking.
+  const cut = raw.indexOf("#");
+  const hash = cut < 0 || raw.startsWith("#:~:", cut) ? "" : raw.slice(cut);
+  const parts = (cut < 0 ? raw : raw.slice(0, cut)).split("?");
+  const query = parts.slice(1).join("?").split("&")
+    .filter((p) => p && !/^(utm_|fbclid|gclid|gh_src|lever-|trk|refid|trackingid|(ref|source|src)=)/i.test(p)).sort().join("&");
+  return (parts[0].replace(/^https?:\/\/(www\.)?/i, "").replace(/\/+$/, "") + (query && "?" + query) + hash).toLowerCase();
 }
 
 function validate(row) {
@@ -25,7 +41,9 @@ function validate(row) {
   const missing = REQUIRED.filter((c) => !(row[c] || "").trim());
   if (missing.length) return "missing: " + missing.join(", ");
   if (!(row.requirements || "").trim() && !(row.description || "").trim()) return "missing: requirements or description";
-  if (SOURCES.indexOf(row.source) < 0) return "source must be JobsDB or JobThai";
+  if (SOURCES.indexOf(row.source) < 0) return "source must be one of: " + SOURCES.join(", ");
+  if (THAI_BOARDS.indexOf(row.source) < 0 && !(row.location || "").trim()) return "missing: location";
+  if (row.source === "Facebook" && !/^https?:\/\/([^\/]+\.)?(facebook\.com|fb\.com|fb\.watch|fb\.me)\//i.test(row.source_url)) return "source Facebook needs a facebook.com link";
   if (!/^https?:\/\//i.test(row.source_url)) return "source_url is not a URL";
   return "";
 }
@@ -67,42 +85,38 @@ function place(values, row, force) {
 // from two independent raters). One title may count in more than one group. RE2 syntax.
 const PROGRESS_TAB = "ความคืบหน้า";
 const GROUPS = [
-  ["CF01", "Film & Video Production", "videograph|camera|ช่างภาพ|photograph|cinematograph|producer|โปรดิวเซอร์|ผู้กำกับ|film|ถ่ายทำ|ช่างกล้อง", "videographer, ช่างภาพวิดีโอ, video producer, ผู้กำกับ, cameraman"],
-  ["CF02", "Post-Production & Motion/VFX", "video editor|editor.*video|ตัดต่อ|motion|vfx|colorist|compositor|post[\\s-]?production", "video editor, ตัดต่อวิดีโอ, motion graphic, vfx"],
-  ["CF03", "Broadcast & Audio", "sound|audio|ช่างเสียง|broadcast|announcer|ผู้ประกาศ|radio|วิทยุ|\\bdj\\b|podcast", "sound engineer, audio engineer, ช่างเสียง, broadcast engineer"],
-  ["CF04", "Advertising & Creative", "copywriter|copy writer|ก๊อปปี้|คอปปี้|creative|ครีเอทีฟ|account executive|art director", "copywriter, ก๊อปปี้ไรเตอร์, creative director, art director, account executive"],
-  ["CF05", "Digital Marketing & Content", "content creator|content marketing|digital marketing|social media|ดิจิทัลมาร์เก็ตติ้ง|การตลาดออนไลน์|online marketing|tiktok|influencer|แอดมินเพจ", "digital marketing, content creator, social media, การตลาดออนไลน์"],
-  ["CF06", "PR & Corporate Communication", "public relations|ประชาสัมพันธ์|\\bpr\\b|corporate communication|สื่อสารองค์กร|communications? (officer|specialist|manager|executive)", "public relations, corporate communication, สื่อสารองค์กร, ประชาสัมพันธ์"],
-  ["CF07", "Graphic & Visual Communication", "graphic|กราฟิก|กราฟฟิก|visual designer|illustrat", "graphic designer, กราฟิก, กราฟฟิก"],
-  ["CF08", "Packaging & Print Design", "packaging|บรรจุภัณฑ์|print designer|label design", "packaging designer, ออกแบบบรรจุภัณฑ์"],
-  ["CF09", "Prepress & Print Production", "prepress|pre-press|print production|งานพิมพ์|โรงพิมพ์|ช่างพิมพ์|printing", "prepress, print production, งานพิมพ์"],
-  ["CF10", "Web Development", "full[\\s-]?stack|front[\\s-]?end|back[\\s-]?end|web (developer|programmer|application)|programmer|โปรแกรมเมอร์|software (developer|engineer)", "(หยุดเก็บแล้ว)"],
-  ["CF11", "UI/UX & Digital Product", "\\bux\\b|\\bui\\b|user experience|product design|web designer", "ux ui designer, ui designer, ux designer, web designer"],
-  ["CF12", "Web Content & Marketing", "\\bseo\\b|\\bsem\\b|web content|content editor|content writer|webmaster|web master", "seo, content writer, web content, content editor"],
-  ["CF13", "Game Design & Production", "game (designer|tester|qa|producer|planner)|level designer|ทดสอบเกม", "game designer, game tester, game qa, ทดสอบเกม"],
-  ["CF14", "Game Development & Technical", "game (developer|programmer|engineer)|unity|unreal", "game developer, game programmer, unity, unreal"],
-  ["CF15", "Game Art & Animation", "\\b3d\\b|\\b2d\\b|concept art|animator|animation|แอนิเมชั่น|แอนิเมชัน|แอนิเมเตอร์|character artist|game artist", "3d artist, 2d artist, concept artist, animator, แอนิเมชัน"],
+  ["CF01", "Film & Video Production", "videograph|camera|ช่างภาพ|photograph|cinematograph|producer|โปรดิวเซอร์|ผู้กำกับ|film|ถ่ายทำ|ช่างกล้อง", "videographer, ช่างภาพวิดีโอ, video producer, ผู้กำกับ, cameraman, photographer, ช่างภาพ", "photographer, ช่างภาพ"],
+  ["CF02", "Post-Production & Motion/VFX", "(video|vdo) edit[eo]r|editor.*video|ตัดต่อ|motion|vfx|colorist|compositor|post[\\s-]?production", "video editor, ตัดต่อวิดีโอ, motion graphic, vfx", ""],
+  ["CF03", "Broadcast & Audio", "sound|audio|ช่างเสียง|เทคนิคเสียง|ควบคุมเสียง|ระบบเสียง|เครื่องเสียง|โสตทัศน|\\bav\\b|broadcast|announcer|ผู้ประกาศ|พิธีกร|ผู้ดำเนินรายการ|ผลิตรายการ|โทรทัศน์|ห้องส่ง|ถ่ายทอดสด|\\bradio\\b|(สถานี|รายการ|นักจัด)วิทยุ|จัดรายการ|นักพากย์|\\bdj\\b|ดีเจ|podcast|master control", "โสตทัศนูปกรณ์, audio visual, av technician, sound technician, ระบบเสียง, เครื่องเสียง, ห้องส่ง, ถ่ายทอดสด, ผู้ดำเนินรายการ, สถานีโทรทัศน์, สถานีวิทยุ, นักพากย์, ช่างเทคนิคเสียง, ช่างควบคุมเสียง, sound engineer, audio engineer, ช่างเสียง, sound designer, ผู้ประกาศข่าว, พิธีกร, ผู้ผลิตรายการ, ช่างเทคนิคโทรทัศน์, ช่างเทคนิคห้องส่ง, broadcast engineer, นักจัดรายการวิทยุ, ดีเจ, podcast", "โสตทัศนูปกรณ์, audio visual, av technician, sound technician, ระบบเสียง, เครื่องเสียง, ห้องส่ง, ถ่ายทอดสด, ผู้ดำเนินรายการ, สถานีโทรทัศน์, สถานีวิทยุ, นักพากย์"],
+  ["CF04", "Advertising & Creative", "copywriter|copy writer|ก๊อปปี้|คอปปี้|creative|ครีเอทีฟ|account executive|art director", "copywriter, ก๊อปปี้ไรเตอร์, creative director, art director, account executive, creative, ครีเอทีฟ", "creative, ครีเอทีฟ"],
+  ["CF05", "Digital Marketing & Content", "content creator|content marketing|digital marketing|social media|ดิจิทัลมาร์เก็ตติ้ง|การตลาดออนไลน์|online marketing|tiktok|influencer|แอดมินเพจ", "digital marketing, content creator, social media, การตลาดออนไลน์", ""],
+  ["CF06", "PR & Corporate Communication", "public relations?|ประชาสัมพันธ์|\\bpr\\b|corporate communication|สื่อสารองค์กร|communications? (officer|specialist|manager|executive)|internal communication|corporate affairs|media relations|brand communication|marketing communications?|สื่อสารการตลาด|ผู้สื่อข่าว|\\bcsr\\b", "pr, pr marketing, pr communication, marketing communication, สื่อสารการตลาด, communications, csr, press release, ผู้สื่อข่าว, นิเทศศาสตร์, นักประชาสัมพันธ์, PR Executive, PR Officer, public relations, เจ้าหน้าที่สื่อสารองค์กร, corporate communication, สื่อสารองค์กร, communication officer, internal communication, corporate affairs, media relations, brand communication, ประชาสัมพันธ์", "pr, pr marketing, pr communication, marketing communication, สื่อสารการตลาด, communications, csr, press release, ผู้สื่อข่าว, นิเทศศาสตร์"],
+  ["CF07", "Graphic & Visual Communication", "graphic|กราฟิก|กราฟฟิก|visual designer|illustrat", "graphic designer, กราฟิก, กราฟฟิก", ""],
+  ["CF08", "Packaging & Print Design", "packaging|บรรจุภัณฑ์|print designer|label design|ออกแบบ(กล่อง|ฉลาก|สิ่งพิมพ์)", "packaging design, packaging engineer, product packaging, structural designer, ออกแบบกล่อง, ออกแบบฉลาก, ออกแบบสิ่งพิมพ์, กล่องกระดาษ, packaging designer, ออกแบบบรรจุภัณฑ์", "packaging design, packaging engineer, product packaging, structural designer, ออกแบบกล่อง, ออกแบบฉลาก, ออกแบบสิ่งพิมพ์, กล่องกระดาษ"],
+  ["CF09", "Prepress & Print Production", "prepress|pre-press|print production|งานพิมพ์|โรงพิมพ์|ช่างพิมพ์|printing|เพลท|ออฟเซ็ท|ออฟเซท|offset|ปรู๊ฟ|\\bproof|artwork|อาร์ตเวิร์ค|ไดคัท|die[\\s-]?cut|ผลิตสิ่งพิมพ์|print planner|ผลิตพิมพ์|ก่อนพิมพ์|หลังพิมพ์|พิสูจน์อักษร|พริ้นติ้ง", "ก่อนพิมพ์, เตรียมไฟล์พิมพ์, พริ้นติ้ง, pre-press operator, artwork designer, พิสูจน์อักษร, ช่างพิมพ์สกรีน, หลังพิมพ์, เข้าเล่ม, เทคโนโลยีการพิมพ์, prepress, ช่างพิมพ์ออฟเซ็ท, ช่างพิมพ์, ช่างเพลท, ฝ่ายผลิตสิ่งพิมพ์, print production, artwork, อาร์ตเวิร์ค, ตรวจปรู๊ฟ, ควบคุมคุณภาพงานพิมพ์, วางแผนการผลิตโรงพิมพ์, ช่างไดคัท, digital printing, ช่างพิมพ์ดิจิทัล, โรงพิมพ์, งานพิมพ์", "ก่อนพิมพ์, เตรียมไฟล์พิมพ์, พริ้นติ้ง, pre-press operator, artwork designer, พิสูจน์อักษร, ช่างพิมพ์สกรีน, หลังพิมพ์, เข้าเล่ม, เทคโนโลยีการพิมพ์"],
+  ["CF10", "Web Development", "full[\\s-]?stack|front[\\s-]?end|back[\\s-]?end|web (developer|programmer|application)|programmer|โปรแกรมเมอร์|software (developer|engineer)", "(หยุดเก็บแล้ว)", ""],
+  ["CF11", "UI/UX & Digital Product", "\\bux\\b|\\bui\\b|user experience|product design|web designer|ux[\\s/&-]*ui|ui[\\s/&-]*ux", "ux ui designer, ui designer, ux designer, web designer", ""],
+  ["CF12", "Web Content & Marketing", "\\bseo\\b|\\bsem\\b|web content|content editor|content writer|webmaster|web master", "seo, content writer, web content, content editor", ""],
+  ["CF13", "Game Design & Production", "game (designer|tester|testing|qa|producer|planner|master|writer|balancer|director|operations?|project manager)|in-game|(level|gameplay|narrative|quest|combat|economy|encounter) designer|\\blqa\\b|playtest|ทดสอบเกม|ออกแบบเกม|เกมมาสเตอร์", "เกม, game, in-game, game operation, game project manager, game producer, game planner, game master, game localization, level designer, นักออกแบบเกม, game designer, game tester, game qa, ทดสอบเกม", "เกม, game, in-game, game operation, game project manager, game producer, game planner, game master, game localization, level designer, นักออกแบบเกม"],
+  ["CF14", "Game Development & Technical", "game.{0,12}(developer|programmer|engineer)|(graphics|rendering|engine|creature|physics|multiplayer) (programmer|engineer)|unity|unreal|พัฒนาเกม|\\b(vr|ar) developer", "พัฒนาเกม, นักพัฒนาเกม, unity developer, gameplay programmer, game server, game engineer, vr developer, ar vr, interactive developer, game developer, game programmer, unity, unreal", "พัฒนาเกม, นักพัฒนาเกม, unity developer, gameplay programmer, game server, game engineer, vr developer, ar vr, interactive developer"],
+  ["CF15", "Game Art & Animation", "\\b[23]d\\b.{0,15}(artist|animat|model|generalist)|concept art|animator|animation|แอนิเมชั่น|แอนิเมชัน|แอนิเมเตอร์|character (artist|designer)|(game|environment|lighting|technical|tech|props?|pixel|texture|background|cinematic) artist|\\brigg(er|ing)\\b|นักวาดภาพประกอบ|storyboard", "3d modeler, 3d animator, 2d animator, 3d designer, ปั้นโมเดล, illustrator, นักวาดภาพประกอบ, character designer, storyboard, game artist, vfx artist, 3d artist, 2d artist, concept artist, animator, แอนิเมชัน", "3d modeler, 3d animator, 2d animator, 3d designer, ปั้นโมเดล, illustrator, นักวาดภาพประกอบ, character designer, storyboard, game artist, vfx artist"],
 ];
 const TARGET = 30;
 
-// Rows for the progress tab; formulas read the data tab (job_title = G, notes = P, source = B).
+// Rows for the progress tab; formulas read the data tab (source_url = C, job_title = G, notes = P).
+// The site is read from the URL, so a mistyped source does not change the counts.
 function progressRows(dataTab) {
   const d = "'" + dataTab.replace(/'/g, "''") + "'!";
-  const active = "(REGEXMATCH(" + d + "$P$2:$P&\"\",\"(?i)^exclude:\")=FALSE)";
   const rows = [
-    ["คอลัมน์ C = คำที่พิมพ์ค้นใน JobsDB และ JobThai (ใช้ตามลำดับ) | ยอดนับจากชื่อตำแหน่งด้วยกฎในคอลัมน์ I ใช้ดูความคืบหน้าเท่านั้น ไม่ใช่ป้ายกำกับ ชื่อหนึ่งอาจนับได้มากกว่า 1 กลุ่ม", "", "", "", "", "", "", "", ""],
-    ["กลุ่ม", "ชื่อ", "คำค้นในเว็บ (ตามลำดับ)", "รวม", "JobsDB", "JobThai", "ยังขาด (เป้า " + TARGET + ")", "สถานะ", "กฎนับจากชื่อตำแหน่ง (ไม่ต้องแก้)"],
+    ["คอลัมน์ C = คำค้นทั้งหมด (คำใหม่อยู่หน้า) | นับเว็บจาก URL ไม่ใช่คอลัมน์ source | ใช้ดูความคืบหน้าเท่านั้น ไม่ใช่ป้ายกำกับ ชื่อหนึ่งอาจนับได้มากกว่า 1 กลุ่ม", "", "", "", "", "", "", "", "", "", "", ""],
+    ["กลุ่ม", "ชื่อ", "คำค้นในเว็บ (ตามลำดับ)", "รวม", "JobsDB", "JobThai", "Jobbkk", "แหล่งอื่น", "ยังขาด (เป้า " + TARGET + ")", "สถานะ", "กฎนับจากชื่อตำแหน่ง (ไม่ต้องแก้)", "คำที่เพิ่มรอบนี้"],
   ];
   GROUPS.forEach(function (g, i) {
     const r = i + 3;
-    const title = "REGEXMATCH(" + d + "$G$2:$G&\"\",\"(?i)\"&$I" + r + ")";
-    const src = (s) => "*(" + d + "$B$2:$B=\"" + s + "\")";
-    rows.push([g[0], g[1], g[3],
-      "=SUMPRODUCT(" + title + "*" + active + ")",
-      "=SUMPRODUCT(" + title + "*" + active + src("JobsDB") + ")",
-      "=SUMPRODUCT(" + title + "*" + active + src("JobThai") + ")",
-      "=MAX(0," + TARGET + "-D" + r + ")",
-      "=IF(D" + r + ">=" + TARGET + ",\"ครบ\",\"\")", g[2]]);
+    const hit = "REGEXMATCH(" + d + "$G$2:$G&\"\",\"(?i)\"&$K" + r + ")*(REGEXMATCH(" + d + "$P$2:$P&\"\",\"(?i)^exclude:\")=FALSE)";
+    const site = (s) => "=SUMPRODUCT(" + hit + "*REGEXMATCH(" + d + "$C$2:$C&\"\",\"(?i)" + s + "\\.com\"))";
+    rows.push([g[0], g[1], g[3], "=SUMPRODUCT(" + hit + ")", site("jobsdb"), site("jobthai"), site("jobbkk"), "=D" + r + "-E" + r + "-F" + r + "-G" + r,
+      "=MAX(0," + TARGET + "-D" + r + ")", "=IF(D" + r + ">=" + TARGET + ",\"ครบ\",\"\")", g[2], g[4]]);
   });
   return rows;
 }
@@ -114,7 +128,7 @@ function setupProgressTab() {
   const tab = ss.getSheetByName(PROGRESS_TAB) || ss.insertSheet(PROGRESS_TAB, ss.getNumSheets());
   tab.clear();
   const rows = progressRows(data.getName());
-  tab.getRange(3, 9, GROUPS.length, 1).setNumberFormat("@"); // patterns stay text
+  tab.getRange(3, 11, GROUPS.length, 1).setNumberFormat("@"); // patterns stay text
   tab.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
   tab.setFrozenRows(2);
   tab.autoResizeColumns(1, 3);
