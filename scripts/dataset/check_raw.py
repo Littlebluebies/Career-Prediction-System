@@ -56,6 +56,7 @@ SEARCH_KEYWORDS = {  # COLLECTION_GUIDE.md §2 (15 groups, ADR 0012 addendum 202
     "game developer", "game programmer", "unity", "unreal",  # CF14
     "3d artist", "2d artist", "concept artist", "animator", "แอนิเมชัน",  # CF15
     # Words added for the scarce groups, and where a company / Facebook posting was found (2026-12-22)
+    "sound recordist", "บันทึกเสียง", "game modeler",
     "facebook group", "remote games sheet", "company careers page", "photographer", "ช่างภาพ",
     "โสตทัศนูปกรณ์", "audio visual", "av technician", "sound technician", "ระบบเสียง", "เครื่องเสียง",
     "ห้องส่ง", "ถ่ายทอดสด", "ผู้ดำเนินรายการ", "สถานีโทรทัศน์", "สถานีวิทยุ", "นักพากย์", "ช่างเทคนิคเสียง",

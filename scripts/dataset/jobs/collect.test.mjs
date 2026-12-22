@@ -169,7 +169,10 @@ const groupsOf = (title) => gs.GROUPS.filter((g) => new RegExp(g[2], "i").test(t
 for (const [title, want] of [["LQA Tester", "CF13"], ["Game Testing", "CF13"], ["Narrative Designer", "CF13"],
   ["Senior Gameplay Animator", "CF15"], ["Gameplay Designer", "CF13"], ["Environment Artist", "CF15"],
   ["Technical Artist", "CF15"], ["Rigger", "CF15"], ["Lighting Artist", "CF15"], ["Gameplay Engineer", "CF14"],
-  ["UX/UI Designer", "CF11"], ["Makeup Artist", ""], ["QA Engineer", ""]]) assert.equal(groupsOf(title), want, title);
+  ["UX/UI Designer", "CF11"], ["Makeup Artist", ""],
+  // faculty career list (rmutt programme pages, 2026-12-22); a factory "Production Manager" must stay uncounted
+  ["ผู้จัดแสงในงานภาพยนตร์ (Gaffer)", "CF01"], ["ผู้จัดการกองถ่าย", "CF01"], ["Production Manager", ""],
+  ["ผู้บันทึกเสียง", "CF03"], ["Sound Recordist", "CF03"], ["Game Modeler", "CF15"], ["QA Engineer", ""]]) assert.equal(groupsOf(title), want, title);
 
 const checkRaw = readFileSync(new URL("../check_raw.py", import.meta.url), "utf8");
 for (const k of ctx.KEYWORDS) assert.ok(checkRaw.toLowerCase().includes(`"${k.toLowerCase()}"`), "check_raw.py lacks " + k);
