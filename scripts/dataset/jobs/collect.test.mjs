@@ -180,6 +180,15 @@ for (const [title, want] of [["LQA Tester", "CF13"], ["Game Testing", "CF13"], [
   ["ผู้จัดแสงในงานภาพยนตร์ (Gaffer)", "CF01"], ["ผู้จัดการกองถ่าย", "CF01"], ["Production Manager", ""],
   ["ผู้บันทึกเสียง", "CF03"], ["Sound Recordist", "CF03"], ["Game Modeler", "CF15"], ["QA Engineer", ""]]) assert.equal(groupsOf(title), want, title);
 
+// markExcluded: writes only listed rows, keeps an old note, leaves rows already excluded
+vm.runInNewContext("Object.assign(this, { excludeNotes, EXCLUDE })", gs);
+const listed = Object.values(gs.EXCLUDE).join(" ").split(" ");
+assert.equal(new Set(listed).size, listed.length); // no row has two reasons
+const ex = gs.excludeNotes([header, blank("JP-0141", { job_title: "Web Developer", notes: "old" }), blank("JP-0142", { job_title: "x" }),
+  blank("JP-0431", { job_title: "x", notes: "exclude: done" }), blank("JP-0489")]);
+assert.deepEqual(JSON.parse(JSON.stringify(ex)),
+  [{ row: 2, col: header.indexOf("notes") + 1, note: "exclude: duplicate of JP-0022 (same text) | old" }]);
+
 const checkRaw = readFileSync(new URL("../check_raw.py", import.meta.url), "utf8");
 for (const k of ctx.KEYWORDS) assert.ok(checkRaw.toLowerCase().includes(`"${k.toLowerCase()}"`), "check_raw.py lacks " + k);
 for (const s of ctx.SOURCES) assert.ok(checkRaw.includes(`"${s}"`), "check_raw.py lacks " + s);
