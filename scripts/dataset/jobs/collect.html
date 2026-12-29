@@ -127,7 +127,7 @@ function splitSections(raw) {
 
 // Boards that repost other studios' jobs; any other http(s) address counts as the employer's own page
 // (including its applicant system: greenhouse, lever, ashby, workable). The dropdown can override it.
-const OTHER_BOARDS = /linkedin\.|workwithindies\.|indeed\.|glassdoor\.|hitmarker\.|grackle|jobtopgun\.|jobstreet\.|remotegamejobs\.|workingames\./i;
+const OTHER_BOARDS = /linkedin\.|workwithindies\.|indeed\.|glassdoor\.|hitmarker\.|grackle|jobtopgun\.|jobstreet\.|remotegamejobs\.|workingames\.|ingamejob\./i;
 function sourceFromUrl(url) {
   if (/jobsdb\./i.test(url)) return "JobsDB";
   if (/jobthai\./i.test(url)) return "JobThai";

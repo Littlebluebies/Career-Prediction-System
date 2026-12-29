@@ -103,11 +103,11 @@ const GROUPS = [
 ];
 const TARGET = 30;
 
-// Corrections after reading the duties of every counted row (Sheet of 2026-12-29, up to JP-0630).
+// Corrections after reading the duties of every counted row (Sheet of 2026-12-29, up to JP-0652).
 // Progress only, NOT labels. skip = title matches but the work does not, or a repeat of another row;
 // add = the work matches but the title does not. Extend after the next review.
 const REVIEWED = {
-  CF01: { skip: "0273 0494 0496 0600" },
+  CF01: { skip: "0273 0494 0496 0600 0638 0645 0646 0647 0648" },
   CF02: { skip: "0273" },
   CF03: { skip: "0495 0498" },
   CF04: { skip: "0132 0241 0313 0316 0318 0320 0325 0326 0327 0328 0463 0464 0516 0544 0592 0594 0598 0603 0604 0606 0608" },
@@ -129,7 +129,7 @@ function refPattern(refs) { return refs ? "^JP-(" + refs.split(" ").join("|") + 
 function progressRows(dataTab) {
   const d = "'" + dataTab.replace(/'/g, "''") + "'!";
   const rows = [
-    ["คอลัมน์ C = คำค้นทั้งหมด (คำใหม่อยู่หน้า) | นับเว็บจาก URL ไม่ใช่คอลัมน์ source | ใช้ดูความคืบหน้าเท่านั้น ไม่ใช่ป้ายกำกับ ชื่อหนึ่งอาจนับได้มากกว่า 1 กลุ่ม | แถวที่อ่านหน้าที่งานแล้วไม่ตรงกลุ่มหรือซ้ำ ไม่นับ (ตรวจถึง JP-0630)", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    ["คอลัมน์ C = คำค้นทั้งหมด (คำใหม่อยู่หน้า) | นับเว็บจาก URL ไม่ใช่คอลัมน์ source | ใช้ดูความคืบหน้าเท่านั้น ไม่ใช่ป้ายกำกับ ชื่อหนึ่งอาจนับได้มากกว่า 1 กลุ่ม | แถวที่อ่านหน้าที่งานแล้วไม่ตรงกลุ่มหรือซ้ำ ไม่นับ (ตรวจถึง JP-0652)", "", "", "", "", "", "", "", "", "", "", "", "", ""],
     ["กลุ่ม", "ชื่อ", "คำค้นในเว็บ (ตามลำดับ)", "รวม", "JobsDB", "JobThai", "Jobbkk", "แหล่งอื่น", "ยังขาด (เป้า " + TARGET + ")", "สถานะ", "กฎนับจากชื่อตำแหน่ง (ไม่ต้องแก้)", "คำที่เพิ่มรอบนี้", "ไม่นับ", "นับเพิ่ม"],
   ];
   GROUPS.forEach(function (g, i) {
