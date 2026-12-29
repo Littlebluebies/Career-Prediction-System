@@ -158,6 +158,53 @@ function setupProgressTab() {
   tab.hideColumns(13, 2); // hidden so the later label raters are not influenced
 }
 
+// ---- Exclude reviewed rows (run markExcluded once from the Apps Script editor) ----
+// Repeats leak between training and test data; the others fit none of the 15 groups.
+// Doubtful rows are left for the two label raters. Rows are never deleted (COLLECTION_GUIDE.md).
+const EXCLUDE = {
+  "duplicate of JP-0022 (same text)": "0141",
+  "duplicate of JP-0026 (same text)": "0028",
+  "duplicate of JP-0034 (same text)": "0037",
+  "duplicate of JP-0109 (same text)": "0113",
+  "duplicate of JP-0239 (same text)": "0368",
+  "duplicate of JP-0240 (same text)": "0243",
+  "duplicate of JP-0264 (same text)": "0273",
+  "duplicate of JP-0284 (same text)": "0496",
+  "duplicate of JP-0341 (same text)": "0351",
+  "duplicate of JP-0405 (same posting)": "0407",
+  "duplicate of JP-0506 (same posting)": "0547",
+  "duplicate of JP-0507 (same posting)": "0546",
+  "out of scope (receptionist or customer service)": "0408 0409 0410 0415 0416 0417 0418 0419 0420 0421 0422 0424 0425 0426 0429 0505",
+  "out of scope (product or service sales)": "0316 0318 0320 0325 0327 0328 0430 0438 0498",
+  "out of scope (electronics assembly)": "0489",
+  "out of scope (machine learning engineer)": "0460",
+  "no job description": "0431",
+};
+
+// Returns [{ row, col, note }] (1-based) for rows not excluded yet; an existing note is kept after the reason.
+function excludeNotes(values) {
+  const header = values[0].map(String);
+  const ref = header.indexOf("posting_ref"), notes = header.indexOf("notes"), title = header.indexOf("job_title");
+  if (ref < 0 || notes < 0 || title < 0) throw new Error("แท็บแรกไม่ใช่แท็บข้อมูลประกาศ");
+  const reason = {};
+  for (const why in EXCLUDE) for (const n of EXCLUDE[why].split(" ")) reason["JP-" + n] = why;
+  const out = [];
+  values.forEach((r, i) => {
+    const why = i > 0 && r[title] && reason[r[ref]];
+    const old = String(r[notes] || "").trim();
+    if (why && !/^exclude:/i.test(old)) out.push({ row: i + 1, col: notes + 1, note: "exclude: " + why + (old ? " | " + old : "") });
+  });
+  return out;
+}
+
+function markExcluded() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheets()[0];
+  const todo = excludeNotes(sheet.getDataRange().getValues());
+  todo.forEach((t) => sheet.getRange(t.row, t.col).setValue(t.note));
+  ss.toast("ใส่ exclude แล้ว " + todo.length + " แถว");
+}
+
 function doPost(e) {
   const reply = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
   let data;
