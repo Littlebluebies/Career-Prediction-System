@@ -85,39 +85,39 @@ function place(values, row, force) {
 // from two independent raters). One title may count in more than one group. RE2 syntax.
 const PROGRESS_TAB = "ความคืบหน้า";
 const GROUPS = [
-  ["CF01", "Film & Video Production", "videograph|camera|ช่างภาพ|photograph|cinematograph|producer|โปรดิวเซอร์|ผู้กำกับ|film|ถ่ายทำ|ช่างกล้อง|gaffer|จัดแสง|กองถ่าย", "videographer, ช่างภาพวิดีโอ, video producer, ผู้กำกับ, cameraman, photographer, ช่างภาพ", "photographer, ช่างภาพ"],
-  ["CF02", "Post-Production & Motion/VFX", "(video|vdo) edit[eo]r|editor.*video|ตัดต่อ|motion|vfx|colorist|compositor|post[\\s-]?production", "video editor, ตัดต่อวิดีโอ, motion graphic, vfx", ""],
-  ["CF03", "Broadcast & Audio", "sound|audio|บันทึกเสียง|ช่างเสียง|เทคนิคเสียง|ควบคุมเสียง|ระบบเสียง|เครื่องเสียง|โสตทัศน|\\bav\\b|broadcast|announcer|ผู้ประกาศ|พิธีกร|ผู้ดำเนินรายการ|ผลิตรายการ|โทรทัศน์|ห้องส่ง|ถ่ายทอดสด|\\bradio\\b|(สถานี|รายการ|นักจัด)วิทยุ|จัดรายการ|นักพากย์|\\bdj\\b|ดีเจ|podcast|master control", "sound recordist, บันทึกเสียง, โสตทัศนูปกรณ์, audio visual, av technician, sound technician, ระบบเสียง, เครื่องเสียง, ห้องส่ง, ถ่ายทอดสด, ผู้ดำเนินรายการ, สถานีโทรทัศน์, สถานีวิทยุ, นักพากย์, ช่างเทคนิคเสียง, ช่างควบคุมเสียง, sound engineer, audio engineer, ช่างเสียง, sound designer, ผู้ประกาศข่าว, พิธีกร, ผู้ผลิตรายการ, ช่างเทคนิคโทรทัศน์, ช่างเทคนิคห้องส่ง, broadcast engineer, นักจัดรายการวิทยุ, ดีเจ, podcast", "โสตทัศนูปกรณ์, audio visual, av technician, sound technician, ระบบเสียง, เครื่องเสียง, ห้องส่ง, ถ่ายทอดสด, ผู้ดำเนินรายการ, สถานีโทรทัศน์, สถานีวิทยุ, นักพากย์"],
-  ["CF04", "Advertising & Creative", "copywriter|copy writer|ก๊อปปี้|คอปปี้|creative|ครีเอทีฟ|account executive|art director", "copywriter, ก๊อปปี้ไรเตอร์, creative director, art director, account executive, creative, ครีเอทีฟ", "creative, ครีเอทีฟ"],
+  ["CF01", "Film & Video Production", "videograph|camera|ช่างภาพ|photograph|cinematograph|producer|โปรดิวเซอร์|ผู้กำกับ|film|ถ่ายทำ|ช่างกล้อง|gaffer|จัดแสง|กองถ่าย", "videographer, ช่างภาพวิดีโอ, video producer, ผู้กำกับ, cameraman, photographer, ช่างภาพ", ""],
+  ["CF02", "Post-Production & Motion/VFX", "(video|vdo) edit[eo]r|editor.*video|ตัดต่อ|\\bmotion|vfx|colorist|compositor|post[\\s-]?production", "video editor, ตัดต่อวิดีโอ, motion graphic, vfx", ""],
+  ["CF03", "Broadcast & Audio", "sound|audio|บันทึกเสียง|ช่างเสียง|เทคนิคเสียง|ควบคุมเสียง|ระบบเสียง|เครื่องเสียง|โสตทัศน|\\bav\\b|broadcast|announcer|ผู้ประกาศ|พิธีกร|ผู้ดำเนินรายการ|ผลิตรายการ|โทรทัศน์|ห้องส่ง|ถ่ายทอดสด|\\bradio\\b|(สถานี|รายการ|นักจัด)วิทยุ|จัดรายการ|นักพากย์|\\bdj\\b|ดีเจ|podcast|master control", "sound, audio, av, live event technician, sound recordist, บันทึกเสียง, โสตทัศนูปกรณ์, audio visual, av technician, sound technician, ระบบเสียง, เครื่องเสียง, ห้องส่ง, ถ่ายทอดสด, ผู้ดำเนินรายการ, สถานีโทรทัศน์, สถานีวิทยุ, นักพากย์, ช่างเทคนิคเสียง, ช่างควบคุมเสียง, sound engineer, audio engineer, ช่างเสียง, sound designer, ผู้ประกาศข่าว, พิธีกร, ผู้ผลิตรายการ, ช่างเทคนิคโทรทัศน์, ช่างเทคนิคห้องส่ง, broadcast engineer, นักจัดรายการวิทยุ, ดีเจ, podcast", "sound, audio, av, live event technician"],
+  ["CF04", "Advertising & Creative", "copywriter|copy writer|ก๊อปปี้|คอปปี้|creative|ครีเอทีฟ|account executive|art director", "creative agency, copywriter, ก๊อปปี้ไรเตอร์, creative director, art director, account executive, creative, ครีเอทีฟ", "creative agency"],
   ["CF05", "Digital Marketing & Content", "content creator|content marketing|digital marketing|social media|ดิจิทัลมาร์เก็ตติ้ง|การตลาดออนไลน์|online marketing|tiktok|influencer|แอดมินเพจ", "digital marketing, content creator, social media, การตลาดออนไลน์", ""],
-  ["CF06", "PR & Corporate Communication", "public relations?|ประชาสัมพันธ์|\\bpr\\b|corporate communication|สื่อสารองค์กร|communications? (officer|specialist|manager|executive)|internal communication|corporate affairs|media relations|brand communication|marketing communications?|สื่อสารการตลาด|ผู้สื่อข่าว|\\bcsr\\b", "pr, pr marketing, pr communication, marketing communication, สื่อสารการตลาด, communications, csr, press release, ผู้สื่อข่าว, นิเทศศาสตร์, นักประชาสัมพันธ์, PR Executive, PR Officer, public relations, เจ้าหน้าที่สื่อสารองค์กร, corporate communication, สื่อสารองค์กร, communication officer, internal communication, corporate affairs, media relations, brand communication, ประชาสัมพันธ์", "pr, pr marketing, pr communication, marketing communication, สื่อสารการตลาด, communications, csr, press release, ผู้สื่อข่าว, นิเทศศาสตร์"],
+  ["CF06", "PR & Corporate Communication", "public relations?|ประชาสัมพันธ์|\\bpr\\b|corporate communication|สื่อสารองค์กร|communications? (officer|specialist|manager|executive)|internal communication|corporate affairs|media relations|brand communication|marketing communications?|สื่อสารการตลาด|ผู้สื่อข่าว|\\bcsr\\b", "pr, pr marketing, pr communication, marketing communication, สื่อสารการตลาด, communications, csr, press release, ผู้สื่อข่าว, นิเทศศาสตร์, นักประชาสัมพันธ์, PR Executive, PR Officer, public relations, เจ้าหน้าที่สื่อสารองค์กร, corporate communication, สื่อสารองค์กร, communication officer, internal communication, corporate affairs, media relations, brand communication, ประชาสัมพันธ์", ""],
   ["CF07", "Graphic & Visual Communication", "graphic|กราฟิก|กราฟฟิก|visual designer|illustrat", "graphic designer, กราฟิก, กราฟฟิก", ""],
-  ["CF08", "Packaging & Print Design", "packaging|บรรจุภัณฑ์|print designer|label design|ออกแบบ(กล่อง|ฉลาก|สิ่งพิมพ์)", "packaging design, packaging engineer, product packaging, structural designer, ออกแบบกล่อง, ออกแบบฉลาก, ออกแบบสิ่งพิมพ์, กล่องกระดาษ, packaging designer, ออกแบบบรรจุภัณฑ์", "packaging design, packaging engineer, product packaging, structural designer, ออกแบบกล่อง, ออกแบบฉลาก, ออกแบบสิ่งพิมพ์, กล่องกระดาษ"],
-  ["CF09", "Prepress & Print Production", "prepress|pre-press|print production|งานพิมพ์|โรงพิมพ์|ช่างพิมพ์|printing|เพลท|ออฟเซ็ท|ออฟเซท|offset|ปรู๊ฟ|\\bproof|artwork|อาร์ตเวิร์ค|ไดคัท|die[\\s-]?cut|ผลิตสิ่งพิมพ์|print planner|ผลิตพิมพ์|ก่อนพิมพ์|หลังพิมพ์|พิสูจน์อักษร|พริ้นติ้ง", "ก่อนพิมพ์, เตรียมไฟล์พิมพ์, พริ้นติ้ง, pre-press operator, artwork designer, พิสูจน์อักษร, ช่างพิมพ์สกรีน, หลังพิมพ์, เข้าเล่ม, เทคโนโลยีการพิมพ์, prepress, ช่างพิมพ์ออฟเซ็ท, ช่างพิมพ์, ช่างเพลท, ฝ่ายผลิตสิ่งพิมพ์, print production, artwork, อาร์ตเวิร์ค, ตรวจปรู๊ฟ, ควบคุมคุณภาพงานพิมพ์, วางแผนการผลิตโรงพิมพ์, ช่างไดคัท, digital printing, ช่างพิมพ์ดิจิทัล, โรงพิมพ์, งานพิมพ์", "ก่อนพิมพ์, เตรียมไฟล์พิมพ์, พริ้นติ้ง, pre-press operator, artwork designer, พิสูจน์อักษร, ช่างพิมพ์สกรีน, หลังพิมพ์, เข้าเล่ม, เทคโนโลยีการพิมพ์"],
+  ["CF08", "Packaging & Print Design", "packaging|บรรจุภัณฑ์|print designer|label design|ออกแบบ(กล่อง|ฉลาก|สิ่งพิมพ์)", "packaging design, packaging engineer, product packaging, structural designer, ออกแบบกล่อง, ออกแบบฉลาก, ออกแบบสิ่งพิมพ์, กล่องกระดาษ, packaging designer, ออกแบบบรรจุภัณฑ์", ""],
+  ["CF09", "Prepress & Print Production", "prepress|pre-press|print production|งานพิมพ์|โรงพิมพ์|ช่างพิมพ์|printing|เพลท|ออฟเซ็ท|ออฟเซท|offset|ปรู๊ฟ|\\bproof|artwork|อาร์ตเวิร์ค|ไดคัท|die[\\s-]?cut|ผลิตสิ่งพิมพ์|print planner|ผลิตพิมพ์|ก่อนพิมพ์|หลังพิมพ์|พิสูจน์อักษร|พริ้นติ้ง", "ก่อนพิมพ์, เตรียมไฟล์พิมพ์, พริ้นติ้ง, pre-press operator, artwork designer, พิสูจน์อักษร, ช่างพิมพ์สกรีน, หลังพิมพ์, เข้าเล่ม, เทคโนโลยีการพิมพ์, prepress, ช่างพิมพ์ออฟเซ็ท, ช่างพิมพ์, ช่างเพลท, ฝ่ายผลิตสิ่งพิมพ์, print production, artwork, อาร์ตเวิร์ค, ตรวจปรู๊ฟ, ควบคุมคุณภาพงานพิมพ์, วางแผนการผลิตโรงพิมพ์, ช่างไดคัท, digital printing, ช่างพิมพ์ดิจิทัล, โรงพิมพ์, งานพิมพ์", ""],
   ["CF10", "Web Development", "full[\\s-]?stack|front[\\s-]?end|back[\\s-]?end|web (developer|programmer|application)|programmer|โปรแกรมเมอร์|software (developer|engineer)", "(หยุดเก็บแล้ว)", ""],
   ["CF11", "UI/UX & Digital Product", "\\bux\\b|\\bui\\b|user experience|product design|web designer|ux[\\s/&-]*ui|ui[\\s/&-]*ux", "ux ui designer, ui designer, ux designer, web designer", ""],
-  ["CF12", "Web Content & Marketing", "\\bseo\\b|\\bsem\\b|web content|content editor|content writer|webmaster|web master", "seo, content writer, web content, content editor", ""],
-  ["CF13", "Game Design & Production", "game (designer|tester|testing|qa|producer|planner|master|writer|balancer|director|operations?|project manager)|in-game|(level|gameplay|narrative|quest|combat|economy|encounter) designer|\\blqa\\b|playtest|ทดสอบเกม|ออกแบบเกม|เกมมาสเตอร์", "เกม, game, in-game, game operation, game project manager, game producer, game planner, game master, game localization, level designer, นักออกแบบเกม, game designer, game tester, game qa, ทดสอบเกม", "เกม, game, in-game, game operation, game project manager, game producer, game planner, game master, game localization, level designer, นักออกแบบเกม"],
-  ["CF14", "Game Development & Technical", "game.{0,12}(developer|programmer|engineer)|(graphics|rendering|engine|creature|physics|multiplayer) (programmer|engineer)|\\bunity\\b|unreal|พัฒนาเกม|\\b(vr|ar) developer", "พัฒนาเกม, นักพัฒนาเกม, unity developer, gameplay programmer, game server, game engineer, vr developer, ar vr, interactive developer, game developer, game programmer, unity, unreal", "พัฒนาเกม, นักพัฒนาเกม, unity developer, gameplay programmer, game server, game engineer, vr developer, ar vr, interactive developer"],
-  ["CF15", "Game Art & Animation", "\\b[23]d\\b.{0,15}(artist|animat|model|generalist)|concept art|animator|animation|แอนิเมชั่น|แอนิเมชัน|แอนิเมเตอร์|character (artist|designer)|(game|environment|lighting|technical|tech|props?|pixel|texture|background|cinematic) artist|(game|character|environment) modell?er|\\brigg(er|ing)\\b|นักวาดภาพประกอบ|storyboard", "game modeler, 3d modeler, 3d animator, 2d animator, 3d designer, ปั้นโมเดล, illustrator, นักวาดภาพประกอบ, character designer, storyboard, game artist, vfx artist, 3d artist, 2d artist, concept artist, animator, แอนิเมชัน", "3d modeler, 3d animator, 2d animator, 3d designer, ปั้นโมเดล, illustrator, นักวาดภาพประกอบ, character designer, storyboard, game artist, vfx artist"],
+  ["CF12", "Web Content & Marketing", "\\bseo\\b|\\bsem\\b|web content|content editor|content writer|webmaster|web master", "seo specialist, seo content writer, seo, content writer, web content, content editor", "seo specialist, seo content writer"],
+  ["CF13", "Game Design & Production", "game (designer|tester|testing|qa|producer|planner|master|writer|balancer|director|operations?|project manager)|in-game|(level|mission|systems?|gameplay|narrative|quest|combat|economy|monetization|encounter) designer|(narrative|quest) writer|\\bqa lead\\b|\\blqa\\b|playtest|ทดสอบเกม|ออกแบบเกม|เกมมาสเตอร์", "narrative designer, narrative writer, quest designer, systems designer, mission designer, qa lead, เกม, game, in-game, game operation, game project manager, game producer, game planner, game master, game localization, level designer, นักออกแบบเกม, game designer, game tester, game qa, ทดสอบเกม", "narrative designer, narrative writer, quest designer, systems designer, mission designer, qa lead"],
+  ["CF14", "Game Development & Technical", "game.{0,12}(developer|programmer|engineer)|(graphics|rendering|engine|creature|physics|multiplayer) (programmer|engineer)|\\bunity\\b|unreal|พัฒนาเกม|\\b(vr|ar) developer", "unity programmer, gameplay engineer, unreal engine developer, พัฒนาเกม, นักพัฒนาเกม, unity developer, gameplay programmer, game server, game engineer, vr developer, ar vr, interactive developer, game developer, game programmer, unity, unreal", "unity programmer, gameplay engineer, unreal engine developer"],
+  ["CF15", "Game Art & Animation", "\\b[23]d\\b.{0,15}(artist|animat|model|generalist)|concept art|animator|animation|แอนิเมชั่น|แอนิเมชัน|แอนิเมเตอร์|character (artist|designer)|(game|environment|lighting|technical|tech|props?|pixel|texture|background|cinematic) artist|(game|character|environment) modell?er|\\brigg(er|ing)\\b|นักวาดภาพประกอบ|storyboard", "game modeler, 3d modeler, 3d animator, 2d animator, 3d designer, ปั้นโมเดล, illustrator, นักวาดภาพประกอบ, character designer, storyboard, game artist, vfx artist, 3d artist, 2d artist, concept artist, animator, แอนิเมชัน", ""],
 ];
 const TARGET = 30;
 
-// Corrections after reading the duties of every counted row (Sheet of 2026-12-29, up to JP-0547).
+// Corrections after reading the duties of every counted row (Sheet of 2026-12-29, up to JP-0630).
 // Progress only, NOT labels. skip = title matches but the work does not, or a repeat of another row;
 // add = the work matches but the title does not. Extend after the next review.
 const REVIEWED = {
-  CF01: { skip: "0273 0494 0496" },
+  CF01: { skip: "0273 0494 0496 0600" },
   CF02: { skip: "0273" },
   CF03: { skip: "0495 0498" },
-  CF04: { skip: "0132 0241 0313 0316 0318 0320 0325 0326 0327 0328 0463 0464 0516 0544" },
-  CF06: { skip: "0407 0408 0409 0410 0415 0416 0417 0418 0419 0420 0421 0422 0424 0425 0426 0429 0430 0431" },
+  CF04: { skip: "0132 0241 0313 0316 0318 0320 0325 0326 0327 0328 0463 0464 0516 0544 0592 0594 0598 0603 0604 0606 0608" },
+  CF06: { skip: "0407 0408 0409 0410 0415 0416 0417 0418 0419 0420 0421 0422 0424 0425 0426 0429 0430 0431 0577", add: "0565 0568 0569" },
   CF07: { skip: "0274 0299 0300" },
-  CF08: { skip: "0243 0360 0368 0370 0438 0501" },
+  CF08: { skip: "0243 0360 0368 0370 0438 0501 0613 0619", add: "0614" },
   CF09: { skip: "0438" },
   CF10: { skip: "0028 0037 0113 0141 0451 0506 0507 0511 0524 0535 0546 0547" },
-  CF11: { skip: "0359 0534" },
-  CF12: { skip: "0265 0334 0336 0351 0357" },
+  CF11: { skip: "0359 0534 0614" },
+  CF12: { skip: "0265 0334 0336 0351 0357 0623 0628 0629" },
   CF13: { skip: "0505", add: "0463 0464 0472 0484 0512 0525" },
   CF14: { skip: "0471 0528 0546", add: "0455 0506 0524" },
   CF15: { add: "0516 0517" },
@@ -129,7 +129,7 @@ function refPattern(refs) { return refs ? "^JP-(" + refs.split(" ").join("|") + 
 function progressRows(dataTab) {
   const d = "'" + dataTab.replace(/'/g, "''") + "'!";
   const rows = [
-    ["คอลัมน์ C = คำค้นทั้งหมด (คำใหม่อยู่หน้า) | นับเว็บจาก URL ไม่ใช่คอลัมน์ source | ใช้ดูความคืบหน้าเท่านั้น ไม่ใช่ป้ายกำกับ ชื่อหนึ่งอาจนับได้มากกว่า 1 กลุ่ม | แถวที่อ่านหน้าที่งานแล้วไม่ตรงกลุ่มหรือซ้ำ ไม่นับ (ตรวจถึง JP-0547)", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    ["คอลัมน์ C = คำค้นทั้งหมด (คำใหม่อยู่หน้า) | นับเว็บจาก URL ไม่ใช่คอลัมน์ source | ใช้ดูความคืบหน้าเท่านั้น ไม่ใช่ป้ายกำกับ ชื่อหนึ่งอาจนับได้มากกว่า 1 กลุ่ม | แถวที่อ่านหน้าที่งานแล้วไม่ตรงกลุ่มหรือซ้ำ ไม่นับ (ตรวจถึง JP-0630)", "", "", "", "", "", "", "", "", "", "", "", "", ""],
     ["กลุ่ม", "ชื่อ", "คำค้นในเว็บ (ตามลำดับ)", "รวม", "JobsDB", "JobThai", "Jobbkk", "แหล่งอื่น", "ยังขาด (เป้า " + TARGET + ")", "สถานะ", "กฎนับจากชื่อตำแหน่ง (ไม่ต้องแก้)", "คำที่เพิ่มรอบนี้", "ไม่นับ", "นับเพิ่ม"],
   ];
   GROUPS.forEach(function (g, i) {
@@ -174,11 +174,16 @@ const EXCLUDE = {
   "duplicate of JP-0405 (same posting)": "0407",
   "duplicate of JP-0506 (same posting)": "0547",
   "duplicate of JP-0507 (same posting)": "0546",
-  "out of scope (receptionist or customer service)": "0408 0409 0410 0415 0416 0417 0418 0419 0420 0421 0422 0424 0425 0426 0429 0505",
+  "duplicate of JP-0346 (same text)": "0623",
+  "duplicate of JP-0349 (same posting)": "0628",
+  "duplicate of JP-0256 (same text)": "0629",
+  "out of scope (receptionist or customer service)": "0408 0409 0410 0415 0416 0417 0418 0419 0420 0421 0422 0424 0425 0426 0429 0505 0577",
   "out of scope (product or service sales)": "0316 0318 0320 0325 0327 0328 0430 0438 0498",
   "out of scope (electronics assembly)": "0489",
   "out of scope (machine learning engineer)": "0460",
+  "out of scope (public policy and regulatory affairs)": "0580",
   "no job description": "0431",
+  "no duties or skills in the text": "0613",
 };
 
 // Returns [{ row, col, note }] (1-based) for rows not excluded yet; an existing note is kept after the reason.

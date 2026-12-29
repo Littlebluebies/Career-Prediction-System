@@ -35,6 +35,10 @@ UNUSED_REFS = JOB_CONFIG / "unused_refs.csv"
 SOURCES = {"JobsDB", "JobThai", "Jobbkk", "Company site", "Facebook", "Other job board"}  # same as collect.html
 THAI_BOARDS = {"JobsDB", "JobThai", "Jobbkk"}  # the others must state a location (Thai or foreign posting)
 SEARCH_KEYWORDS = {  # COLLECTION_GUIDE.md §2 (15 groups, ADR 0012 addendum 2026-11-30)
+    # added 2026-12-29 (progress tab)
+    "sound", "audio", "av", "live event technician", "creative agency", "seo specialist", "seo content writer",
+    "narrative designer", "narrative writer", "quest designer", "systems designer", "mission designer", "qa lead",
+    "unity programmer", "gameplay engineer", "unreal engine developer",
     # CF10 (collection stopped, kept to check the existing rows)
     "frontend developer", "front-end developer", "ui developer",
     "backend developer", "back-end developer",
