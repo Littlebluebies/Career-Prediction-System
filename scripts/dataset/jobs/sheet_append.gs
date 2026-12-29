@@ -98,25 +98,48 @@ const GROUPS = [
   ["CF11", "UI/UX & Digital Product", "\\bux\\b|\\bui\\b|user experience|product design|web designer|ux[\\s/&-]*ui|ui[\\s/&-]*ux", "ux ui designer, ui designer, ux designer, web designer", ""],
   ["CF12", "Web Content & Marketing", "\\bseo\\b|\\bsem\\b|web content|content editor|content writer|webmaster|web master", "seo, content writer, web content, content editor", ""],
   ["CF13", "Game Design & Production", "game (designer|tester|testing|qa|producer|planner|master|writer|balancer|director|operations?|project manager)|in-game|(level|gameplay|narrative|quest|combat|economy|encounter) designer|\\blqa\\b|playtest|ทดสอบเกม|ออกแบบเกม|เกมมาสเตอร์", "เกม, game, in-game, game operation, game project manager, game producer, game planner, game master, game localization, level designer, นักออกแบบเกม, game designer, game tester, game qa, ทดสอบเกม", "เกม, game, in-game, game operation, game project manager, game producer, game planner, game master, game localization, level designer, นักออกแบบเกม"],
-  ["CF14", "Game Development & Technical", "game.{0,12}(developer|programmer|engineer)|(graphics|rendering|engine|creature|physics|multiplayer) (programmer|engineer)|unity|unreal|พัฒนาเกม|\\b(vr|ar) developer", "พัฒนาเกม, นักพัฒนาเกม, unity developer, gameplay programmer, game server, game engineer, vr developer, ar vr, interactive developer, game developer, game programmer, unity, unreal", "พัฒนาเกม, นักพัฒนาเกม, unity developer, gameplay programmer, game server, game engineer, vr developer, ar vr, interactive developer"],
+  ["CF14", "Game Development & Technical", "game.{0,12}(developer|programmer|engineer)|(graphics|rendering|engine|creature|physics|multiplayer) (programmer|engineer)|\\bunity\\b|unreal|พัฒนาเกม|\\b(vr|ar) developer", "พัฒนาเกม, นักพัฒนาเกม, unity developer, gameplay programmer, game server, game engineer, vr developer, ar vr, interactive developer, game developer, game programmer, unity, unreal", "พัฒนาเกม, นักพัฒนาเกม, unity developer, gameplay programmer, game server, game engineer, vr developer, ar vr, interactive developer"],
   ["CF15", "Game Art & Animation", "\\b[23]d\\b.{0,15}(artist|animat|model|generalist)|concept art|animator|animation|แอนิเมชั่น|แอนิเมชัน|แอนิเมเตอร์|character (artist|designer)|(game|environment|lighting|technical|tech|props?|pixel|texture|background|cinematic) artist|(game|character|environment) modell?er|\\brigg(er|ing)\\b|นักวาดภาพประกอบ|storyboard", "game modeler, 3d modeler, 3d animator, 2d animator, 3d designer, ปั้นโมเดล, illustrator, นักวาดภาพประกอบ, character designer, storyboard, game artist, vfx artist, 3d artist, 2d artist, concept artist, animator, แอนิเมชัน", "3d modeler, 3d animator, 2d animator, 3d designer, ปั้นโมเดล, illustrator, นักวาดภาพประกอบ, character designer, storyboard, game artist, vfx artist"],
 ];
 const TARGET = 30;
 
-// Rows for the progress tab; formulas read the data tab (source_url = C, job_title = G, notes = P).
+// Corrections after reading the duties of every counted row (Sheet of 2026-12-29, up to JP-0547).
+// Progress only, NOT labels. skip = title matches but the work does not, or a repeat of another row;
+// add = the work matches but the title does not. Extend after the next review.
+const REVIEWED = {
+  CF01: { skip: "0273 0494 0496" },
+  CF02: { skip: "0273" },
+  CF03: { skip: "0495 0498" },
+  CF04: { skip: "0132 0241 0313 0316 0318 0320 0325 0326 0327 0328 0463 0464 0516 0544" },
+  CF06: { skip: "0407 0408 0409 0410 0415 0416 0417 0418 0419 0420 0421 0422 0424 0425 0426 0429 0430 0431" },
+  CF07: { skip: "0274 0299 0300" },
+  CF08: { skip: "0243 0360 0368 0370 0438 0501" },
+  CF09: { skip: "0438" },
+  CF10: { skip: "0028 0037 0113 0141 0451 0506 0507 0511 0524 0535 0546 0547" },
+  CF11: { skip: "0359 0534" },
+  CF12: { skip: "0265 0334 0336 0351 0357" },
+  CF13: { skip: "0505", add: "0463 0464 0472 0484 0512 0525" },
+  CF14: { skip: "0471 0528 0546", add: "0455 0506 0524" },
+  CF15: { add: "0516 0517" },
+};
+function refPattern(refs) { return refs ? "^JP-(" + refs.split(" ").join("|") + ")$" : "^-$"; } // "^-$" matches no row
+
+// Rows for the progress tab; formulas read the data tab (posting_ref = A, source_url = C, job_title = G, notes = P).
 // The site is read from the URL, so a mistyped source does not change the counts.
 function progressRows(dataTab) {
   const d = "'" + dataTab.replace(/'/g, "''") + "'!";
   const rows = [
-    ["คอลัมน์ C = คำค้นทั้งหมด (คำใหม่อยู่หน้า) | นับเว็บจาก URL ไม่ใช่คอลัมน์ source | ใช้ดูความคืบหน้าเท่านั้น ไม่ใช่ป้ายกำกับ ชื่อหนึ่งอาจนับได้มากกว่า 1 กลุ่ม", "", "", "", "", "", "", "", "", "", "", ""],
-    ["กลุ่ม", "ชื่อ", "คำค้นในเว็บ (ตามลำดับ)", "รวม", "JobsDB", "JobThai", "Jobbkk", "แหล่งอื่น", "ยังขาด (เป้า " + TARGET + ")", "สถานะ", "กฎนับจากชื่อตำแหน่ง (ไม่ต้องแก้)", "คำที่เพิ่มรอบนี้"],
+    ["คอลัมน์ C = คำค้นทั้งหมด (คำใหม่อยู่หน้า) | นับเว็บจาก URL ไม่ใช่คอลัมน์ source | ใช้ดูความคืบหน้าเท่านั้น ไม่ใช่ป้ายกำกับ ชื่อหนึ่งอาจนับได้มากกว่า 1 กลุ่ม | แถวที่อ่านหน้าที่งานแล้วไม่ตรงกลุ่มหรือซ้ำ ไม่นับ (ตรวจถึง JP-0547)", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    ["กลุ่ม", "ชื่อ", "คำค้นในเว็บ (ตามลำดับ)", "รวม", "JobsDB", "JobThai", "Jobbkk", "แหล่งอื่น", "ยังขาด (เป้า " + TARGET + ")", "สถานะ", "กฎนับจากชื่อตำแหน่ง (ไม่ต้องแก้)", "คำที่เพิ่มรอบนี้", "ไม่นับ", "นับเพิ่ม"],
   ];
   GROUPS.forEach(function (g, i) {
     const r = i + 3;
-    const hit = "REGEXMATCH(" + d + "$G$2:$G&\"\",\"(?i)\"&$K" + r + ")*(REGEXMATCH(" + d + "$P$2:$P&\"\",\"(?i)^exclude:\")=FALSE)";
+    const reviewed = REVIEWED[g[0]] || {};
+    const ref = (c) => "REGEXMATCH(" + d + "$A$2:$A&\"\",$" + c + r + ")";
+    const hit = "((REGEXMATCH(" + d + "$G$2:$G&\"\",\"(?i)\"&$K" + r + ")*(" + ref("M") + "=FALSE)+" + ref("N") + ")>0)*(REGEXMATCH(" + d + "$P$2:$P&\"\",\"(?i)^exclude:\")=FALSE)";
     const site = (s) => "=SUMPRODUCT(" + hit + "*REGEXMATCH(" + d + "$C$2:$C&\"\",\"(?i)" + s + "\\.com\"))";
     rows.push([g[0], g[1], g[3], "=SUMPRODUCT(" + hit + ")", site("jobsdb"), site("jobthai"), site("jobbkk"), "=D" + r + "-E" + r + "-F" + r + "-G" + r,
-      "=MAX(0," + TARGET + "-D" + r + ")", "=IF(D" + r + ">=" + TARGET + ",\"ครบ\",\"\")", g[2], g[4]]);
+      "=MAX(0," + TARGET + "-D" + r + ")", "=IF(D" + r + ">=" + TARGET + ",\"ครบ\",\"\")", g[2], g[4], refPattern(reviewed.skip), refPattern(reviewed.add)]);
   });
   return rows;
 }
@@ -128,10 +151,11 @@ function setupProgressTab() {
   const tab = ss.getSheetByName(PROGRESS_TAB) || ss.insertSheet(PROGRESS_TAB, ss.getNumSheets());
   tab.clear();
   const rows = progressRows(data.getName());
-  tab.getRange(3, 11, GROUPS.length, 1).setNumberFormat("@"); // patterns stay text
+  for (const c of [11, 13, 14]) tab.getRange(3, c, GROUPS.length, 1).setNumberFormat("@"); // patterns stay text
   tab.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
   tab.setFrozenRows(2);
   tab.autoResizeColumns(1, 3);
+  tab.hideColumns(13, 2); // hidden so the later label raters are not influenced
 }
 
 function doPost(e) {

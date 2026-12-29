@@ -109,12 +109,18 @@ assert.equal(gs.GROUPS.length, 15);
 assert.equal(prog[11][0], "CF10");
 assert.match(gs.progressRows("it's")[2][3], /'it''s'!/); // quote in tab name escaped
 assert.equal(prog[11][2], "(หยุดเก็บแล้ว)"); // C = search words
-assert.ok(prog.every((r) => r.length === 12));
+assert.ok(prog.every((r) => r.length === 14));
 assert.equal(prog[1][7], "แหล่งอื่น");
 assert.equal(prog[14][7], "=D15-E15-F15-G15");
 assert.match(prog[14][3], /\$K15/); // counting pattern moved to column K
 assert.equal(prog[14][10], gs.GROUPS[12][2]);
 for (const [, , p] of gs.GROUPS) new RegExp(p, "i"); // every pattern compiles
+// Reviewed rows: M = not counted, N = counted although the title does not match, "^-$" = none
+const cf13 = prog[14], cf05 = prog[6];
+assert.ok(new RegExp(cf13[12]).test("JP-0505") && !new RegExp(cf13[12]).test("JP-0506") && new RegExp(cf13[13]).test("JP-0472"));
+assert.ok(cf05[12] === "^-$" && cf05[13] === "^-$" && !new RegExp("^-$").test("JP-0001") && !new RegExp("^-$").test(""));
+assert.ok(cf13[3].startsWith(`=SUMPRODUCT(((REGEXMATCH('Sheet1'!$G$2:$G&"","(?i)"&$K15)*(REGEXMATCH('Sheet1'!$A$2:$A&"",$M15)=FALSE)+REGEXMATCH('Sheet1'!$A$2:$A&"",$N15))>0)*(REGEXMATCH(`), cf13[3]);
+assert.ok(!new RegExp(gs.GROUPS[13][2], "i").test("Event Coordinator (AV & Community Events)"));
 
 // Company sites, Facebook and other boards (ADR 0012 §18)
 assert.equal(sourceFromUrl("https://www.jobbkk.com/jobs/detail/1/2"), "Jobbkk");
